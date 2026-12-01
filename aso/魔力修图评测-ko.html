@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>魔力修图 리뷰: 잡티는 지우고, 피부 결은 그대로</title>
+<meta name="description" content="키워드: 魔力修图, 잡티 제거, 뷰티 리터치, 인물 보정, 부분 잡티 도구, 기기 내 처리">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 魔力修图 · BLOG</span>
+  <span class="lang-pill">ko</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 목록으로</a>
+      <span class="locale-chip">ko</span>
+      <span class="lang-name">한국어</span>
+    </div>
+    <h1 class="page-title">魔力修图 리뷰: 잡티는 지우고, 피부 결은 그대로</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>키워드: 魔力修图, 잡티 제거, 뷰티 리터치, 인물 보정, 부분 잡티 도구, 기기 내 처리</p></blockquote>
+      <p>리터치 앱의 흔한 문제는 &#39;덜 고치는&#39; 것이 아니라 &#39;너무 고치는&#39; 것입니다. 트러블은 사라지고 모공까지 사라져 얼굴이 무광 플라스틱이 되죠. <strong>魔力修图</strong>는 다른 길을 택했습니다——결점은 지우고, 피부 질감은 남깁니다.</p>
+<h2>1. 세 가지 모드, 하나씩 맡는 일</h2>
+<p>魔力修图는 얼굴 보정을 슬라이더 더미 대신 세 가지 명확한 동작으로 나눕니다.</p>
+<ul><li><strong>부분 잡티 제거</strong>: 트러블을 하나씩 탭해 지우기;</li><li><strong>전체 뷰티</strong>: 얼굴 전체의 결점을 한 번에 처리;</li><li><strong>필터 뷰티</strong>: 피부 영역에 부드러운 빛을 더하기.</li></ul>
+<p>어느 것을 쓸지는 얼마나 바꾸고, 얼마나 남기고 싶은지에 달렸습니다.</p>
+<h2>2. 부분 잡티 제거: 누른 곳만 사라진다</h2>
+<p>원리는 단순합니다. 트러블을 탭하면 주변 피부 텍스처를 &#39;빌려와&#39; 흔적 없이 메웁니다.</p>
+<p>단색으로 덧칠하는 방식과 달리, 이 텍스처 전사는 가까이서 봐도 티가 나기 어렵습니다——메우는 것이 바로 그 피부 자신의 결이기 때문입니다.</p>
+<h2>3. 전체 뷰티: 몇 초면 얼굴 전체</h2>
+<p>트러블이 많거나 하나씩 탭하기 번거로울 때는 전체 뷰티. 얼굴의 결점을 자동으로 찾아 몇 초 만에 일괄 처리하고, 윤곽선은 건드리지 않습니다.</p>
+<p>빠르고, 방향은 예측 가능——결점을 지우되, 얼굴형은 바꾸지 않습니다.</p>
+<h2>4. 필터 뷰티: 눈은 그대로, 피부만</h2>
+<p>필터 뷰티는 먼저 얼굴을 인식한 뒤, 부드럽게 하고 밝히는 효과를 <strong>피부 영역에만</strong> 적용합니다.</p>
+<p>눈, 눈썹, 머리카락 같은 디테일이 함께 뭉개지지 않습니다. 여러 스타일 중에서 &#39;어떤 피부 상태&#39;로 보여줄지 고를 수 있습니다.</p>
+<h2>5. 질감 우선: 플라스틱 얼굴 거부</h2>
+<p>설계 방향은 분명합니다. <strong>피부 텍스처를 의도적으로 남깁니다</strong>.</p>
+<p>보정 후에도 피부는 피부답습니다——모공이 있고, 굴곡이 있고, 사실감이 있습니다. &#39;보정했지만 실물에서도 통하는&#39; 결과를 원하는 사람에게는 원터치 블러보다 중요한 일입니다.</p>
+<h2>6. 프라이버시: 사진은 폰 밖으로 나가지 않는다</h2>
+<p>모든 처리는 기기 안에서 끝나며, <strong>사진은 업로드되지 않습니다</strong>.</p>
+<p>계정 없음, 가입 불필요, 로그인 불필요. 열어서 보정하고 저장하면 끝.</p>
+<h2>7. 권한과 데이터 안내</h2>
+<ul><li>첫 보정 시 시스템 팝업으로 사진 접근 권한을 요청합니다;</li><li>권한은 iOS 설정 → 魔力修图에서 언제든 바꿀 수 있습니다;</li><li>앱 샌드박스의 데이터는 삭제 시 함께 제거되고, 앨범에 저장한 사진은 앨범에 남습니다.</li></ul>
+<h2>8. 누구에게</h2>
+<ul><li>&quot;보정한 티 안 나게&quot;를 원하는 자연파;</li><li>회의, 증명사진, SNS용 인물 사진을 빠르게 다듬고 싶은 직장인;</li><li>사진이 클라우드로 업로드되는 게 신경 쓰이는 사람;</li><li>Mac이나 Windows에서도 보정하고 싶은 사용자——데스크톱 버전도 제공됩니다.</li></ul>
+<h2>FAQ</h2>
+<p><strong>魔力修图가 스킨케어를 대신하나요?</strong> 아니요. 사진 편집 도구로, 이미지 속 결점을 다룰 뿐 스킨케어 효능은 없습니다.</p>
+<p><strong>보정한 사진이 부자연스러워지지 않나요?</strong> 세 모드 모두 피부 텍스처를 의도적으로 남겨 자연스러움을 목표로 합니다. 구체적인 결과는 사진과 설정에 따릅니다.</p>
+<p><strong>사진이 업로드되나요?</strong> 아니요. 처리는 전부 기기 안에서 완료됩니다.</p>
+<p><strong>계정이 필요한가요?</strong> 아니요. 계정 시스템이 없어 로그인 없이 모든 기능을 쓸 수 있습니다.</p>
+<p><strong>어디서 받나요?</strong> 공식 사이트 xingdongpai.com/magic, 또는 <a href="https://apps.apple.com/app/id6837596866" target="_blank" rel="noopener">apps.apple.com/app/id6837596866</a>.</p>
+<h2>총평</h2>
+<p>魔力修图는 많은 사람이 물어온 질문에 답합니다: 트러블은 지우되 다른 사람으로 만들지 않을 수 있을까? 답은 &#39;가능하다&#39;. 세 가지 모드 모두 &#39;진짜 피부를 남긴다&#39;는 방향으로 설계되었습니다.</p>
+<p><strong>공식 사이트: xingdongpai.com/magic ｜ App Store: <a href="https://apps.apple.com/app/id6837596866" target="_blank" rel="noopener">apps.apple.com/app/id6837596866</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6837596866" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">목록으로</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>魔力修图（Magic Retouch） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/magic/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

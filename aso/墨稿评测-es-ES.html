@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es-ES" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An&#225;lisis de Mogao: el editor Markdown de iPhone que devuelve tus documentos a sus due&#241;os</title>
+<meta name="description" content="Palabras clave: Mogao, editor Markdown, app de escritura para iPhone, local-first, vista previa en vivo, exportar PDF">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 墨稿 Mogao · BLOG</span>
+  <span class="lang-pill">es-ES</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Volver al &#237;ndice</a>
+      <span class="locale-chip">es-ES</span>
+      <span class="lang-name">Espa&#241;ol</span>
+    </div>
+    <h1 class="page-title">An&#225;lisis de Mogao: el editor Markdown de iPhone que devuelve tus documentos a sus due&#241;os</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Palabras clave: Mogao, editor Markdown, app de escritura para iPhone, local-first, vista previa en vivo, exportar PDF</p></blockquote>
+      <p>Tras a&#241;os escribiendo en apps de notas en la nube, el problema se revela poco a poco: la suscripci&#243;n sube cada a&#241;o, los formatos de exportaci&#243;n se vuelven m&#225;s dif&#237;ciles de leer cada a&#241;o, la app va m&#225;s lenta cada a&#241;o — y tus palabras, que siempre fueron texto plano, quedan encerradas en un lugar del que no puedes llev&#225;rtelas.</p>
+<p>Si escribes Markdown, la respuesta es sencilla: <strong>un editor limpio, una vista previa en vivo y un mont&#243;n de archivos .md que puedes llevarte cuando quieras.</strong> La app de iPhone que analizamos hoy, <strong>Mogao</strong>, se construy&#243; exactamente sobre esa respuesta. El nombre proviene de las grutas de Mogao en Dunhuang — hogar de una de las grandes bibliotecas de manuscritos del mundo. Un nombre muy apropiado para una herramienta de escritura.</p>
+<h2>1. Un editor sin cuenta</h2>
+<p>Abres Mogao y no hay pantalla de registro, ni gu&#237;a inicial, ni ventana de suscripci&#243;n: directamente el editor.</p>
+<p>Todo se ejecuta en el dispositivo: cada funci&#243;n trabaja sin conexi&#243;n, no hay sistema de cuentas, ni servicio en la nube, ni rastreo. Tus documentos son archivos `.md` en la carpeta de la app — visibles en la app Archivos del sistema, junto a tus dem&#225;s archivos, no escondidos en alguna base de datos.</p>
+<h2>2. Vista previa en vivo a pantalla dividida</h2>
+<p>La vista por defecto es dividida: escribes el original a la izquierda y lees la p&#225;gina maquetada a la derecha, en vivo.</p>
+<p>El divisor se arrastra: d&#233;jalo a un cuarto, la mitad o tres cuartos y asigna la pantalla seg&#250;n la tarea. Cuando quieras concentrarte en teclear, desactiva la vista previa; cuando necesites comprobar el dise&#241;o, actualiza con un toque. Tratar la vista previa como herramienta — y no como obligaci&#243;n — es un dise&#241;o m&#225;s amable que el de tantos editores que imponen el renderizado en vivo.</p>
+<h2>3. Una barra de herramientas para no memorizar sintaxis</h2>
+<p>La barrera de Markdown nunca fue la sintaxis en s&#237;, sino olvidar un s&#237;mbolo y cortar el flujo para buscarlo. Mogao pone la sintaxis habitual en una barra:</p>
+<ul><li>Negrita, cursiva, tachado, enlaces, im&#225;genes, c&#243;digo en l&#237;nea, bloques de c&#243;digo, citas;</li><li>Listas con vi&#241;etas, numeradas y de tareas, tablas, encabezados — todo con un toque;</li><li>Los corchetes y comillas se cierran solos; Tab indenta;</li><li>Buscar y reemplazar en todo el documento;</li><li>Recuento de palabras / caracteres siempre visible en la barra de estado.</li></ul>
+<p>En art&#237;culos largos estos detalles son los que salvan: marcar tareas una a una, una tabla que se forma al instante, un recuento en vivo — todo dise&#241;ado para ahorrarte una interrupci&#243;n m&#225;s.</p>
+<h2>4. Diez temas de editor, seis estilos de vista previa</h2>
+<p>Mogao incluye diez temas de editor: Tomorrow+, Tomorrow Blue, Fresh Air, Night, Paper, Writer, Solarized Light, Solarized Dark y m&#225;s, adem&#225;s de una opci&#243;n de seguir el sistema.</p>
+<p>La vista previa ofrece seis estilos, incluidos GitHub2, GitHub, Clearness y Solarized — si, como a m&#237;, te gusta que la vista previa se parezca al README de GitHub, esto te va a convencer. El tama&#241;o de letra es ajustable y ambos paneles siguen el modo claro u oscuro.</p>
+<h2>5. Extensiones Markdown, con interruptor propio</h2>
+<p>Tablas, listas de tareas, tachado, bloques de c&#243;digo delimitados, enlaces autom&#225;ticos, front matter y f&#243;rmulas matem&#225;ticas — Mogao soporta estas extensiones y <strong>cada una tiene su propio interruptor</strong>.</p>
+<p>Merece un elogio: activa front matter al redactar un post para Hexo o Jekyll; desact&#237;valo todo al escribir CommonMark puro y mant&#233;n la vista previa estrictamente pegada al est&#225;ndar. Las extensiones son opciones, no imposiciones.</p>
+<h2>6. Tus archivos, tus reglas</h2>
+<p>Mogao no mantiene ninguna base de datos de biblioteca. Los documentos son archivos `.md` en la carpeta de la app, visibles y gestionables desde Archivos:</p>
+<ul><li>Abre y edita archivos en su sitio desde Archivos u otra app;</li><li>Importa documentos existentes, renombra, duplica, comparte;</li><li>Sin formato propietario ni base de datos cerrada — copia los archivos y listo, incluso antes de borrar la app.</li></ul>
+<p>Para quien escribe, quiz&#225; sea la frase m&#225;s importante de este an&#225;lisis: <strong>tus activos de escritura no dependen de ning&#250;n servicio.</strong></p>
+<h2>7. Exportar: HTML, PDF, imprimir, copiar</h2>
+<p>La salida es igual de limpia: exportar a HTML, exportar a PDF, imprimir directamente, copiar el HTML renderizado o compartir con el sistema. Entradas de blog, borradores de newsletter, curr&#237;culos, documentos puntuales — elige lo que necesites.</p>
+<h2>8. El silencio es la cortes&#237;a m&#225;xima</h2>
+<p>Sin cuenta. Sin anuncios. Sin anal&#237;ticas. Totalmente sin conexi&#243;n.</p>
+<p>Ese cuarteto, en la App Store de 2026, parece un producto de otra &#233;poca. Sin notificaciones que te reclamen, sin banners de &#171;mejora a Pro&#187; — abres la app y solo est&#225; escribir.</p>
+<h2>9. Los puntos d&#233;biles, sin adornos</h2>
+<ul><li><strong>Pensada para iPhone</strong>: dise&#241;ada para escribir en el m&#243;vil, requiere iOS 17 o posterior; iPad no es su terreno principal;</li><li><strong>Solo dos idiomas de interfaz</strong>: ingl&#233;s y chino simplificado — la ficha de la tienda cubre 11 idiomas, pero la localizaci&#243;n de la UI va por detr&#225;s;</li><li><strong>El precio de ser local-first</strong>: sin sincronizaci&#243;n en la nube integrada; cambiar de dispositivo implica mover los archivos t&#250; mismo con Archivos o AirDrop — es un intercambio, no un defecto;</li><li><strong>Alcance enfocado</strong>: es una herramienta de escribir, previsualizar y exportar; no esperes ecosistema de plugins ni una base de conocimiento con enlaces bidireccionales.</li></ul>
+<h2>10. &#191;Para qui&#233;n es?</h2>
+<ul><li><strong>Redactores Markdown</strong> de blogs, notas t&#233;cnicas y borradores de newsletter;</li><li>Escritores cansados de notas por suscripci&#243;n que <strong>valoran la privacidad</strong>;</li><li><strong>Minimalistas</strong> que creen que los archivos pertenecen a su due&#241;o: todo en texto plano;</li><li>Quienes necesitan un editor de bolsillo para &#171;abrir y escribir dos p&#225;rrafos&#187; en el trayecto.</li></ul>
+<p>Si necesitas colaboraci&#243;n multijugador o una base de conocimiento sincronizada, esto no es. Pero si lo que quieres es <strong>un art&#237;culo, un archivo, ll&#233;vatelo a cualquier parte</strong>, Mogao puede ser la opci&#243;n m&#225;s limpia en iPhone.</p>
+<h2>Preguntas frecuentes</h2>
+<p><strong>&#191;En qu&#233; se diferencia de una app de notas en la nube o de una base de conocimiento?</strong> Mogao no hace nube, ni cuentas, ni bases de datos. Los documentos son archivos .md locales, las funciones se centran en escribir y previsualizar, y rechaza el lock-in.</p>
+<p><strong>&#191;Es compatible con iPad?</strong> Est&#225; posicionada como herramienta de escritura para iPhone y requiere iOS 17 o posterior; iPad no es el objetivo principal de dise&#241;o.</p>
+<p><strong>&#191;Qu&#233; pasa con mis archivos al cambiar de tel&#233;fono?</strong> Los documentos son visibles en la app Archivos: mu&#233;velos con herramientas del sistema (AirDrop, transferencia de archivos, copia manual). No hay bloqueo de exportaci&#243;n que combatir.</p>
+<p><strong>&#191;Qu&#233; idiomas de interfaz ofrece?</strong> Ingl&#233;s y chino simplificado.</p>
+<p><strong>&#191;D&#243;nde se descarga?</strong> Busca &quot;Mogao&quot; en el App Store o abre: <a href="https://apps.apple.com/app/id6835432692" target="_blank" rel="noopener">https://apps.apple.com/app/id6835432692</a></p>
+<h2>Veredicto</h2>
+<p>Tras unos d&#237;as de pruebas, Mogao deja una impresi&#243;n de <strong>contenci&#243;n</strong>: no intenta gestionar tu conocimiento — solo te ayuda a escribir el art&#237;culo, maquetarlo y llev&#225;rtelo.</p>
+<p>En una era en la que todo quiere ir a la nube y todo quiere una suscripci&#243;n, un editor que funciona al cien por cien sin conexi&#243;n es, en s&#237; mismo, una postura. El iPhone de quien escribe Markdown merece un hueco para &#233;l.</p>
+<p><strong>Busca &quot;Mogao&quot; en el App Store o visita <a href="https://apps.apple.com/app/id6835432692" target="_blank" rel="noopener">apps.apple.com/app/id6835432692</a>.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835432692" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">Volver al &#237;ndice</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>墨稿（Mogao） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

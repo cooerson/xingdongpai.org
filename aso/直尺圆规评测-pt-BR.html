@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An&#225;lise do Ruler &amp; Compass (直尺圆规): sete postais gr&#225;ficos que transformam ideias em algo envi&#225;vel</title>
+<meta name="description" content="Palavras-chave: Ruler &amp; Compass, 直尺圆规, postais gr&#225;ficos, cart&#245;es-postais, cart&#245;es ilustrados, arte conceitual, ilustra&#231;&#227;o bizarra, cart&#245;es colecion&#225;veis">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 直尺圆规 · BLOG</span>
+  <span class="lang-pill">pt-BR</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Voltar ao &#237;ndice</a>
+      <span class="locale-chip">pt-BR</span>
+      <span class="lang-name">Portugu&#234;s (BR)</span>
+    </div>
+    <h1 class="page-title">An&#225;lise do Ruler &amp; Compass (直尺圆规): sete postais gr&#225;ficos que transformam ideias em algo envi&#225;vel</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Palavras-chave: Ruler &amp; Compass, 直尺圆规, postais gr&#225;ficos, cart&#245;es-postais, cart&#245;es ilustrados, arte conceitual, ilustra&#231;&#227;o bizarra, cart&#245;es colecion&#225;veis</p></blockquote>
+      <p>A maioria dos cart&#245;es-postais se contenta em ser bonita. O <strong>Ruler &amp; Compass</strong> faz uma pergunta a mais: a beleza pode carregar tamb&#233;m um pensamento? Sete cart&#245;es, tr&#234;s eixos — conceitos, mitos, objetos — desenhados com linhas de constru&#231;&#227;o geom&#233;trica, como tra&#231;ados a r&#233;gua e compasso, transformando no&#231;&#245;es meio diz&#237;veis em gr&#225;ficos envi&#225;veis.</p>
+<h2>1. Sete nomes, tr&#234;s abordagens</h2>
+<p>Os sete cart&#245;es se dividem em tr&#234;s s&#233;ries:</p>
+<ul><li><strong>Conceitos</strong>: &#171;Explora&#231;&#227;o&#187;, &#171;Confus&#227;o&#187;, &#171;Atra&#231;&#227;o&#187; — estados mentais abstratos como composi&#231;&#245;es geom&#233;tricas;</li><li><strong>Mitos</strong>: &#171;F&#233;&#187;, &#171;Deus-P&#225;ssaro&#187; — velhas hist&#243;rias recontadas pela ilustra&#231;&#227;o;</li><li><strong>Objetos</strong>: &#171;Ovelha Orelhuda&#187;, &#171;Fantasma Verde da &#193;gua&#187; — coisas concretas exageradas at&#233; virarem personagens.</li></ul>
+<p>Cada s&#233;rie tem s&#243; dois ou tr&#234;s cart&#245;es, mas se sustenta sozinha: como tr&#234;s livrinhos ilustrados encadernados juntos.</p>
+<h2>2. R&#233;gua e compasso: o nome &#233; o estilo</h2>
+<p>O nome tamb&#233;m &#233; o m&#233;todo: <strong>geometria, ordem, sensa&#231;&#227;o de tra&#231;ado cl&#225;ssico</strong>. Arcos, retas e composi&#231;&#245;es de linhas auxiliares encontram figuras bizarras — o absurdo crescendo de um esqueleto racional. Por isso seguram o olhar: primeiro voc&#234; v&#234; a geometria, depois a hist&#243;ria.</p>
+<h2>3. Por que cart&#245;es-postais?</h2>
+<p>O postal &#233; um meio leve: uma folha, uma imagem, uma linha. O charme desses gr&#225;ficos combina com essa leveza — nada de contempla&#231;&#227;o solene em cat&#225;logo de arte; basta enviar um e deixar o destinat&#225;rio cruzar com um pensamento estranho e completo no dia a dia.</p>
+<h2>4. Como usar</h2>
+<ul><li><strong>Colecionar</strong>: complete as tr&#234;s s&#233;ries como um mini-portf&#243;lio gr&#225;fico;</li><li><strong>Enviar</strong>: escreva a um amigo, acrescente uma nota que s&#243; voc&#234;s entendem;</li><li><strong>Expor</strong>: emoldure ou prenda na parede — cart&#245;es geom&#233;tricos s&#227;o decora&#231;&#227;o natural para espa&#231;os vazios de mesa e parede.</li></ul>
+<h2>5. Para quem &#233;</h2>
+<ul><li>Animais visuais atra&#237;dos por arte conceitual e design gr&#225;fico;</li><li>Colecionadores de cart&#245;es com ilustra&#231;&#227;o bizarra;</li><li>Quem quer enviar um postal que n&#227;o seja &#171;bonitinho-gen&#233;rico&#187;;</li><li>Escrit&#243;rios que precisam de um pouco de absurdo.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Os cart&#245;es s&#227;o f&#237;sicos?</strong> S&#227;o postais gr&#225;ficos digitais: navegue online ou imprima como cart&#245;es f&#237;sicos.</p>
+<p><strong>Quantos s&#227;o?</strong> Sete: tr&#234;s conceitos, dois mitos, dois objetos.</p>
+<p><strong>Para quem enviar?</strong> Amigos de gr&#225;ficos, ilustra&#231;&#227;o ou humor seco — n&#227;o &#233; &#171;doce&#187;, &#233; &#171;esperto&#187;.</p>
+<p><strong>Onde v&#234;-los?</strong> No site oficial: <a href="https://xingdongpai.com/card2/" target="_blank" rel="noopener">https://xingdongpai.com/card2/</a></p>
+<h2>Veredito</h2>
+<p>O Ruler &amp; Compass transforma o assunto pesado das &#171;ideias&#187; em postais leves: sete cart&#245;es que n&#227;o explicam nem doutrinam — eles p&#245;em um gr&#225;fico diante de voc&#234; e esperam que voc&#234; leia a hist&#243;ria. Guarde um de decora&#231;&#227;o, envie um como senha secreta: o uso mais digno do gr&#225;fico, provavelmente.</p>
+<p><strong>Site oficial: <a href="https://xingdongpai.com/card2/" target="_blank" rel="noopener">https://xingdongpai.com/card2/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://xingdongpai.com/card2/" target="_blank" rel="noopener">浏览明信片</a>
+      <a class="btn btn-yellow" href="index.html">Voltar ao &#237;ndice</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>直尺圆规 · 图形明信片 · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/card2/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

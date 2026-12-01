@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FruitPass 評測：用一串水果代替主密碼的本機密碼庫</title>
+<meta name="description" content="關鍵詞：FruitPass, 密碼管理器, 水果密碼, 本機儲存, PBKDF2, 無雲端同步">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> FruitPass · BLOG</span>
+  <span class="lang-pill">zh-Hant</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 返回索引</a>
+      <span class="locale-chip">zh-Hant</span>
+      <span class="lang-name">繁體中文</span>
+    </div>
+    <h1 class="page-title">FruitPass 評測：用一串水果代替主密碼的本機密碼庫</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>關鍵詞：FruitPass, 密碼管理器, 水果密碼, 本機儲存, PBKDF2, 無雲端同步</p></blockquote>
+      <p>密碼管理器最大的敵人從來不是駭客，而是「忘了主密碼」。一個由大小寫字母、數字、符號組成的 20 位主密碼，安全性理論滿分，實際使用中卻經常在人最需要它的時候被忘掉。</p>
+<p><strong>FruitPass（水果密碼）</strong> 換了一個思路：把你的主密碼變成一串水果——按順序點 6 到 16 個水果，就能打開你的「果籃」。沒有符號，沒有鍵盤，也就不存在「忘記密碼」。</p>
+<h2>一、主密碼是一串水果</h2>
+<p>打開 FruitPass，迎接你的不是輸入框，而是一片果園：16 種水果，點按按順序組成你的解鎖序列。</p>
+<ul><li>序列長度 6 到 16 個水果，自己決定；</li><li>同一種水果不能重複出現；</li><li>順序本身就是密碼——先蘋果後香蕉，和先香蕉後蘋果，完全不同。</li></ul>
+<p>對用過傳統密碼管理器的人來說，第一次解鎖的體驗近乎療癒：不用回憶某個符號在第幾位，不用切大小寫，點幾下就進去了。</p>
+<h2>二、16 種水果，組合數足夠多</h2>
+<p>16 種水果不重複排列，6 個水果起步——組合的空間有多大，FruitPass 直接算給你看。</p>
+<p>內建生成器可以<strong>隨機生成一串水果密碼</strong>，並在你挑選的過程中即時顯示<strong>可能的排列數量與熵值</strong>，選中後一鍵複製。</p>
+<p>這不是讓你「感覺安全」，而是把安全強度擺在你面前：長度每加一位，數字都會跳一個數量級。</p>
+<h2>三、密碼庫該有的功能，一個不少</h2>
+<p>水果序列只是鑰匙，籃子裡裝的還是正經的密碼庫資料：</p>
+<ul><li>保存標題、網址、使用者名稱、備註和密碼，條目數量不限；</li><li>即時搜尋你的果籃；</li><li>一鍵把任意密碼複製到剪貼簿；</li><li>敏感欄位顯示或隱藏；</li><li>在 Safari 中打開已保存的網站；</li><li>匯出 JSON 備份，並可在另一台裝置匯入；</li><li>隨時更換你的主密碼。</li></ul>
+<h2>四、一切留在 iPhone 上</h2>
+<p>FruitPass 的隱私模型非常徹底：</p>
+<ul><li><strong>沒有帳號，沒有雲端，沒有追蹤</strong>；</li><li>你的果籃存放在應用沙盒內的本機 SQLite 資料庫中；</li><li>水果序列會經過<strong>加鹽的 120,000 輪 PBKDF2-SHA256</strong> 雜湊處理，絕不以明文保存；</li><li>沒有需要登入的伺服器，也沒有需要開啟的同步。</li></ul>
+<p>換句話說：沒有伺服器，就沒有伺服器被攻破這回事；沒有同步，就沒有同步過程中的資料暴露面。</p>
+<h2>五、隱私聲明，簡單到可以逐條核對</h2>
+<ul><li>沒有分析統計、沒有廣告、沒有第三方 SDK；</li><li>沒有任何網路請求；</li><li>資料離開應用的時機只有兩個：你點了複製，或你主動匯出備份。</li></ul>
+<h2>六、必須說清楚的提醒</h2>
+<p>FruitPass 官方自己的提醒，值得原樣轉達：<strong>你的水果序列就是鑰匙，請妥善保管——FruitPass 無法幫你找回它。</strong></p>
+<p>這是本機優先設計的另一面：沒有伺服器能重設你的密碼，也就沒有伺服器能替你保管它。換手機時，記得用 JSON 備份遷移果籃。</p>
+<h2>七、優缺點</h2>
+<p><strong>優點</strong></p>
+<ul><li>主密碼變成可點按的水果序列，不容易忘、也不用輸入；</li><li>生成器可視化顯示排列數與熵值；</li><li>本機 SQLite + 加鹽 PBKDF2-SHA256，無明文儲存；</li><li>無帳號、無雲、無追蹤、無網路請求；</li><li>支援搜尋、複製、顯示隱藏、Safari 打開、JSON 備份匯入匯出。</li></ul>
+<p><strong>缺點</strong></p>
+<ul><li><strong>不支援雲端同步</strong>——這是設計選擇，但多裝置用戶需要手動遷移；</li><li><strong>介面僅英文與簡體中文</strong>；</li><li><strong>序列遺失無法找回</strong>，鑰匙管理責任完全在用戶；</li><li>沒有自動填入擴充之類的系統整合功能。</li></ul>
+<h2>八、適合誰</h2>
+<ul><li>想要「不容易忘」的主密碼方案、又不想把密碼交給雲端的人；</li><li>密碼條目不多、但希望統一管理的用戶；</li><li>喜歡本機優先、可以自己掌控資料去向的極客；</li><li>對觸屏點按式解鎖有好感的人。</li></ul>
+<p>如果你需要跨裝置即時同步、或依賴瀏覽器自動填入，FruitPass 目前不是答案；但如果你想要一個「自己完全擁有」的密碼庫，它的設計乾淨得讓人放心。</p>
+<h2>常見問題 FAQ</h2>
+<p><strong>水果序列真的比密碼安全嗎？</strong> 安全性取決於長度與隨機性。FruitPass 提供 6–16 位、16 種不重複水果的序列空間，並在生成器中顯示排列數與熵值；在足夠長的隨機序列下，組合空間很大。請配合良好習慣使用，並妥善保管序列。</p>
+<p><strong>密碼存在哪裡？會上傳嗎？</strong> 存在應用沙盒內的本機 SQLite 資料庫，序列經加鹽 PBKDF2-SHA256 雜湊；沒有雲端，不聯網，不上傳。</p>
+<p><strong>換手機怎麼辦？</strong> 使用 JSON 備份匯出，再在新裝置匯入。沒有雲端同步，遷移需要手動完成。</p>
+<p><strong>忘記水果序列怎麼辦？</strong> 無法找回——官方明確說明。請提前備份，並把序列保存在安全的地方。</p>
+<p><strong>介面支援哪些語言？</strong> 英文與簡體中文，跟隨裝置語言。</p>
+<p><strong>在哪裡下載？</strong> App Store 搜尋「FruitPass」，或開啟：<a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">https://apps.apple.com/app/id6835279979</a></p>
+<h2>結語</h2>
+<p>FruitPass 把密碼管理器裡最反人性的環節——記一個複雜主密碼——換成了最人性化的動作：點幾顆水果。<strong>本機儲存、加鹽雜湊、無帳號無雲無追蹤</strong>，讓「忘記密碼」這件事從根源上少發生一次。</p>
+<p><strong>App Store 搜尋「FruitPass Fruit Password」，或造訪 <a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">apps.apple.com/app/id6835279979</a>。</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">返回索引</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>FruitPass · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

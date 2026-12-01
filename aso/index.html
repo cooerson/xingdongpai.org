@@ -1,0 +1,3700 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行动派评测博客 | 21 款作品 × 232 篇评测 · 12 种语言</title>
+<meta name="description" content="随手拍（LevelShot）、墨稿（Mogao）、倍晰（PixelLift）、行动派（ActionTaker）、FruitPass（水果密码）、Food Score（银针）、魔力修图（Magic Retouch）评测文章合集：简体中文、英文、繁体中文、日文、韩文、西班牙文、法文、德文、意大利文、巴西葡文、俄文、阿拉伯文，共 78 篇。">
+<style>
+  :root {
+    --blue: #1a8cf7;
+    --blue-light: #5aabff;
+    --blue-pale: #8fc9ff;
+    --blue-deep: #0b5bb8;
+    --navy: #062a52;
+    --ink: #0a1f33;
+    --red: #e63a2e;
+    --yellow: #ffcf4d;
+    --yellow-deep: #ffb300;
+    --white: #ffffff;
+    --max: 1200px;
+    --gutter: clamp(20px, 4vw, 48px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--white);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+
+  /* ---------- hero ---------- */
+  header.hero {
+    position: relative; overflow: hidden;
+    padding: clamp(56px, 8vw, 100px) 0 clamp(48px, 6vw, 76px);
+    text-align: center;
+  }
+  header.hero::before {
+    content: ""; position: absolute; inset: -40% -20% auto;
+    height: 150%;
+    background: repeating-conic-gradient(from 0deg at 50% 0%,
+      rgba(255,255,255,0.16) 0deg 7deg, transparent 7deg 15deg);
+    -webkit-mask-image: radial-gradient(60% 55% at 50% 0%, #000 30%, transparent 72%);
+    mask-image: radial-gradient(60% 55% at 50% 0%, #000 30%, transparent 72%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; }
+  .hero-tag {
+    display: inline-block;
+    background: #000; color: var(--white);
+    font-weight: 700; font-size: 12.5px; letter-spacing: 0.14em;
+    padding: 7px 18px; border-radius: 10px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.35);
+    margin-bottom: 26px;
+  }
+  .hero-tag i { font-style: normal; color: var(--yellow); }
+  h1 {
+    font-size: clamp(40px, 7vw, 84px);
+    line-height: 1.06; font-weight: 900; letter-spacing: 0.02em;
+    color: var(--white);
+    -webkit-text-stroke: 2.5px #000;
+    paint-order: stroke fill;
+    text-shadow: 0 5px 0 #000, 0 10px 24px rgba(2, 24, 46, 0.45);
+    margin-bottom: 28px;
+  }
+  h1 .red {
+    color: var(--red);
+    -webkit-text-stroke: 2.5px #000;
+    paint-order: stroke fill;
+  }
+  .ribbon {
+    display: inline-block;
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    color: var(--ink); font-weight: 900;
+    font-size: clamp(16px, 2.4vw, 24px);
+    padding: 14px clamp(24px, 4vw, 44px);
+    border: 3px solid #000; border-radius: 8px;
+    box-shadow: 7px 7px 0 rgba(0,0,0,0.4);
+    transform: rotate(-1.4deg);
+    margin-bottom: 40px;
+  }
+  .stats { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 38px; }
+  .stat {
+    background: rgba(0, 0, 0, 0.42);
+    border: 2.5px solid rgba(255,255,255,0.85);
+    border-radius: 16px; padding: 12px 26px; min-width: 132px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+  }
+  .stat b { display: block; font-size: 28px; font-weight: 900; color: var(--yellow); line-height: 1.15; }
+  .stat span { font-size: 12px; color: rgba(255,255,255,0.85); letter-spacing: 0.08em; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15.5px;
+    padding: 14px 30px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+
+  /* ---------- section divider band ---------- */
+  .band {
+    background: rgba(255,255,255,0.16);
+    border-top: 3px solid rgba(255,255,255,0.35);
+    border-bottom: 3px solid rgba(255,255,255,0.22);
+    transform: skewY(-1.2deg);
+    padding: 10px 0; margin: -8px 0 -18px;
+  }
+
+  /* ---------- index grid ---------- */
+  main { padding: clamp(30px, 5vw, 56px) 0 clamp(48px, 6vw, 80px); }
+  .section-head {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px; margin-bottom: 26px;
+  }
+  .section-head h2 {
+    display: inline-block;
+    background: #000; color: var(--white);
+    font-size: clamp(20px, 2.6vw, 26px); font-weight: 900;
+    padding: 10px 26px; border-radius: 12px;
+    border: 3px solid #fff;
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.35);
+    transform: rotate(-1deg);
+  }
+  .section-head .count {
+    font-size: 13px; font-weight: 700; color: var(--white);
+    background: rgba(0,0,0,0.35); border: 2px solid rgba(255,255,255,0.6);
+    padding: 6px 16px; border-radius: 999px;
+  }
+  .section-head.gap-top { margin-top: clamp(44px, 6vw, 64px); }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    display: flex; flex-direction: column; gap: 13px;
+    background: var(--white);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    padding: 22px 22px 18px;
+    text-decoration: none;
+    box-shadow: 7px 7px 0 rgba(2, 24, 46, 0.55);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    transform: translate(-3px, -3px) rotate(-0.4deg);
+    box-shadow: 10px 10px 0 rgba(2, 24, 46, 0.6);
+  }
+  .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 12px; white-space: nowrap;
+    box-shadow: 2px 2px 0 rgba(10, 31, 51, 0.45);
+  }
+  .lang-name { font-size: 12.5px; font-weight: 700; color: #5d7185; letter-spacing: 0.04em; }
+  .card h3 {
+    font-size: 16.5px; line-height: 1.5; font-weight: 900; color: var(--ink);
+    flex: 1;
+  }
+  .card .foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-top: 2px dashed rgba(10, 31, 51, 0.18); padding-top: 12px;
+  }
+  .card .read { font-size: 12px; font-weight: 700; color: #5d7185; }
+  .card .open {
+    font-size: 13px; font-weight: 900; color: var(--blue-deep);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .card:hover .open { color: var(--red); }
+  .card .open svg { transition: transform 0.15s ease; }
+  .card:hover .open svg { transform: translateX(3px); }
+  .card[dir="rtl"] h3, .card[dir="rtl"] .foot { text-align: right; }
+  .card[dir="rtl"] .open svg { transform: scaleX(-1); }
+  .card[dir="rtl"]:hover .open svg { transform: scaleX(-1) translateX(3px); }
+
+  /* ---------- footer ---------- */
+  footer {
+    background: #000;
+    padding: 26px 0 34px;
+  }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .stat { flex: 1; min-width: 0; }
+    h1 { -webkit-text-stroke-width: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 21 款作品 · BLOG</span>
+  <span class="lang-pill">12 LANGUAGES</span>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="hero-tag">ASO BLOG <i>·</i> 多语言评测合集</span>
+    <h1>作品<span class="red">评测</span>合集</h1>
+    <div class="ribbon">把地平线拍直，把文字写净。</div>
+    <div class="stats">
+      <div class="stat"><b>21</b><span>款作品</span></div>
+      <div class="stat"><b>232</b><span>篇评测文章</span></div>
+      <div class="stat"><b>12</b><span>语言版本</span></div>
+      <div class="stat"><b>3 端</b><span>iOS · macOS · Web</span></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">随手拍 · App Store</a>
+      <a class="btn btn-yellow" href="https://apps.apple.com/app/id6835432692" target="_blank" rel="noopener">墨稿 · App Store</a>
+      <a class="btn btn-black" href="#all-reviews">浏览全部评测 ↓</a>
+    </div>
+  </div>
+</header>
+
+<div class="band"></div>
+
+<main id="all-reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>随手拍（LevelShot）评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="随手拍评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>随手拍 App 评测：手机怎么拿，地平线都水平</h3>
+        <div class="foot">
+          <span class="read">约 6 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="随手拍评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>LevelShot (随手拍) Review: Hold Your Phone However You Like — the Horizon Stays Level</h3>
+        <div class="foot">
+          <span class="read">~6 min read</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="随手拍评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>隨手拍 App 評測：手機怎麼拿，地平線都水平</h3>
+        <div class="foot">
+          <span class="read">約 6 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="随手拍评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>LevelShot（水平ショット）レビュー：どんな持ち方でも地平線はまっすぐ</h3>
+        <div class="foot">
+          <span class="read">約 6 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="随手拍评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>수평샷(LevelShot) 리뷰: 어떻게 들어도 지평선은 항상 수평</h3>
+        <div class="foot">
+          <span class="read">약 6분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="随手拍评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>Análisis de A Nivel: sujeta el móvil como quieras, el horizonte sigue recto</h3>
+        <div class="foot">
+          <span class="read">~6 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="随手拍评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de À Niveau : tenez l'iPhone comme vous voulez, l'horizon reste droit</h3>
+        <div class="foot">
+          <span class="read">~6 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="随手拍评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Immer Waagerecht im Test: Halte dein iPhone, wie du willst – der Horizont bleibt gerade</h3>
+        <div class="foot">
+          <span class="read">~6 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="随手拍评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do Sempre Reto: segure o iPhone como quiser, o horizonte fica reto</h3>
+        <div class="foot">
+          <span class="read">~6 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="随手拍评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор «Ровный Кадр»: держите iPhone как удобно — горизонт останется ровным</h3>
+        <div class="foot">
+          <span class="read">~6 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="随手拍评测-ar-SA.html" dir="rtl" lang="ar">
+        <div class="card-meta">
+          <span class="locale-chip">ar-SA</span>
+          <span class="lang-name">العربية</span>
+        </div>
+        <h3>مراجعة تطبيق «لقطة مستقيمة»: أمسك الآيفون كما تشاء… ويبقى الأفق مستقيمًا</h3>
+        <div class="foot">
+          <span class="read">~6 دقائق قراءة</span>
+          <span class="open">قراءة المقال
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="section-head gap-top">
+      <h2>墨稿（Mogao）评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="墨稿评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>墨稿 Mogao 评测：把 Markdown 文档真正还给你的 iPhone 编辑器</h3>
+        <div class="foot">
+          <span class="read">约 7 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="墨稿评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Mogao Review: the iPhone Markdown Editor That Gives Your Documents Back to You</h3>
+        <div class="foot">
+          <span class="read">~7 min read</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="墨稿评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>墨稿 Mogao 評測：把 Markdown 文件真正還給你的 iPhone 編輯器</h3>
+        <div class="foot">
+          <span class="read">約 7 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="墨稿评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>墨稿（Mogao）レビュー：Markdown 文書を本当にあなたの手に返す iPhone エディタ</h3>
+        <div class="foot">
+          <span class="read">約 7 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="墨稿评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>墨稿(Mogao) 리뷰: Markdown 문서를 진짜 당신 손에 돌려주는 iPhone 에디터</h3>
+        <div class="foot">
+          <span class="read">약 7분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="墨稿评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>Análisis de Mogao: el editor Markdown de iPhone que devuelve tus documentos a sus dueños</h3>
+        <div class="foot">
+          <span class="read">~7 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="墨稿评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de Mogao : l'éditeur Markdown iPhone qui rend vraiment vos documents à leurs propriétaires</h3>
+        <div class="foot">
+          <span class="read">~7 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="墨稿评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Mogao im Test: der iPhone-Markdown-Editor, der dir deine Dokumente wirklich zurückgibt</h3>
+        <div class="foot">
+          <span class="read">~7 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="墨稿评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Recensione di Mogao: l'editor Markdown per iPhone che restituisce davvero i tuoi documenti a chi li ha scritti</h3>
+        <div class="foot">
+          <span class="read">~7 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="墨稿评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do Mogao: o editor Markdown de iPhone que devolve seus documentos a quem escreveu</h3>
+        <div class="foot">
+          <span class="read">~7 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="墨稿评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор Mogao: редактор Markdown для iPhone, который действительно возвращает документы их владельцам</h3>
+        <div class="foot">
+          <span class="read">~7 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>倍晰（PixelLift）评测</h2>
+      <span class="count">按 locale 命名 · 共 12 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="倍晰评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>倍晰 PixelLift 评测：把插画放大 4 倍，线条依然干净</h3>
+        <div class="foot">
+          <span class="read">约 5 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="倍晰评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>PixelLift Review: Upscale Illustrations 4&#215; Without Turning Them to Mush</h3>
+        <div class="foot">
+          <span class="read">~5 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="倍晰评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>倍晰 PixelLift 評測：把插畫放大 4 倍，線條依然乾淨</h3>
+        <div class="foot">
+          <span class="read">約 5 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="倍晰评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>倍晰（PixelLift）レビュー：イラストを 4 倍に拡大しても線はきれいなまま</h3>
+        <div class="foot">
+          <span class="read">約 5 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="倍晰评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>倍晰(PixelLift) 리뷰: 일러스트를 4배로 키워도 선은 깨끗하게</h3>
+        <div class="foot">
+          <span class="read">약 5분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="倍晰评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Espa&#241;ol</span>
+        </div>
+        <h3>An&#225;lisis de PixelLift (倍晰): ampl&#237;a ilustraciones 4&#215; sin perder nitidez</h3>
+        <div class="foot">
+          <span class="read">~5 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="倍晰评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Fran&#231;ais</span>
+        </div>
+        <h3>Test de PixelLift (倍晰) : agrandir une illustration 4&#215; sans la transformer en bouillie</h3>
+        <div class="foot">
+          <span class="read">~5 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="倍晰评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>PixelLift (倍晰) im Test: Illustrationen 4&#215; vergr&#246;&#223;ern, ohne dass alles verwischt</h3>
+        <div class="foot">
+          <span class="read">~5 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="倍晰评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Recensione di PixelLift (倍晰): ingrandisci le illustrazioni 4&#215; senza perdere nitidezza</h3>
+        <div class="foot">
+          <span class="read">~5 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="倍晰评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Portugu&#234;s (BR)</span>
+        </div>
+        <h3>An&#225;lise do PixelLift (倍晰): amplie ilustra&#231;&#245;es 4&#215; sem perder a nitidez</h3>
+        <div class="foot">
+          <span class="read">~5 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="倍晰评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор PixelLift (倍晰): увеличиваем иллюстрации в 4 раза без потери чёткости</h3>
+        <div class="foot">
+          <span class="read">~5 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="倍晰评测-ar-SA.html" dir="rtl" lang="ar">
+        <div class="card-meta">
+          <span class="locale-chip">ar-SA</span>
+          <span class="lang-name">العربية</span>
+        </div>
+        <h3>مراجعة PixelLift (倍晰): تكبير الرسوم التوضيحية 4&#215; دون فقدان الحدّة</h3>
+        <div class="foot">
+          <span class="read">~5 دقائق قراءة</span>
+          <span class="open">قراءة المقال
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>行动派（ActionTaker）评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="行动派评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>行动派 ActionTaker 评测：把「想做的事」印成一张小票</h3>
+        <div class="foot">
+          <span class="read">约 5 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="行动派评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>ActionTaker Review: Turn &quot;I Want To&quot; Into Steps — and Print the Proof</h3>
+        <div class="foot">
+          <span class="read">~5 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="行动派评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>行動派 ActionTaker 評測：把「想做的事」印成一張小票</h3>
+        <div class="foot">
+          <span class="read">約 5 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="行动派评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>行動派（ActionTaker）レビュー：「やりたい」をステップに変え、レシートに刻む</h3>
+        <div class="foot">
+          <span class="read">約 5 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="行动派评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>행동파(ActionTaker) 리뷰: &quot;하고 싶다&quot;를 단계로 바꾸고 영수증으로 남기기</h3>
+        <div class="foot">
+          <span class="read">약 5분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="行动派评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Espa&#241;ol</span>
+        </div>
+        <h3>An&#225;lisis de ActionTaker (行动派): convierte &quot;quiero&quot; en pasos y lo imprime en un recibo</h3>
+        <div class="foot">
+          <span class="read">~5 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="行动派评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Fran&#231;ais</span>
+        </div>
+        <h3>Test d&#39;ActionTaker (行动派) : transformer &#171; je veux &#187; en &#233;tapes — et l&#39;imprimer sur un ticket</h3>
+        <div class="foot">
+          <span class="read">~6 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="行动派评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>ActionTaker (行动派) im Test: aus „Ich will“ werden Schritte – gedruckt auf einem Beleg</h3>
+        <div class="foot">
+          <span class="read">~5 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="行动派评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Recensione di ActionTaker (行动派): trasforma &quot;voglio&quot; in passi e stampa la prova</h3>
+        <div class="foot">
+          <span class="read">~5 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="行动派评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Portugu&#234;s (BR)</span>
+        </div>
+        <h3>An&#225;lise do ActionTaker (行动派): transforme &quot;eu quero&quot; em passos e imprima o comprovante</h3>
+        <div class="foot">
+          <span class="read">~5 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="行动派评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор ActionTaker (行动派): превращаем &#171;хочу&#187; в шаги и печатаем чек</h3>
+        <div class="foot">
+          <span class="read">~5 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>FruitPass（水果密码）评测</h2>
+      <span class="count">按 locale 命名 · 共 10 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="FruitPass评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>FruitPass 评测：用一串水果代替主密码的本地密码库</h3>
+        <div class="foot">
+          <span class="read">约 5 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FruitPass评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>FruitPass Review: A Local Password Vault Where Your Master Password Is a Fruit Sequence</h3>
+        <div class="foot">
+          <span class="read">~5 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FruitPass评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>FruitPass 評測：用一串水果代替主密碼的本機密碼庫</h3>
+        <div class="foot">
+          <span class="read">約 5 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FruitPass评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>FruitPass レビュー：マスターパスワードが「果物の並び」になるローカルパスワード金庫</h3>
+        <div class="foot">
+          <span class="read">約 5 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FruitPass评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>FruitPass 리뷰: 마스터 비밀번호가 &#39;과일 순서&#39;가 되는 로컬 비밀번호 금고</h3>
+        <div class="foot">
+          <span class="read">약 5분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FruitPass评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Espa&#241;ol</span>
+        </div>
+        <h3>An&#225;lisis de FruitPass: una caja fuerte local donde tu contrase&#241;a maestra es una secuencia de frutas</h3>
+        <div class="foot">
+          <span class="read">~5 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FruitPass评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Fran&#231;ais</span>
+        </div>
+        <h3>Test de FruitPass : un coffre local dont le mot de passe ma&#238;tre est une suite de fruits</h3>
+        <div class="foot">
+          <span class="read">~5 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FruitPass评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>FruitPass im Test: ein lokaler Passwort-Tresor, dessen Master-Passwort eine Fruchtfolge ist</h3>
+        <div class="foot">
+          <span class="read">~5 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FruitPass评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Portugu&#234;s (BR)</span>
+        </div>
+        <h3>An&#225;lise do FruitPass: um cofre local onde sua senha mestra &#233; uma sequ&#234;ncia de frutas</h3>
+        <div class="foot">
+          <span class="read">~5 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FruitPass评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор FruitPass: локальное хранилище паролей, где мастер-пароль — последовательность фруктов</h3>
+        <div class="foot">
+          <span class="read">~5 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>Food Score（银针）评测</h2>
+      <span class="count">按 locale 命名 · 共 12 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="FoodScore评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>银针 Food Score 评测：两种食材配不配，0–100 分给你答案</h3>
+        <div class="foot">
+          <span class="read">约 5 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FoodScore评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Food Score Review: Pick Two Ingredients, Get a 0–100 Pairing Score</h3>
+        <div class="foot">
+          <span class="read">~5 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FoodScore评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>銀針 Food Score 評測：兩種食材配不配，0–100 分給你答案</h3>
+        <div class="foot">
+          <span class="read">約 5 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FoodScore评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>銀針 Food Score レビュー：2つの食材の相性を0〜100点で採点</h3>
+        <div class="foot">
+          <span class="read">約 5 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FoodScore评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>은침(Food Score) 리뷰: 두 식재료의 궁합을 0~100점으로</h3>
+        <div class="foot">
+          <span class="read">약 5분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FoodScore评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Espa&#241;ol</span>
+        </div>
+        <h3>An&#225;lisis de Food Score: elige dos ingredientes y obt&#233;n una puntuaci&#243;n de 0 a 100</h3>
+        <div class="foot">
+          <span class="read">~5 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FoodScore评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Fran&#231;ais</span>
+        </div>
+        <h3>Test de Food Score : choisissez deux ingr&#233;dients, obtenez une note de 0 &#224; 100</h3>
+        <div class="foot">
+          <span class="read">~5 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FoodScore评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Food Score im Test: Zwei Zutaten w&#228;hlen, eine Paarungsnote von 0 bis 100</h3>
+        <div class="foot">
+          <span class="read">~5 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FoodScore评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Recensione di Food Score: scegli due ingredienti, ottieni un punteggio da 0 a 100</h3>
+        <div class="foot">
+          <span class="read">~5 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FoodScore评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Portugu&#234;s (BR)</span>
+        </div>
+        <h3>An&#225;lise do Food Score: escolha dois ingredientes e receba uma nota de 0 a 100</h3>
+        <div class="foot">
+          <span class="read">~5 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FoodScore评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор Food Score: выберите два ингредиента — оценка сочетания от 0 до 100</h3>
+        <div class="foot">
+          <span class="read">~5 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="FoodScore评测-ar-SA.html" dir="rtl" lang="ar">
+        <div class="card-meta">
+          <span class="locale-chip">ar-SA</span>
+          <span class="lang-name">العربية</span>
+        </div>
+        <h3>مراجعة Food Score: اختر مكوّنين واحصل على درجة توافق من 0 إلى 100</h3>
+        <div class="foot">
+          <span class="read">~5 دقائق قراءة</span>
+          <span class="open">قراءة المقال
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>魔力修图（Magic Retouch）评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="魔力修图评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>魔力修图评测：祛痘不留痕，皮肤质感还在</h3>
+        <div class="foot">
+          <span class="read">约 5 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="魔力修图评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Magic Retouch (魔力修图) Review: Clear Blemishes, Keep Your Skin Texture</h3>
+        <div class="foot">
+          <span class="read">~5 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="魔力修图评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>魔力修圖評測：祛痘不留痕，皮膚質感還在</h3>
+        <div class="foot">
+          <span class="read">約 5 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="魔力修图评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>魔力修图 レビュー：ニキビを消して、肌の質感はそのまま</h3>
+        <div class="foot">
+          <span class="read">約 5 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="魔力修图评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>魔力修图 리뷰: 잡티는 지우고, 피부 결은 그대로</h3>
+        <div class="foot">
+          <span class="read">약 5분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="魔力修图评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Espa&#241;ol</span>
+        </div>
+        <h3>An&#225;lisis de 魔力修图 (Magic Retouch): borra los granos y conserva la textura de la piel</h3>
+        <div class="foot">
+          <span class="read">~5 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="魔力修图评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Fran&#231;ais</span>
+        </div>
+        <h3>Test de 魔力修图 (Magic Retouch) : effacer les imperfections, garder le grain de peau</h3>
+        <div class="foot">
+          <span class="read">~5 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="魔力修图评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>魔力修图 (Magic Retouch) im Test: Unreinheiten entfernen, Hauttextur behalten</h3>
+        <div class="foot">
+          <span class="read">~5 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="魔力修图评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Recensione di 魔力修图 (Magic Retouch): via le imperfezioni, la texture resta</h3>
+        <div class="foot">
+          <span class="read">~5 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="魔力修图评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Portugu&#234;s (BR)</span>
+        </div>
+        <h3>An&#225;lise do 魔力修图 (Magic Retouch): remova imperfei&#231;&#245;es e mantenha a textura da pele</h3>
+        <div class="foot">
+          <span class="read">~5 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="魔力修图评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор 魔力修图 (Magic Retouch): убираем несовершенства, сохраняя текстуру кожи</h3>
+        <div class="foot">
+          <span class="read">~5 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="section-head gap-top">
+      <h2>大火箭评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="大火箭评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>大火箭评测：一条订阅，一个按钮，桌面直接起飞</h3>
+        <div class="foot">
+          <span class="read">约 4 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="大火箭评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>大火箭評測：一條訂閱，一個按鈕，桌面直接起飛</h3>
+        <div class="foot">
+          <span class="read">約 4 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="大火箭评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>SwiftWing (大火箭) Review: One Subscription, One Button, Straight Off the Desktop</h3>
+        <div class="foot">
+          <span class="read">~4 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="大火箭评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>SwiftWing（大火箭）レビュー：サブスク1本、ボタン1つでデスクトップから飛び立つ</h3>
+        <div class="foot">
+          <span class="read">約 5 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="大火箭评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>SwiftWing(대화살) 리뷰: 구독 하나, 버튼 하나로 데스크톱에서 바로 이륙</h3>
+        <div class="foot">
+          <span class="read">약 6분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="大火箭评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>SwiftWing (大火箭) a fondo: una suscripción, un botón y despegas desde el escritorio</h3>
+        <div class="foot">
+          <span class="read">~5 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="大火箭评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de SwiftWing (大火箭) : un abonnement, un bouton, et ça décolle du bureau</h3>
+        <div class="foot">
+          <span class="read">~5 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="大火箭评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>SwiftWing (大火箭) im Test: ein Abo, ein Knopf, und der Desktop hebt ab</h3>
+        <div class="foot">
+          <span class="read">~4 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="大火箭评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>SwiftWing (大火箭): un abbonamento, un pulsante e si decolla dal desktop</h3>
+        <div class="foot">
+          <span class="read">~4 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="大火箭评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>SwiftWing (大火箭): uma assinatura, um botão e a decolagem direto da área de trabalho</h3>
+        <div class="foot">
+          <span class="read">~5 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="大火箭评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор SwiftWing (大火箭): одна подписка, одна кнопка — и рабочий стол взлетает</h3>
+        <div class="foot">
+          <span class="read">~4 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>鸟币评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="鸟币评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>鸟币评测：把技能做成自己的币，用一个网页管理它</h3>
+        <div class="foot">
+          <span class="read">约 3 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟币评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>鳥幣評測：把技能做成自己的幣，用一個網頁管理它</h3>
+        <div class="foot">
+          <span class="read">約 3 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟币评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Skill Coin (鸟币) Review: Turn Your Skills into Your Own Currency, Managed on One Web Page</h3>
+        <div class="foot">
+          <span class="read">~4 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟币评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>Skill Coin（鳥幣）レビュー：スキルを自分のコインにして、1つのWebページで管理する</h3>
+        <div class="foot">
+          <span class="read">約 4 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟币评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>Skill Coin(조비) 리뷰: 스킬을 나만의 코인으로 만들어 웹페이지 하나로 관리하기</h3>
+        <div class="foot">
+          <span class="read">약 5분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟币评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>Skill Coin (鸟币) a fondo: convierte tus habilidades en tu propia moneda y adminístrala desde una web</h3>
+        <div class="foot">
+          <span class="read">~4 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟币评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de Skill Coin (鸟币) : transformez vos compétences en votre propre monnaie, gérée sur une page web</h3>
+        <div class="foot">
+          <span class="read">~5 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟币评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Skill Coin (鸟币) im Test: Fähigkeiten werden zur eigenen Währung — verwaltet auf einer Webseite</h3>
+        <div class="foot">
+          <span class="read">~4 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟币评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Skill Coin (鸟币) sotto esame: trasforma le tue competenze nella tua moneta e gestiscila da una pagina web</h3>
+        <div class="foot">
+          <span class="read">~4 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟币评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do Skill Coin (鸟币): transforme suas habilidades na sua própria moeda e gerencie tudo em uma página web</h3>
+        <div class="foot">
+          <span class="read">~4 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟币评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор Skill Coin (鸟币): превратите навыки в собственную валюту и управляйте ею с одной веб-страницы</h3>
+        <div class="foot">
+          <span class="read">~3 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>拼页评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="拼页评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>拼页评测：把一堆 PNG 拖进窗口，得到一本规整的 PDF</h3>
+        <div class="foot">
+          <span class="read">约 3 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="拼页评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>拼頁評測：把一堆 PNG 拖進視窗，得到一本規整的 PDF</h3>
+        <div class="foot">
+          <span class="read">約 3 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="拼页评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Pinye review: drop a pile of PNGs into the window, get a tidy PDF</h3>
+        <div class="foot">
+          <span class="read">~4 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="拼页评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>拼頁（Pinye）レビュー：PNG をまとめて放り込むだけで、整った PDF になる</h3>
+        <div class="foot">
+          <span class="read">約 4 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="拼页评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>Pinye(핀예) 리뷰: PNG 더미를 창에 던져 넣으면 정돈된 PDF 한 부가 나옵니다</h3>
+        <div class="foot">
+          <span class="read">약 5분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="拼页评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>Pinye (拼页) a fondo: arrastra un montón de PNG a la ventana y obtén un PDF ordenado</h3>
+        <div class="foot">
+          <span class="read">~4 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="拼页评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de Pinye (拼页) : déposez un tas de PNG dans la fenêtre, repartez avec un PDF bien rangé</h3>
+        <div class="foot">
+          <span class="read">~4 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="拼页评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Pinye (拼页) im Test: PNG-Stapel ins Fenster ziehen, fertig ist das ordentliche PDF</h3>
+        <div class="foot">
+          <span class="read">~3 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="拼页评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Pinye (拼页) sotto esame: trascina un mucchio di PNG nella finestra e ottieni un PDF ordinate</h3>
+        <div class="foot">
+          <span class="read">~4 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="拼页评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do Pinye (拼页): arraste um monte de PNG para a janela e receba um PDF organizado</h3>
+        <div class="foot">
+          <span class="read">~4 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="拼页评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор Pinye (拼页): перетащите груду PNG в окно — и получите аккуратный PDF</h3>
+        <div class="foot">
+          <span class="read">~3 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>钥栈评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="钥栈评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>钥栈评测：左边本机，右边服务器，一台 Mac 上跑完的 SFTP 文件管理</h3>
+        <div class="foot">
+          <span class="read">约 3 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钥栈评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>鑰棧評測：左邊本機，右邊伺服器，一台 Mac 上跑完的 SFTP 檔案管理</h3>
+        <div class="foot">
+          <span class="read">約 3 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钥栈评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Yaozhan review: local on the left, server on the right — SFTP file management that runs on your Mac</h3>
+        <div class="foot">
+          <span class="read">~4 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钥栈评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>鑰棧（Yaozhan）レビュー：左がローカル、右がサーバー——Mac 上で完結する SFTP ファイル管理</h3>
+        <div class="foot">
+          <span class="read">約 4 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钥栈评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>Yaozhan(야오잔) 리뷰: 왼쪽은 로컬, 오른쪽은 서버 — Mac 한 대에서 끝나는 SFTP 파일 관리</h3>
+        <div class="foot">
+          <span class="read">약 5분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钥栈评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>Yaozhan (钥栈) a fondo: local a la izquierda, servidor a la derecha — gestión de archivos SFTP que corre en tu Mac</h3>
+        <div class="foot">
+          <span class="read">~4 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钥栈评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de Yaozhan (钥栈) : local à gauche, serveur à droite — une gestion de fichiers SFTP qui tourne sur votre Mac</h3>
+        <div class="foot">
+          <span class="read">~4 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钥栈评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Yaozhan (钥栈) im Test: lokal links, Server rechts — SFTP-Dateiverwaltung, die auf dem Mac läuft</h3>
+        <div class="foot">
+          <span class="read">~3 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钥栈评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Yaozhan (钥栈) sotto esame: locale a sinistra, server a destra — gestione file SFTP che gira sul tuo Mac</h3>
+        <div class="foot">
+          <span class="read">~4 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钥栈评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do Yaozhan (钥栈): local à esquerda, servidor à direita — gestão de arquivos SFTP que roda no seu Mac</h3>
+        <div class="foot">
+          <span class="read">~4 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钥栈评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор Yaozhan (钥栈): локально слева, сервер справа — SFTP-менеджмент файлов прямо на Mac</h3>
+        <div class="foot">
+          <span class="read">~3 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>鸟卡评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="鸟卡评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>鸟卡评测：九只小鸟，九句该说的话</h3>
+        <div class="foot">
+          <span class="read">约 3 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟卡评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>鳥卡評測：九隻小鳥，九句該說的話</h3>
+        <div class="foot">
+          <span class="read">約 3 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟卡评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Bird Cards review: nine little birds, nine things worth saying</h3>
+        <div class="foot">
+          <span class="read">~3 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟卡评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>鳥カード（Bird Cards）レビュー：9 羽の小鳥と、伝えるべき 9 つの言葉</h3>
+        <div class="foot">
+          <span class="read">約 4 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟卡评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>Bird Cards(버드 카드) 리뷰: 아홉 마리 새, 아홉 마디 전해야 할 말</h3>
+        <div class="foot">
+          <span class="read">약 4분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟卡评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>Bird Cards (鸟卡) a fondo: nueve pajaritos, nueve cosas que valen la pena decir</h3>
+        <div class="foot">
+          <span class="read">~4 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟卡评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de Bird Cards (鸟卡) : neuf petits oiseaux, neuf choses à dire</h3>
+        <div class="foot">
+          <span class="read">~4 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟卡评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Bird Cards (鸟卡) im Test: neun kleine Vögel, neun Sätze, die gesagt gehören</h3>
+        <div class="foot">
+          <span class="read">~3 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟卡评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Bird Cards (鸟卡) sotto esame: nove uccellini, nove cose che vale la pena dire</h3>
+        <div class="foot">
+          <span class="read">~4 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟卡评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise dos Bird Cards (鸟卡): nove passarinhos, nove coisas que valem a pena dizer</h3>
+        <div class="foot">
+          <span class="read">~3 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="鸟卡评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор Bird Cards (鸟卡): девять птичек — девять слов, которые стоит сказать</h3>
+        <div class="foot">
+          <span class="read">~3 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>直尺圆规评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="直尺圆规评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>直尺圆规评测：七张图形明信片，把观念画成可以寄出的东西</h3>
+        <div class="foot">
+          <span class="read">约 3 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="直尺圆规评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>直尺圓規評測：七張圖形明信片，把觀念畫成可以寄出的東西</h3>
+        <div class="foot">
+          <span class="read">約 3 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="直尺圆规评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Ruler &amp; Compass review: seven graphic postcards that turn ideas into something you can mail</h3>
+        <div class="foot">
+          <span class="read">~3 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="直尺圆规评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>直尺円規（Ruler &amp; Compass）レビュー：観念を「送れるもの」にした 7 枚の図形ポストカード</h3>
+        <div class="foot">
+          <span class="read">約 3 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="直尺圆规评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>Ruler &amp; Compass(자와 컴퍼스) 리뷰: 관념을 '보낼 수 있는 것'으로 그린 7장의 도형 엽서</h3>
+        <div class="foot">
+          <span class="read">약 4분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="直尺圆规评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>Ruler &amp; Compass (直尺圆规) a fondo: siete postales gráficas que convierten ideas en algo enviable</h3>
+        <div class="foot">
+          <span class="read">~3 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="直尺圆规评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de Ruler &amp; Compass (直尺圆规) : sept cartes postales graphiques qui transforment les idées en objets à envoyer</h3>
+        <div class="foot">
+          <span class="read">~4 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="直尺圆规评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Ruler &amp; Compass (直尺圆规) im Test: sieben Grafik-Postkarten, die Ideen verschickbar machen</h3>
+        <div class="foot">
+          <span class="read">~3 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="直尺圆规评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Ruler &amp; Compass (直尺圆规) sotto esame: sette cartoline grafiche che trasformano le idee in qualcosa da spedire</h3>
+        <div class="foot">
+          <span class="read">~3 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="直尺圆规评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do Ruler &amp; Compass (直尺圆规): sete postais gráficos que transformam ideias em algo enviável</h3>
+        <div class="foot">
+          <span class="read">~3 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="直尺圆规评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор Ruler &amp; Compass (直尺圆规): семь графических открыток, превращающих идеи в то, что можно отправить</h3>
+        <div class="foot">
+          <span class="read">~3 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>LUCKY.exe 评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="LUCKY评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>LUCKY.exe 评测：按下回车，抽一张命运写好的剧情卡</h3>
+        <div class="foot">
+          <span class="read">约 3 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="LUCKY评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>LUCKY.exe 評測：按下 Enter，抽一張命運寫好的劇情卡</h3>
+        <div class="foot">
+          <span class="read">約 3 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="LUCKY评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>LUCKY.exe review: press Enter, draw a story card fate has already written</h3>
+        <div class="foot">
+          <span class="read">~4 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="LUCKY评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>LUCKY.exe レビュー：Enter を押して、運命が書いた物語カードを 1 枚引く</h3>
+        <div class="foot">
+          <span class="read">約 4 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="LUCKY评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>LUCKY.exe(럭키.exe) 리뷰: Enter를 누르면 운명이 써 둔 이야기 카드가 나옵니다</h3>
+        <div class="foot">
+          <span class="read">약 4분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="LUCKY评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>LUCKY.exe a fondo: pulsa Enter y saca una tarjeta de historia que el destino ya escribió</h3>
+        <div class="foot">
+          <span class="read">~4 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="LUCKY评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de LUCKY.exe : appuyez sur Entrée, tirez une carte d'histoire déjà écrite par le destin</h3>
+        <div class="foot">
+          <span class="read">~4 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="LUCKY评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>LUCKY.exe im Test: Enter drücken, eine vom Schicksal geschriebene Story-Karte ziehen</h3>
+        <div class="foot">
+          <span class="read">~3 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="LUCKY评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>LUCKY.exe sotto esame: premi Invio e pesca una carta storia che il destino ha già scritto</h3>
+        <div class="foot">
+          <span class="read">~4 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="LUCKY评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do LUCKY.exe: aperte Enter e tire uma carta de história que o destino já escreveu</h3>
+        <div class="foot">
+          <span class="read">~4 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="LUCKY评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор LUCKY.exe: нажмите Enter — и вытяните карту истории, которую судьба уже написала</h3>
+        <div class="foot">
+          <span class="read">~3 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>硬核超人评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="硬核超人评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>硬核超人评测：六张明信片，把「内在超能力」印在纸上</h3>
+        <div class="foot">
+          <span class="read">约 3 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="硬核超人评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>硬核超人評測：六張明信片，把「內在超能力」印在紙上</h3>
+        <div class="foot">
+          <span class="read">約 3 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="硬核超人评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Hardcore Superman review: six postcards that print your inner superpowers on paper</h3>
+        <div class="foot">
+          <span class="read">~3 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="硬核超人评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>硬核超人（Hardcore Superman）レビュー：6 枚のポストカードが「内なる超能力」を紙に刷る</h3>
+        <div class="foot">
+          <span class="read">約 4 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="硬核超人评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>Hardcore Superman(하드코어 슈퍼맨) 리뷰: '내면의 초능력'을 종이에 인쇄한 6장의 엽서</h3>
+        <div class="foot">
+          <span class="read">약 4분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="硬核超人评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>Hardcore Superman (硬核超人) a fondo: seis postales que imprimen tus superpoderes internos en papel</h3>
+        <div class="foot">
+          <span class="read">~3 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="硬核超人评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de Hardcore Superman (硬核超人) : six cartes postales qui impriment vos superpouvoirs intérieurs sur papier</h3>
+        <div class="foot">
+          <span class="read">~4 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="硬核超人评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Hardcore Superman (硬核超人) im Test: sechs Postkarten, die innere Superkräfte auf Papier bringen</h3>
+        <div class="foot">
+          <span class="read">~3 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="硬核超人评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Hardcore Superman (硬核超人) sotto esame: sei cartoline che stampano i tuoi superpoteri interiori sulla carta</h3>
+        <div class="foot">
+          <span class="read">~3 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="硬核超人评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do Hardcore Superman (硬核超人): seis postais que imprimem seus superpoderes internos no papel</h3>
+        <div class="foot">
+          <span class="read">~3 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="硬核超人评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор Hardcore Superman (硬核超人): шесть открыток, печатающих внутренние суперсилы на бумаге</h3>
+        <div class="foot">
+          <span class="read">~3 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>真挚到底评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="真挚到底评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>真挚到底评测：一张开在浏览器里的九首歌数字唱片</h3>
+        <div class="foot">
+          <span class="read">约 3 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="真挚到底评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>真摯到底評測：一張開在瀏覽器裡的九首歌數位唱片</h3>
+        <div class="foot">
+          <span class="read">約 3 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="真挚到底评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Sincerely to the End review: a nine-song digital record that lives in your browser</h3>
+        <div class="foot">
+          <span class="read">~3 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="真挚到底评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>真摯到底（Sincerely to the End）レビュー：ブラウザの中で回る、9 曲入りのデジタルレコード</h3>
+        <div class="foot">
+          <span class="read">約 3 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="真挚到底评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>Sincerely to the End(진지하게 끝까지) 리뷰: 브라우저 안에서 도는 9곡짜리 디지털 레코드</h3>
+        <div class="foot">
+          <span class="read">약 4분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="真挚到底评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>Sincerely to the End (真挚到底) a fondo: un disco digital de nueve canciones que vive en el navegador</h3>
+        <div class="foot">
+          <span class="read">~3 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="真挚到底评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de Sincerely to the End (真挚到底) : un disque numérique de neuf chansons qui vit dans votre navigateur</h3>
+        <div class="foot">
+          <span class="read">~3 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="真挚到底评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Sincerely to the End (真挚到底) im Test: eine digitale Platte mit neun Songs, die im Browser rotiert</h3>
+        <div class="foot">
+          <span class="read">~3 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="真挚到底评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Sincerely to the End (真挚到底) sotto esame: un disco digitale da nove canzoni che vive nel browser</h3>
+        <div class="foot">
+          <span class="read">~3 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="真挚到底评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do Sincerely to the End (真挚到底): um disco digital de nove faixas que vive no navegador</h3>
+        <div class="foot">
+          <span class="read">~3 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="真挚到底评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор Sincerely to the End (真挚到底): цифровая пластинка из девяти песен, живущая в браузере</h3>
+        <div class="foot">
+          <span class="read">~3 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>计划明信片评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="计划明信片评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>计划明信片评测：七首歌，七张可以打印的封面明信片</h3>
+        <div class="foot">
+          <span class="read">约 3 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="计划明信片评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>計劃明信片評測：七首歌，七張可以列印的封面明信片</h3>
+        <div class="foot">
+          <span class="read">約 3 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="计划明信片评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Planned Postcards review: seven songs, seven printable cover postcards</h3>
+        <div class="foot">
+          <span class="read">~3 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="计划明信片评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>計画ポストカード（Planned Postcards）レビュー：7 曲と、印刷できる 7 枚のジャケットポストカード</h3>
+        <div class="foot">
+          <span class="read">約 3 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="计划明信片评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>Planned Postcards(계획 엽서) 리뷰: 7곡과 인쇄할 수 있는 7장의 커버 엽서</h3>
+        <div class="foot">
+          <span class="read">약 4분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="计划明信片评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>Planned Postcards (计划明信片) a fondo: siete canciones y siete portadas-postal imprimibles</h3>
+        <div class="foot">
+          <span class="read">~3 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="计划明信片评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de Planned Postcards (计划明信片) : sept chansons, sept pochettes-cartes postales imprimables</h3>
+        <div class="foot">
+          <span class="read">~3 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="计划明信片评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Planned Postcards (计划明信片) im Test: sieben Songs, sieben druckbare Postkarten-Cover</h3>
+        <div class="foot">
+          <span class="read">~3 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="计划明信片评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Planned Postcards (计划明信片) sotto esame: sette canzoni e sette copertine-cartolina stampabili</h3>
+        <div class="foot">
+          <span class="read">~3 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="计划明信片评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do Planned Postcards (计划明信片): sete canções e sete capas-postal imprimíveis</h3>
+        <div class="foot">
+          <span class="read">~3 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="计划明信片评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор Planned Postcards (计划明信片): семь песен и семь печатных обложек-открыток</h3>
+        <div class="foot">
+          <span class="read">~3 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>甜甜的光评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="甜甜的光评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>甜甜的光评测：十四首歌，一台只负责让光转起来的极简播放器</h3>
+        <div class="foot">
+          <span class="read">约 3 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="甜甜的光评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>甜甜的光評測：十四首歌，一台只負責讓光轉起來的極簡播放器</h3>
+        <div class="foot">
+          <span class="read">約 3 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="甜甜的光评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Sweet Light review: fourteen songs and a minimalist player that only keeps the light turning</h3>
+        <div class="foot">
+          <span class="read">~3 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="甜甜的光评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>甜甜の光（Sweet Light）レビュー：14 曲と、光を回すことだけを引き受けるミニマルプレイヤー</h3>
+        <div class="foot">
+          <span class="read">約 3 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="甜甜的光评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>Sweet Light(달콤한 빛) 리뷰: 14곡과, 빛을 돌리는 일만 맡는 미니멀 플레이어</h3>
+        <div class="foot">
+          <span class="read">약 3분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="甜甜的光评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>Sweet Light (甜甜的光) a fondo: catorce canciones y un reproductor minimalista que solo se ocupa de que la luz siga girando</h3>
+        <div class="foot">
+          <span class="read">~3 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="甜甜的光评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de Sweet Light (甜甜的光) : quatorze chansons et un lecteur minimaliste qui ne s'occupe que de faire tourner la lumière</h3>
+        <div class="foot">
+          <span class="read">~3 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="甜甜的光评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Sweet Light (甜甜的光) im Test: vierzehn Songs und ein minimalistischer Player, der nur das Licht am Drehen hält</h3>
+        <div class="foot">
+          <span class="read">~3 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="甜甜的光评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Sweet Light (甜甜的光) sotto esame: quattordici canzoni e un lettore minimalista che si occupa solo di far girare la luce</h3>
+        <div class="foot">
+          <span class="read">~3 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="甜甜的光评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do Sweet Light (甜甜的光): catorze canções e um player minimalista que só cuida de manter a luz girando</h3>
+        <div class="foot">
+          <span class="read">~3 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="甜甜的光评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор Sweet Light (甜甜的光): четырнадцать песен и минималистичный плеер, занятый только тем, чтобы свет продолжал вращаться</h3>
+        <div class="foot">
+          <span class="read">~3 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>行动派听歌台评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="听歌台评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>行动派听歌台评测：七首歌的卡拉OK机，还能缩成一个小窗陪你干活</h3>
+        <div class="foot">
+          <span class="read">约 3 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="听歌台评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>行動派聽歌台評測：七首歌的卡拉OK機，還能縮成一個小窗陪你幹活</h3>
+        <div class="foot">
+          <span class="read">約 3 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="听歌台评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>ActionTaker Jukebox review: a seven-song karaoke machine that shrinks into a corner window while you work</h3>
+        <div class="foot">
+          <span class="read">~3 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="听歌台评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>行動派ジュークボックス（听歌台）レビュー：7 曲のカラオケ機、作業中は小さな窓に縮む</h3>
+        <div class="foot">
+          <span class="read">約 3 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="听歌台评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>ActionTaker Jukebox(노래방 주크박스) 리뷰: 작업 중엔 작은 창으로 줄어드는 7곡 카라오케</h3>
+        <div class="foot">
+          <span class="read">약 4분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="听歌台评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>ActionTaker Jukebox (听歌台) a fondo: una máquina de karaoke de siete canciones que se encoge en una ventanita mientras trabajas</h3>
+        <div class="foot">
+          <span class="read">~3 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="听歌台评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test d'ActionTaker Jukebox (听歌台) : un karaoké de sept chansons qui se réduit en petite fenêtre pendant que vous travaillez</h3>
+        <div class="foot">
+          <span class="read">~4 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="听歌台评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>ActionTaker Jukebox (听歌台) im Test: eine Karaoke-Maschine mit sieben Songs, die sich bei der Arbeit in ein Eckfenster schrumpft</h3>
+        <div class="foot">
+          <span class="read">~3 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="听歌台评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>ActionTaker Jukebox (听歌台) sotto esame: una macchina karaoke da sette canzoni che si rimpicciolisce in una finestrella mentre lavori</h3>
+        <div class="foot">
+          <span class="read">~3 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="听歌台评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do ActionTaker Jukebox (听歌台): uma máquina de karaokê de sete canções que encolhe numa janelinha enquanto você trabalha</h3>
+        <div class="foot">
+          <span class="read">~3 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="听歌台评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор ActionTaker Jukebox (听歌台): караоке-машина на семь песен, сжимающаяся в окошко, пока вы работаете</h3>
+        <div class="foot">
+          <span class="read">~3 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>钻石王老五评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="钻石王老五评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>钻石王老五评测：把太阳的一生做成一枚唱片，七首歌陪你走到白矮星</h3>
+        <div class="foot">
+          <span class="read">约 3 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钻石王老五评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>鑽石王老五評測：把太陽的一生做成一枚唱片，七首歌陪你走到白矮星</h3>
+        <div class="foot">
+          <span class="read">約 3 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钻石王老五评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Diamond Bachelor (钻石王老五) Review: The Sun's Entire Life as a Record, with Seven Songs Playing Along the Way to White Dwarf</h3>
+        <div class="foot">
+          <span class="read">~4 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钻石王老五评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>ダイヤモンド・バチェラー（钻石王老五）レビュー：太陽の一生を一枚のレコードに、7曲とともに白色矮星まで</h3>
+        <div class="foot">
+          <span class="read">約 4 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钻石王老五评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>다이아몬드 총각(钻石王老五) 리뷰: 태양의 일생을 한 장의 레코드로, 일곱 곡과 함께 백색왜성까지</h3>
+        <div class="foot">
+          <span class="read">약 4분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钻石王老五评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>Análisis de Diamond Bachelor (钻石王老五): la vida entera del Sol hecha un disco, con siete canciones hasta la enana blanca</h3>
+        <div class="foot">
+          <span class="read">~4 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钻石王老五评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de Diamond Bachelor (钻石王老五) : toute la vie du Soleil en un disque, sept chansons jusqu'à la naine blanche</h3>
+        <div class="foot">
+          <span class="read">~4 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钻石王老五评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Diamond Bachelor (钻石王老五) im Test: das ganze Leben der Sonne als Schallplatte, sieben Lieder bis zum Weißen Zwerg</h3>
+        <div class="foot">
+          <span class="read">~3 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钻石王老五评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Diamond Bachelor (钻石王老五) sotto esame: l'intera vita del Sole in un disco, sette canzoni fino alla nana bianca</h3>
+        <div class="foot">
+          <span class="read">~4 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钻石王老五评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do Diamond Bachelor (钻石王老五): a vida inteira do Sol num disco, sete canções até a anã branca</h3>
+        <div class="foot">
+          <span class="read">~4 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="钻石王老五评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор Diamond Bachelor (钻石王老五): вся жизнь Солнца как пластинка, семь песен до белого карлика</h3>
+        <div class="foot">
+          <span class="read">~3 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <div class="section-head gap-top">
+      <h2>迷之情商评测</h2>
+      <span class="count">按 locale 命名 · 共 11 篇</span>
+    </div>
+
+    <div class="grid">
+
+      <a class="card" href="迷之情商评测-zh-Hans.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hans</span>
+          <span class="lang-name">简体中文</span>
+        </div>
+        <h3>迷之情商评测：十张情绪贴纸，把说不出口的话贴出来</h3>
+        <div class="foot">
+          <span class="read">约 3 分钟</span>
+          <span class="open">阅读全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="迷之情商评测-zh-Hant.html">
+        <div class="card-meta">
+          <span class="locale-chip">zh-Hant</span>
+          <span class="lang-name">繁體中文</span>
+        </div>
+        <h3>迷之情商評測：十張情緒貼紙，把說不出口的話貼出來</h3>
+        <div class="foot">
+          <span class="read">約 3 分鐘</span>
+          <span class="open">閱讀全文
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="迷之情商评测-en-US.html">
+        <div class="card-meta">
+          <span class="locale-chip">en-US</span>
+          <span class="lang-name">English</span>
+        </div>
+        <h3>Mízhi EQ (迷之情商) Review: Ten Emotion Stickers for the Words You Can't Say Out Loud</h3>
+        <div class="foot">
+          <span class="read">~3 min read</span>
+          <span class="open">Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="迷之情商评测-ja.html">
+        <div class="card-meta">
+          <span class="locale-chip">ja</span>
+          <span class="lang-name">日本語</span>
+        </div>
+        <h3>迷之情商（ミージーチンシャン）レビュー：言えない気持ちを貼り出す、10枚の感情ステッカー</h3>
+        <div class="foot">
+          <span class="read">約 3 分</span>
+          <span class="open">記事を読む
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="迷之情商评测-ko.html">
+        <div class="card-meta">
+          <span class="locale-chip">ko</span>
+          <span class="lang-name">한국어</span>
+        </div>
+        <h3>미지감성(迷之情商) 리뷰: 말하지 못하는 마음을 붙이는 열 장의 감정 스티커</h3>
+        <div class="foot">
+          <span class="read">약 4분</span>
+          <span class="open">전문 읽기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="迷之情商评测-es-ES.html">
+        <div class="card-meta">
+          <span class="locale-chip">es-ES</span>
+          <span class="lang-name">Español</span>
+        </div>
+        <h3>Análisis de Mízhi EQ (迷之情商): diez stickers de emoción para lo que no se puede decir en voz alta</h3>
+        <div class="foot">
+          <span class="read">~3 min de lectura</span>
+          <span class="open">Leer artículo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="迷之情商评测-fr-FR.html">
+        <div class="card-meta">
+          <span class="locale-chip">fr-FR</span>
+          <span class="lang-name">Français</span>
+        </div>
+        <h3>Test de Mízhi EQ (迷之情商) : dix stickers d'émotion pour ce qu'on n'arrive pas à dire</h3>
+        <div class="foot">
+          <span class="read">~4 min de lecture</span>
+          <span class="open">Lire l'article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="迷之情商评测-de-DE.html">
+        <div class="card-meta">
+          <span class="locale-chip">de-DE</span>
+          <span class="lang-name">Deutsch</span>
+        </div>
+        <h3>Mízhi EQ (迷之情商) im Test: zehn Emotions-Sticker für das, was man nicht aussprechen kann</h3>
+        <div class="foot">
+          <span class="read">~3 Min. Lesezeit</span>
+          <span class="open">Zum Artikel
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="迷之情商评测-it.html">
+        <div class="card-meta">
+          <span class="locale-chip">it</span>
+          <span class="lang-name">Italiano</span>
+        </div>
+        <h3>Mízhi EQ (迷之情商) sotto esame: dieci sticker emotivi per le parole che non riesci a dire</h3>
+        <div class="foot">
+          <span class="read">~3 min di lettura</span>
+          <span class="open">Leggi l'articolo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="迷之情商评测-pt-BR.html">
+        <div class="card-meta">
+          <span class="locale-chip">pt-BR</span>
+          <span class="lang-name">Português (BR)</span>
+        </div>
+        <h3>Análise do Mízhi EQ (迷之情商): dez figurinhas de emoção para o que não se consegue dizer em voz alta</h3>
+        <div class="foot">
+          <span class="read">~3 min de leitura</span>
+          <span class="open">Ler artigo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card" href="迷之情商评测-ru.html">
+        <div class="card-meta">
+          <span class="locale-chip">ru</span>
+          <span class="lang-name">Русский</span>
+        </div>
+        <h3>Обзор Mízhi EQ (迷之情商): десять эмоциональных стикеров для того, что не сказать вслух</h3>
+        <div class="foot">
+          <span class="read">~3 мин чтения</span>
+          <span class="open">Читать статью
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>随手拍 · 墨稿 · 倍晰 · 行动派 · FruitPass · Food Score · 魔力修图 · 大火箭 · 鸟币 · 拼页 · 钥栈 · 鸟卡 · 直尺圆规 · LUCKY.exe · 硬核超人 · 真挚到底 · 计划明信片 · 甜甜的光 · 听歌台 · 钻石王老五 · 迷之情商 · 多语言评测索引 · 文章为 Markdown 源文件，渲染为 HTML 发布</span>
+    <span>
+      <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">随手拍 App Store</a>
+      &nbsp;·&nbsp;
+      <a href="https://apps.apple.com/app/id6835432692" target="_blank" rel="noopener">墨稿 App Store</a>
+      &nbsp;·&nbsp;
+      <a href="https://apps.apple.com/app/id6835278538" target="_blank" rel="noopener">倍晰 App Store</a>
+      &nbsp;·&nbsp;
+      <a href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">行动派 App Store</a>
+      &nbsp;·&nbsp;
+      <a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">FruitPass App Store</a>
+      &nbsp;·&nbsp;
+      <a href="https://apps.apple.com/app/id6835315998" target="_blank" rel="noopener">Food Score App Store</a>
+      &nbsp;·&nbsp;
+      <a href="https://apps.apple.com/app/id6837596866" target="_blank" rel="noopener">魔力修图 App Store</a>
+      &nbsp;·&nbsp;
+      <a href="https://xingdongpai.com/suishoupai/" target="_blank" rel="noopener">随手拍官网</a>
+      &nbsp;·&nbsp;
+      <a href="https://xingdongpai.com/suishoupai/privacy.html" target="_blank" rel="noopener">隐私政策</a>
+      &nbsp;·&nbsp;
+      <a href="https://xingdongpai.com/magic/" target="_blank" rel="noopener">魔力修图官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

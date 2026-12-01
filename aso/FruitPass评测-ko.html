@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FruitPass 리뷰: 마스터 비밀번호가 &#39;과일 순서&#39;가 되는 로컬 비밀번호 금고</title>
+<meta name="description" content="키워드: FruitPass, 비밀번호 관리, 과일 비밀번호, 로컬 저장, PBKDF2, 클라우드 동기화 없음">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> FruitPass · BLOG</span>
+  <span class="lang-pill">ko</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 목록으로</a>
+      <span class="locale-chip">ko</span>
+      <span class="lang-name">한국어</span>
+    </div>
+    <h1 class="page-title">FruitPass 리뷰: 마스터 비밀번호가 &#39;과일 순서&#39;가 되는 로컬 비밀번호 금고</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>키워드: FruitPass, 비밀번호 관리, 과일 비밀번호, 로컬 저장, PBKDF2, 클라우드 동기화 없음</p></blockquote>
+      <p>비밀번호 관리자의 최대 적은 해커가 아니라 &quot;마스터 비밀번호를 잊었다&quot;입니다. 대소문자&#183;숫자&#183;기호를 섞은 20자리 비밀번호는 이론상 완벽하지만, 실제로는 가장 필요한 순간에 잊히곤 합니다.</p>
+<p><strong>FruitPass</strong> 는 발상을 바꿨습니다. 마스터 비밀번호를 과일 나열로 만드는 것입니다. 과일 6~16개를 순서대로 탭하면 당신의 &#39;바구니&#39;가 열립니다. 기호도, 키보드도 없으니 &quot;비밀번호를 잊는&quot; 상황 자체가 줄어듭니다.</p>
+<h2>1. 마스터 비밀번호는 과일의 나열</h2>
+<p>FruitPass를 열면 입력창이 아니라 과수원이 나타납니다. 16가지 과일을 순서대로 탭해 해제 순서를 만듭니다.</p>
+<ul><li>길이는 6~16개, 직접 정합니다;</li><li>같은 과일은 두 번 나올 수 없습니다;</li><li>순서 자체가 비밀번호 — 사과→바나나와 바나나→사과는 전혀 다릅니다.</li></ul>
+<p>전통적인 비밀번호 관리자에 익숙할수록 첫 해제 경험은 놀랍게도 편안합니다. 몇 번째 자리에 무슨 기호였는지 떠올릴 필요도, 대소문자를 바꿀 필요도 없이 몇 번 탭하면 들어갑니다.</p>
+<h2>2. 16가지 과일, 조합은 충분히 많다</h2>
+<p>16가지 과일을 중복 없이 배열하고 6개부터 시작 — 조합 공간이 얼마나 큰지 FruitPass가 직접 계산해 보여줍니다.</p>
+<p>내장 생성기는 <strong>무작위 과일 비밀번호를 생성</strong>하고, 고르는 동안 <strong>가능한 배열 수와 엔트로피</strong>를 실시간으로 표시한 뒤 한 번의 탭으로 복사합니다.</p>
+<p>&quot;안전한 느낌&quot;이 아니라 강도를 눈앞에 놓는 설계입니다. 하나 늘 때마다 자릿수가 뛰어오릅니다.</p>
+<h2>3. 비밀번호 금고의 기본 기능은 다 갖췄다</h2>
+<p>과일 나열은 열쇠일 뿐, 바구니 안에는 제대로 된 비밀번호 데이터가 담깁니다.</p>
+<ul><li>제목, URL, 사용자 이름, 메모, 비밀번호를 개수 제한 없이 저장;</li><li>바구니 즉시 검색;</li><li>어떤 비밀번호든 한 번의 탭으로 클립보드에 복사;</li><li>민감한 필드 표시/숨기기;</li><li>저장한 웹사이트를 Safari로 열기;</li><li>JSON 백업 내보내기와 다른 기기에서 가져오기;</li><li>마스터 비밀번호는 언제든 변경.</li></ul>
+<h2>4. 모든 것은 iPhone 안에</h2>
+<p>FruitPass의 프라이버시 모델은 철저합니다.</p>
+<ul><li><strong>계정 없음, 클라우드 없음, 추적 없음</strong>;</li><li>바구니는 앱 샌드박스 안의 로컬 SQLite 데이터베이스에 저장;</li><li>과일 나열은 <strong>솔트가 적용된 12만 라운드 PBKDF2-SHA256</strong>으로 해시되며 평문으로 저장되지 않습니다;</li><li>로그인할 서버도, 켤 동기화도 없습니다.</li></ul>
+<p>즉, 서버가 없으면 서버 침해 사건도 없고, 동기화가 없으면 전송 중 노출 지점도 없습니다.</p>
+<h2>5. 한 줄씩 검증 가능한 프라이버시 선언</h2>
+<ul><li>분석 없음, 광고 없음, 서드파티 SDK 없음;</li><li>어떤 네트워크 요청도 없음;</li><li>데이터가 앱을 떠나는 순간은 단 두 가지: 복사를 탭할 때, 백업을 내보낼 때.</li></ul>
+<h2>6. 꼭 알아야 할 경고</h2>
+<p>FruitPass 스스로의 경고를 그대로 전합니다. <strong>과일 나열이 곧 열쇠입니다. 안전한 곳에 보관하세요 — FruitPass는 복구해 줄 수 없습니다.</strong></p>
+<p>이것이 로컬 우선 설계의 이면입니다. 서버가 비밀번호를 재설정할 수 없다는 것은, 서버가 대신 보관해 줄 수도 없다는 뜻. 기기를 바꿀 때는 JSON 백업으로 바구니를 옮기세요.</p>
+<h2>7. 장점과 단점</h2>
+<p><strong>장점</strong></p>
+<ul><li>마스터 비밀번호가 탭 방식 과일 나열로 — 잊기 어렵고 입력할 필요 없음;</li><li>생성기가 배열 수와 엔트로피를 시각화;</li><li>로컬 SQLite + 솔트 PBKDF2-SHA256, 평문 저장 없음;</li><li>계정&#183;클라우드&#183;추적&#183;통신 모두 없음;</li><li>검색, 복사, 표시 전환, Safari 연결, JSON 백업.</li></ul>
+<p><strong>단점</strong></p>
+<ul><li><strong>클라우드 동기화 없음</strong> — 설계상 선택이지만 여러 기기 사용자는 수동 이전 필요;</li><li><strong>UI는 영어와 중국어 간체뿐</strong>;</li><li><strong>분실한 나열은 복구 불가</strong>, 열쇠 관리 책임은 전적으로 사용자;</li><li>자동 채우기 확장 같은 시스템 통합은 없음.</li></ul>
+<h2>8. 누구에게</h2>
+<ul><li>&quot;잊기 어려운&quot; 마스터 비밀번호를 클라우드 없이 원하는 사람;</li><li>항목 수는 많지 않지만 제대로 관리하고 싶은 사용자;</li><li>로컬 우선, 데이터의 행방을 직접 쥐고 싶은 사람;</li><li>터치 기반 해제 방식을 좋아하는 사람.</li></ul>
+<p>기기 간 실시간 동기화나 브라우저 자동 채우기가 필수라면 현재 FruitPass는 답이 아닙니다. 하지만 &quot;완전히 내 것&quot;인 금고를 원한다면, 그 설계는 군더더기 없이 믿음직합니다.</p>
+<h2>FAQ</h2>
+<p><strong>과일 나열이 정말 비밀번호보다 안전한가요?</strong> 안전성은 길이와 무작위성에 달렸습니다. FruitPass는 16가지 과일에서 중복 없이 6~16개의 나열을 제공하고, 생성기가 배열 수와 엔트로피를 보여줍니다. 충분히 긴 무작위 나열이면 공간이 매우 큽니다. 좋은 습관과 함께 쓰고, 나열은 안전하게 보관하세요.</p>
+<p><strong>비밀번호는 어디에 저장되나요? 업로드되나요?</strong> 앱 샌드박스 안의 로컬 SQLite 데이터베이스에, 솔트 PBKDF2-SHA256 해시로 저장됩니다. 클라우드 없음, 통신 없음, 업로드 없음.</p>
+<p><strong>기기를 바꾸면 어떻게 하나요?</strong> JSON 백업을 내보내 새 기기에서 가져옵니다. 클라우드 동기화가 없어 이전은 수동입니다.</p>
+<p><strong>과일 나열을 잊으면?</strong> 복구할 수 없습니다 — 개발자가 명시합니다. 미리 백업하고 나열은 안전한 곳에 두세요.</p>
+<p><strong>UI 지원 언어는?</strong> 영어와 중국어 간체, 기기 언어를 따릅니다.</p>
+<p><strong>어디서 받나요?</strong> App Store에서 &quot;FruitPass&quot; 검색, 또는: <a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">https://apps.apple.com/app/id6835279979</a></p>
+<h2>총평</h2>
+<p>FruitPass는 비밀번호 관리에서 가장 비인간적인 단계 — 복잡한 마스터 비밀번호 암기 — 를 가장 인간적인 동작으로 바꿉니다. 과일 몇 개를 탭하는 것. <strong>로컬 저장, 솔트 해시, 계정&#183;클라우드&#183;추적 없음</strong> — &quot;비밀번호를 잊었다&quot;가 근본부터 덜 일어나는 설계입니다.</p>
+<p><strong>App Store에서 &quot;FruitPass Fruit Password&quot; 검색, 또는 <a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">apps.apple.com/app/id6835279979</a> 방문.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">목록으로</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>FruitPass · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

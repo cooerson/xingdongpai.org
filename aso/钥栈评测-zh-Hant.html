@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鑰棧評測：左邊本機，右邊伺服器，一台 Mac 上跑完的 SFTP 檔案管理</title>
+<meta name="description" content="關鍵詞：鑰棧, Yaozhan, SFTP 用戶端, 雙欄檔案管理, 伺服器上傳下載, macOS, 本機處理, 鑰匙串">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 钥栈 Yaozhan · BLOG</span>
+  <span class="lang-pill">zh-Hant</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 返回索引</a>
+      <span class="locale-chip">zh-Hant</span>
+      <span class="lang-name">繁體中文</span>
+    </div>
+    <h1 class="page-title">鑰棧評測：左邊本機，右邊伺服器，一台 Mac 上跑完的 SFTP 檔案管理</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>關鍵詞：鑰棧, Yaozhan, SFTP 用戶端, 雙欄檔案管理, 伺服器上傳下載, macOS, 本機處理, 鑰匙串</p></blockquote>
+      <p>改網站、傳素材、備份檔案——只要和伺服器打過交道，就繞不開 SFTP。多數用戶端要麼重得像 IDE，要麼輕得連進度條都不給。<strong>鑰棧（Yaozhan）</strong>選了中間那條路：一個 macOS 原生應用，左邊本機、右邊伺服器，兩欄並列，拖一下就傳。</p>
+<h2>1. 雙欄佈局：檔案管理該有的樣子</h2>
+<p>鑰棧的主介面是經典的雙欄結構：左邊是你 Mac 上的資料夾，右邊是遠端伺服器上的目錄。兩側都能瀏覽、切換目錄，傳輸就是從一個欄拖到另一個欄。</p>
+<p>沒有藏在選單深處的「上傳/下載」對話框，檔案在哪、要放到哪，始終一目了然。</p>
+<h2>2. 儲存站點：一次設定，隨時連線</h2>
+<p>常連的伺服器可以存成站點：主機位址、連接埠、使用者名稱、密碼一次填好，之後從列表裡一點即連。站點資訊保存在本機，密碼交給 macOS 的<strong>鑰匙串（Keychain）</strong>管理，不是明文躺在某個設定檔裡。</p>
+<h2>3. 上傳與下載：帶進度條</h2>
+<p>傳輸時有進度條，速度、剩餘量都能看到。大檔案不會出現「點了沒反應」的焦慮——你知道它在動，也知道它走到哪了。</p>
+<h2>4. 本機直連：不經過第三方伺服器</h2>
+<p>鑰棧直接與你的伺服器建立 SFTP 連線，<strong>檔案不經過任何中轉伺服器</strong>。對於部署產物、私有素材這類內容，鏈路越短越安心。</p>
+<h2>5. 安裝方式：不經過應用商店，直接下載 ZIP</h2>
+<p>鑰棧不透過 Mac App Store 分發。在官網 xingdongpai.com/yaozhan 直接下載 <strong>ZIP 安裝包</strong>，解壓後把 App 拖進「應用程式」資料夾即可。首次打開若遇系統提示，按 macOS 常規方式在「系統設定 → 隱私與安全性」中允許即可。</p>
+<ul><li>系統要求：macOS 13 及以上；</li><li>同時支援 Apple 晶片與 Intel 晶片（Universal）。</li></ul>
+<h2>6. 適合誰</h2>
+<ul><li>需要手傳網站檔案的開發者與站長；</li><li>偶爾要往伺服器放素材、取日誌的設計與營運；</li><li>想要一個「輕一點但什麼都看得見」的 SFTP 工具的人；</li><li>不習慣命令列但需要 SFTP 的 Mac 使用者。</li></ul>
+<h2>FAQ</h2>
+<p><strong>鑰棧支援哪些協定？</strong> 以 SFTP 為核心：透過 SSH 安全連線存取遠端伺服器檔案。</p>
+<p><strong>密碼存在哪裡？</strong> 保存在 macOS 鑰匙串（Keychain）中，由系統加密管理。</p>
+<p><strong>在 Mac App Store 能下載嗎？</strong> 不能。鑰棧不經過應用商店，請到官網下載 ZIP 安裝包。</p>
+<p><strong>搭配什麼伺服器用？</strong> 任何開放 SSH/SFTP 存取的伺服器均可，具體以你的主機設定為準。</p>
+<p><strong>在哪取得？</strong> 訪問官網 <a href="https://xingdongpai.com/yaozhan/" target="_blank" rel="noopener">https://xingdongpai.com/yaozhan/</a> 下載。</p>
+<h2>結語</h2>
+<p>鑰棧沒有把自己做成全能終端，它只把「傳檔案到伺服器」這一件事做完整：雙欄、存站點、看進度、密碼進鑰匙串。對每天要和伺服器打幾次交道的 Mac 使用者來說，這就夠了。</p>
+<p><strong>官網：<a href="https://xingdongpai.com/yaozhan/" target="_blank" rel="noopener">https://xingdongpai.com/yaozhan/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://xingdongpai.com/yaozhan/" target="_blank" rel="noopener">官网 · 下载</a>
+      <a class="btn btn-yellow" href="index.html">返回索引</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>钥栈（Yaozhan） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/yaozhan/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

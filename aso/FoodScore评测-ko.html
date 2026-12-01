@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>은침(Food Score) 리뷰: 두 식재료의 궁합을 0~100점으로</title>
+<meta name="description" content="키워드: Food Score, 은침, 식재료 조합, 음식 궁합, 사기오미, USDA 영양 데이터">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> Food Score · BLOG</span>
+  <span class="lang-pill">ko</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 목록으로</a>
+      <span class="locale-chip">ko</span>
+      <span class="lang-name">한국어</span>
+    </div>
+    <h1 class="page-title">은침(Food Score) 리뷰: 두 식재료의 궁합을 0~100점으로</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>키워드: Food Score, 은침, 식재료 조합, 음식 궁합, 사기오미, USDA 영양 데이터</p></blockquote>
+      <p>두 식재료가 어울리는지는 부엌에서 매일 내려지는 결정이지만, 이 질문에 진지하게 답해 주는 도구는 드뭅니다. <strong>은침(Food Score)</strong> 은 그 결정을 0~100점으로 바꿉니다. 전통 식양의 성미&#183;귀경에서 현대 영양 라벨까지, 한 화면에서.</p>
+<h2>1. 두 식재료, 하나의 점수</h2>
+<p>앱을 열고 식재료 두 가지를 고르면 첫 화면에 나타나는 것은 장문이 아니라 또렷한 <strong>조합 상성 지수</strong>(0~100)입니다.</p>
+<p>점수 옆에는 오장 관점의 코멘트——토목합일, 토수합일, 금목합일, 금화합일, 화수합일 등——가 붙어, 이 조합의 방향을 한눈에 읽을 수 있습니다.</p>
+<p>신비주의도, 단정도 아닙니다. 점수는 참고 좌표일 뿐입니다.</p>
+<h2>2. 모든 식재료에 &#39;카르테&#39;가 있다</h2>
+<p>식재료를 탭하면 산문이 아니라 구조화된 라벨이 나옵니다.</p>
+<ul><li><strong>사기(四氣)</strong>: 한&#183;열&#183;온&#183;량;</li><li><strong>오미(五味)</strong>: 산&#183;고&#183;감&#183;신&#183;함;</li><li><strong>귀경(歸經)</strong>: 어느 경으로 들어가는가;</li><li><strong>장부(臟腑)</strong>: 어느 장부와 연관되는가.</li></ul>
+<p>전통 식양의 핵심 분류를 몇 초 만에 훑을 수 있는 카드로 만든 것이 은침입니다.</p>
+<h2>3. 영양 데이터: 공개된 값만, 추측하지 않는다</h2>
+<p>전통과 함께 <strong>100g당 영양 성분</strong>도 표시합니다. 데이터는 미국 농무부(USDA) 공개 데이터를 사용합니다.</p>
+<p>중요한 디테일: <strong>기록이 없는 항목은 빈칸으로 둡니다——추측값을 넣지 않습니다.</strong> 영양 데이터的世界에서 &#39;모름&#39;과 &#39;0&#39;은 다른 것이고, 이 앱은 그 구분을 확실히 지킵니다.</p>
+<h2>4. 견해가 갈리면, 그렇다고 말한다</h2>
+<p>민간에 도는 &#39;상극&#39; 이야기를 은침은 무비판적으로 받아들이지도, 전부 부정하지도 않습니다. <strong>증거 상태에 따라 분류해 표시</strong>합니다.</p>
+<ul><li><strong>&#39;논의 있음&#39;</strong>: 의견이 갈리고 결론이 없음;</li><li><strong>&#39;민간의 설&#39;</strong>: 널리 퍼졌지만 근거가 얇음;</li><li><strong>&#39;해명됨&#39;</strong>: 설명 가능한 자료가 있음.</li></ul>
+<p>이런 단계 구분은 &quot;참고용&quot;이라고 한 줄 쓰는 것보다 훨씬 정직합니다.</p>
+<h2>5. 500종 이상, 오프라인 사용</h2>
+<p>500종 이상의 식재료와 조합 주석을 수록해 <strong>완전 오프라인</strong>으로 열람할 수 있습니다. 시장에서 신호가 약해도 오늘 저녁 국에 무엇을 넣을지 그 자리에서 확인할 수 있습니다.</p>
+<h2>6. 잘 쓰는 방법</h2>
+<ul><li>장보기 전: 주재료 두 가지의 궁합을 먼저 확인하고 요리를 정하기;</li><li>국을 끓이기 전: 성미를 비교해 가족에게 맞는 방향 고르기;</li><li>건강 정보를 읽다가: &#39;XX와 YY는 상극&#39;이라는 말을 만나면 어느 분류인지 확인하기.</li></ul>
+<p><strong>공식 문구를 기억하세요: 본 앱은 일상 참고용이며, 의료 조언이 아닙니다.</strong> 건강 상태나 식이 제한이 있다면 의사나 영양사와 상담하세요.</p>
+<h2>7. 장점과 단점</h2>
+<p><strong>장점</strong></p>
+<ul><li>0~100점 + 오장 코멘트로 모호한 질문이 읽히는 결과로;</li><li>전통 틀(사기오미귀경)과 현대 영양 라벨의 병렬 제시;</li><li>USDA 데이터는 누락을 빈칸으로 두고 추측값을 넣지 않는 태도;</li><li>민간의 설을 증거 상태로 단계화, 투명성 높음;</li><li>500종 이상 완전 오프라인, 어디서나 사용.</li></ul>
+<p><strong>단점</strong></p>
+<ul><li>전통적 채점 논리를 이해하는 데 약간의 인내가 필요;</li><li>USDA 데이터는 서구 식재료 중심이라 일부 토착 식재료는 영양란이 빈칸;</li><li>참고 가치일 뿐——<strong>전문 의료&#183;영양 조언을 대체하지 않습니다</strong>.</li></ul>
+<h2>8. 누구에게</h2>
+<ul><li>전통 식양에 관심이 있고 체계적으로 찾아보고 싶은 사람;</li><li>매일 요리하며 일상 조합을 확인하고 싶은 가정의 요리 담당;</li><li>민간의 설을 분류해 놓는 걸 좋아하는 이성파;</li><li>오프라인 식재료 사전이 필요한 출장족&#183;여행자.</li></ul>
+<h2>FAQ</h2>
+<p><strong>점수가 높을수록 맛있는 건가요?</strong> 아니요. 점수는 전통 식양 틀에서의 조합 상성이며, 맛의 취향과는 무관합니다.</p>
+<p><strong>영양 데이터는 믿을 수 있나요?</strong> 미국 농무부(USDA) 공개 데이터를 100g당으로 표시합니다. 기록이 없는 항목은 빈칸으로 두고 추측값을 넣지 않습니다.</p>
+<p><strong>&#39;상극&#39; 설은 믿어야 하나요?</strong> 앱은 민간의 설을——논의 있음&#183;민간의 설&#183;해명됨——으로 단계화합니다. 금기가 아니라 증거 상태로 읽으세요.</p>
+<p><strong>의사나 영양사를 대체할 수 있나요?</strong> 아니요. 공식적으로 &#39;일상 참고용이며 의료 조언이 아니다&#39;라고 명시되어 있습니다.</p>
+<p><strong>인터넷이 필요한가요?</strong> 아니요. 식재료와 조합 주석은 완전 오프라인으로 열람됩니다.</p>
+<p><strong>어디서 받나요?</strong> App Store에서 &#39;Food Score&#39; 검색, 또는: <a href="https://apps.apple.com/app/id6835315998" target="_blank" rel="noopener">https://apps.apple.com/app/id6835315998</a></p>
+<h2>총평</h2>
+<p>Food Score가 하는 일은 작지만 단단합니다. 부엌의 오래된 질문 &#39;이 둘, 같이 먹어도 되나?&#39;에 전통 틀과 공개 영양 데이터라는 두 다리로 성실히 답하고, 불확실한 설에는 정직하게 표시하는 것. 그게 전부입니다.</p>
+<p>시장에서 망설여질 때 꺼내 확인하세요. 0~100, 한눈에.</p>
+<p><strong>App Store에서 &#39;Food Score Meal Pairing&#39; 검색, 또는 <a href="https://apps.apple.com/app/id6835315998" target="_blank" rel="noopener">apps.apple.com/app/id6835315998</a> 방문.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835315998" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">목록으로</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Food Score · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

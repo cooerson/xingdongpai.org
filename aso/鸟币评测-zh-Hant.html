@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鳥幣評測：把技能做成自己的幣，用一個網頁管理它</title>
+<meta name="description" content="關鍵詞：鳥幣, Skill Coin, 技能幣, 網頁應用, 技能管理, 錢包, 轉帳, 兌現">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 鸟币 Skill Coin · BLOG</span>
+  <span class="lang-pill">zh-Hant</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 返回索引</a>
+      <span class="locale-chip">zh-Hant</span>
+      <span class="lang-name">繁體中文</span>
+    </div>
+    <h1 class="page-title">鳥幣評測：把技能做成自己的幣，用一個網頁管理它</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>關鍵詞：鳥幣, Skill Coin, 技能幣, 網頁應用, 技能管理, 錢包, 轉帳, 兌現</p></blockquote>
+      <p>大多數「個人品牌」工具都在幫你展示自己，鳥幣走了一條更具體的路：把你會的每一項技能，變成一枚可以記帳、可以流轉的「鳥幣」。不需下載安裝，打開瀏覽器就能用。</p>
+<h2>1. 這是什麼：網頁裡的技能帳本</h2>
+<p>鳥幣是一個運行在網頁裡的個人技能幣平台。註冊一個「鳥幣帳號」，你就有了自己的技能清單、錢包和轉帳紀錄。它不處理真實資金託管，而是一套圍繞技能的記帳與流轉工具——面額由發行人自己設定。</p>
+<h2>2. 註冊：代號一旦定下就不能改</h2>
+<p>註冊時需填寫：<strong>鳥幣代號</strong>（登入與對外展示的核心身分，建立後不可修改）、<strong>發行人姓名</strong>（可以隨時改）、手機號與地區、密碼，以及性別、年齡等基本資料。</p>
+<p>代號不可變這一點值得提前想清楚：它是別人記住你、向你轉帳的座標。</p>
+<h2>3. 我的技能：一項技能一張卡片</h2>
+<p>「我的技能」頁面把技能做成一張張卡片：名稱、面額、折算資訊一目了然。新增技能從「新增技能」進入，填好之後立刻出現在清單裡，隨時可以調整。</p>
+<h2>4. 錢包與轉帳</h2>
+<p>「錢包」集中展示餘額與流水；「轉帳」用於把鳥幣轉給其他使用者。整個流程都在頁面內完成，配合彈窗確認，不會跳轉到第三方頁面。</p>
+<h2>5. 兌現技能與訂單狀態</h2>
+<p>「兌現技能」把幣換成對應的服務承諾，每一筆都會產生訂單，狀態分為等待、處理中、完成、異常四種，在「兌現訂單」裡統一查看。哪一單卡住了，一眼就能找到。</p>
+<h2>6. 介面細節：輕量但不簡陋</h2>
+<ul><li><strong>頭像裁切</strong>：上傳頭像後可直接在頁面內框選裁切；</li><li><strong>訊息中心</strong>：有新動態時帶角標提醒；</li><li><strong>彈窗與提示</strong>：關鍵操作有確認彈窗與輕提示，誤觸也有反悔餘地。</li></ul>
+<p>整個應用是純網頁實作，沒有客戶端安裝包，手機和電腦的瀏覽器都能打開。</p>
+<h2>7. 隱私與使用建議</h2>
+<p>註冊涉及手機號，請用你常用的號碼並設定足夠強的密碼。鳥幣的價值體系由發行人自行設定，請把它當作技能紀錄與流轉工具使用，理性對待其中的面額。</p>
+<h2>8. 適合誰</h2>
+<ul><li>想把技能清單做成個人主頁的人；</li><li>想用一套輕量記帳工具管理技能與流轉的人；</li><li>需要給客戶或朋友一個「可兌現承諾」清單的自由工作者；</li><li>喜歡網頁工具、不想為小工具裝 App 的人。</li></ul>
+<h2>FAQ</h2>
+<p><strong>鳥幣是真實貨幣嗎？</strong> 不是。它是圍繞技能的記帳與流轉工具，面額由發行人自行設定。</p>
+<p><strong>需要下載安裝嗎？</strong> 不需要。它是網頁應用，瀏覽器打開即可使用。</p>
+<p><strong>鳥幣代號可以改嗎？</strong> 不可以。代號建立後不可修改，註冊前請想好。</p>
+<p><strong>忘記密碼怎麼辦？</strong> 使用註冊時的地區與手機號作為登入憑據；具體找回方式以頁面提示為準。</p>
+<p><strong>在哪裡打開？</strong> 造訪 <a href="https://skill-coin.org/" target="_blank" rel="noopener">https://skill-coin.org/</a> 即可。</p>
+<h2>結語</h2>
+<p>鳥幣把「我有什麼技能、值多少、流轉到哪」這三件事收進一個網頁：目錄清晰、操作直接。對想用輕量方式管理個人技能帳本的人來說，它足夠好用。</p>
+<p><strong>官網：<a href="https://skill-coin.org/" target="_blank" rel="noopener">https://skill-coin.org/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://skill-coin.org/" target="_blank" rel="noopener">打开鸟币</a>
+      <a class="btn btn-yellow" href="index.html">返回索引</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>鸟币（Skill Coin） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://skill-coin.org/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>银针 Food Score 评测：两种食材配不配，0–100 分给你答案</title>
+<meta name="description" content="关键词：Food Score, 银针, 食材搭配, 食物相性, 四气五味, USDA 营养数据">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> Food Score · BLOG</span>
+  <span class="lang-pill">zh-Hans</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 返回索引</a>
+      <span class="locale-chip">zh-Hans</span>
+      <span class="lang-name">简体中文</span>
+    </div>
+    <h1 class="page-title">银针 Food Score 评测：两种食材配不配，0–100 分给你答案</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>关键词：Food Score, 银针, 食材搭配, 食物相性, 四气五味, USDA 营养数据</p></blockquote>
+      <p>挑两种食材，看看它们搭不搭——这是厨房里每天都在发生的决定，却很少有工具认真回答。<strong>银针与 Food Score</strong> 把这个决定变成了一个 0–100 的分数：从传统食养的性味归经，到现代营养标签，一次讲清楚。</p>
+<h2>1. 两种食材，一个分数</h2>
+<p>打开 App，选两种食材，第一屏出现的不是长篇大论，而是一个清晰的<strong>组合相性指数</strong>（0–100）。</p>
+<p>分数旁边还会给出五臓视角的点评——土木合一、土水合一、金木合一、金火合一、火水合一等等，让你一眼看出这组食材在传统框架里的关系走向。</p>
+<p>不玄乎，也不武断：评分是参考坐标，不是判决书。</p>
+<h2>2. 每种食材都有自己的「档案」</h2>
+<p>点开任意食材，看到的是结构化的标签，而不是一段散文化描述：</p>
+<ul><li><strong>四气</strong>：寒、热、温、凉；</li><li><strong>五味</strong>：酸、苦、甘、辛、咸；</li><li><strong>归经</strong>：走哪几条经；</li><li><strong>脏腑</strong>：与哪些脏腑相关。</li></ul>
+<p>这是传统食疗里最核心的书写方式，银针把它做成了可以快速浏览的卡片。</p>
+<h2>3. 营养数据：只印公开的，不猜</h2>
+<p>传统之外，Food Score 同时提供<strong>每 100 g 的营养成分</strong>，数据来自美国农业部（USDA）公开数据。</p>
+<p>关键细节：<strong>没有记录的项目就留空，绝不填估算值</strong>。在营养数据领域，「不知道」和「0」是两回事，这款 App 显然清楚这一点。</p>
+<h2>4. 说法有分歧，就明说</h2>
+<p>民间流传的种种「相克」「禁忌」，Food Score 没有一刀切地照单全收，也没有全部否定，而是<strong>按证据状态分类标注</strong>：</p>
+<ul><li><strong>「有讨论」</strong>：存在分歧，尚无定论；</li><li><strong>「民间说法」</strong>：流传甚广但缺乏文献支持；</li><li><strong>「已澄清」</strong>：已有资料可以讲清楚的说法。</li></ul>
+<p>这种分级，比笼统写一句「仅供参考」诚实得多。</p>
+<h2>5. 500+ 食材，离线可用</h2>
+<p>App 内置 500 种以上食材及其组合注解，<strong>完全离线浏览</strong>。菜市场里信号不好？不影响你当场查一查今天的汤里该放哪两样。</p>
+<h2>6. 怎么用才合适</h2>
+<ul><li>买菜前：先查两样主料配不配，再决定做法；</li><li>煲汤前：对照性味，给家人挑一组更合适的方向；</li><li>看科普时：遇到「XX 相克」的说法，回来核对它属于哪一类。</li></ul>
+<p><strong>记住官方口径：本应用是日常参考，不是医疗建议。</strong> 有身体状况或饮食限制，请咨询医生或营养师。</p>
+<h2>7. 优点与不足</h2>
+<p><strong>优点</strong></p>
+<ul><li>0–100 分 + 五臓关系点评，把一个模糊问题变成可读的结果；</li><li>传统框架（四气五味归经）与现代营养标签并列呈现；</li><li>USDA 数据缺项留空、不填估算值，态度严谨；</li><li>民间说法分级标注，证据状态透明；</li><li>500+ 食材全离线，市场里也能用。</li></ul>
+<p><strong>不足</strong></p>
+<ul><li>评分的传统逻辑需要一点耐心去理解，首次使用门槛略高；</li><li>USDA 数据以西方常见食材为主，部分本土食材营养项会留空；</li><li>只有参考价值，<strong>不能替代专业医疗与营养建议</strong>。</li></ul>
+<h2>8. 适合谁</h2>
+<ul><li>对传统食养感兴趣、想系统查证的人；</li><li>经常做饭、想知道日常搭配是否妥当的家庭掌勺；</li><li>喜欢「把民间说法摆上台面分类」的理性派；</li><li>需要离线食材档案的出差党、旅行者。</li></ul>
+<h2>FAQ</h2>
+<p><strong>分数越高代表越好吃吗？</strong> 不是。分数反映的是传统食养框架下的组合相性，与口味偏好无关。</p>
+<p><strong>营养数据可靠吗？</strong> 数据取自美国农业部（USDA）公开数据，按每 100 g 呈现；没有记录的项目留空，不填估算值。</p>
+<p><strong>「相克」说法可信吗？</strong> App 对民间说法分级标注——有讨论、民间说法、已澄清——请按标注的证据状态理解，不要当作禁令。</p>
+<p><strong>能替代医生或营养师的建议吗？</strong> 不能。官方口径明确：本应用为日常参考，不是医疗建议。</p>
+<p><strong>需要联网吗？</strong> 食材与组合注解均可离线浏览，500+ 食材随身携带。</p>
+<p><strong>在哪下载？</strong> App Store 搜索「Food Score」，或访问：<a href="https://apps.apple.com/app/id6835315998" target="_blank" rel="noopener">https://apps.apple.com/app/id6835315998</a></p>
+<h2>结语</h2>
+<p>Food Score 做了一件小而扎实的事：把「这两样能不能一起吃」这个厨房里的古老问题，用传统框架 + 公开营养数据两条腿认真回答，并且对不确定的说法保持诚实。</p>
+<p>下次站在菜市场里犹豫时，掏出它查一下——0–100 分，一目了然。</p>
+<p><strong>App Store 搜索「Food Score Meal Pairing」，或访问 <a href="https://apps.apple.com/app/id6835315998" target="_blank" rel="noopener">apps.apple.com/app/id6835315998</a>。</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835315998" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">返回索引</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Food Score · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de-DE" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelLift (倍晰) im Test: Illustrationen 4&#215; vergr&#246;&#223;ern, ohne dass alles verwischt</title>
+<meta name="description" content="Keywords: PixelLift, waifu2x, Illustrationen vergr&#246;&#223;ern, Line Art, on-device, offline">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 倍晰 PixelLift · BLOG</span>
+  <span class="lang-pill">de-DE</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Zur&#252;ck zum Index</a>
+      <span class="locale-chip">de-DE</span>
+      <span class="lang-name">Deutsch</span>
+    </div>
+    <h1 class="page-title">PixelLift (倍晰) im Test: Illustrationen 4&#215; vergr&#246;&#223;ern, ohne dass alles verwischt</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Keywords: PixelLift, waifu2x, Illustrationen vergr&#246;&#223;ern, Line Art, on-device, offline</p></blockquote>
+      <p>Kleine Icons, Sticker-Ausschnitte, alte Charakterbilder – gespeicherte Bilder sind immer zu klein. Einfach hochskalieren? Die Kanten verschmieren sofort. Einem Online-Super-Resolution-Tool &#252;bergeben? Hochladen, anstehen, Werbung anschauen – und die eigene Zeichnung dem Server von jemand anderem anvertrauen.</p>
+<p><strong>PixelLift</strong> w&#228;hlt auf iPhone und iPad den sauberen Weg: Illustrationen und Line Art werden <strong>direkt auf dem Ger&#228;t</strong> mit <strong>waifu2x</strong> vergr&#246;&#223;ert – ohne Upload, ohne Verbindung, das Ergebnis landet direkt in der Fotomediathek.</p>
+<h2>1. Was waifu2x ist und warum es zu Illustrationen passt</h2>
+<p>waifu2x ist ein Vergr&#246;&#223;erungsalgorithmus, der speziell f&#252;r <strong>Line Art und Illustrationen im Anime-Stil</strong> entwickelt wurde. Er streckt nicht einfach Pixel und sch&#228;rft Kanten nach, sondern liest die Struktur von Linien und Farbfl&#228;chen und rekonstruiert fehlendes Detail. Linien bleiben klar und sauber, Farb&#252;berg&#228;nge weich – statt Treppchen und Rauschen.</p>
+<p>PixelLift bringt den vollst&#228;ndigen Algorithmus auf iPhone und iPad, vollst&#228;ndig auf dem Ger&#228;t ausgef&#252;hrt.</p>
+<h2>2. Zwei Skalen: 2&#215; und 4&#215;</h2>
+<p>Bild w&#228;hlen, Skala w&#228;hlen, los:</p>
+<ul><li><strong>2&#215;</strong> – die Alltagseinstellung; in der Regel ausreichend;</li><li><strong>4&#215;</strong> – nimmt den vollst&#228;ndigen waifu2x-Illustrationspfad; f&#252;r den Fall, dass wirklich mehr Pixel her m&#252;ssen.</li></ul>
+<p>2&#215; eignet sich, um kleine Bilder in sozialen Netzwerken zu posten oder Hintergrundbild-Assets vorzubereiten. 4&#215; ist f&#252;r winzige Quellen, bei denen man kr&#228;ftig nachhelfen muss.</p>
+<h2>3. Durchl&#228;ufe: stabileres Detail mit jeder Runde</h2>
+<p>PixelLift bietet <strong>1, 2 oder 4 Durchl&#228;ufe</strong> – mehr Durchl&#228;ufe, stabileres Detail. Die Iteration gibt dem Algorithmus wiederholte Chancen, dasselbe Bild zu korrigieren, und die Linienkontinuit&#228;t wird sichtbar solider.</p>
+<p>W&#228;hrend der Arbeit leuchtet eine <strong>Vorschau mit gemischten Kacheln</strong> das Bild St&#252;ck f&#252;r St&#252;ck aus – Fortschritt statt Kreisel-Anstarren.</p>
+<h2>4. Ausgabe: Fotos, PNG oder WebP</h2>
+<p>Wenn die Vergr&#246;&#223;erung fertig ist:</p>
+<ul><li><strong>In Fotos sichern</strong>, oder</li><li><strong>PNG / WebP exportieren</strong> – PNG verlustfrei zum Archivieren und Weiterbearbeiten; WebP kleiner zum Ver&#246;ffentlichen.</li></ul>
+<h2>5. Auf dem Ger&#228;t: keine Uploads, funktioniert offline</h2>
+<p>Das Beruhigendste an PixelLift: <strong>Alles l&#228;uft auf dem Ger&#228;t. Keine Uploads, funktioniert offline.</strong></p>
+<p>Illustrationen sind oft Originalwerke, und viele m&#246;chten sie nicht durch ein Online-Tool schicken. PixelLift nimmt die Frage ganz aus dem Spiel: Das Bild verl&#228;sst das Ger&#228;t nie.</p>
+<h2>6. Universelle App, 12 Sprachen</h2>
+<p>PixelLift l&#228;uft auf iPhone und iPad, die Oberfl&#228;che gibt es in 12 Sprachen. Voraussetzung: iOS 16 oder neuer.</p>
+<h2>7. Ein paar Tipps direkt vom Entwickler</h2>
+<ul><li><strong>Illustrationen und Line Art liefern die besten Ergebnisse – Fotos weniger.</strong> Das sollte man wissen, bevor man Familienfotos testet;</li><li><strong>2&#215; reicht meistens</strong>; 4&#215; erst, wenn mehr Luft gebraucht wird;</li><li><strong>4&#215; nutzt den vollst&#228;ndigen waifu2x-Illustrationspfad</strong>, was bei reinen Fotos oder fotografischen Composites nicht zwingend „besser“ ist.</li></ul>
+<h2>8. St&#228;rken und Schw&#228;chen, klar benannt</h2>
+<p><strong>St&#228;rken</strong></p>
+<ul><li>waifu2x geht gut mit Line Art und Illustration um;</li><li>komplett on-device, offline, keine Uploads – klare Privatsph&#228;re;</li><li>2&#215;/4&#215; plus 1/2/4 Durchl&#228;ufe ist ein sinnvolles Set an Reglern;</li><li>die gemischte Vorschau macht Warten zu sichtbarem Fortschritt;</li><li>universelle iPhone-+-iPad-App.</li></ul>
+<p><strong>Schw&#228;chen</strong></p>
+<ul><li><strong>Begrenzte Gewinne bei Fotos</strong> – der Entwickler sagt es selbst; kein magischer Universal-Upscaler;</li><li>die App konzentriert sich aufs Vergr&#246;&#223;ern, ohne zus&#228;tzliche Bearbeitung oder Filter;</li><li>Export nur als PNG und WebP.</li></ul>
+<h2>9. F&#252;r wen?</h2>
+<ul><li>Illustratorinnen und Illustratorer, die kleine oder &#228;ltere Werke gr&#246;&#223;er archivieren;</li><li>alle, die Avatare, Sticker und Hintergrund-Assets aufbereiten;</li><li>Privatsph&#228;re-Bewusste, die Originale nicht zu Online-Diensten hochladen wollen;</li><li>wer hochaufl&#246;sende Illustrationen f&#252;r Folien oder Druckvorbereitung braucht.</li></ul>
+<p>Ist das Hauptziel die Vergr&#246;&#223;erung echter Fotos, sollte man die Erwartungen d&#228;mpfen. Sind die Bilder Line Art und Illustration, trifft PixelLift ins Schwarze.</p>
+<h2>FAQ</h2>
+<p><strong>L&#228;dt PixelLift meine Bilder hoch?</strong> Nein. Die Vergr&#246;&#223;erung l&#228;uft komplett auf dem Ger&#228;t und funktioniert offline.</p>
+<p><strong>K&#246;nnen auch Fotos vergr&#246;&#223;ert werden?</strong> Ja, aber laut Entwickler liefern Illustrationen und Line Art die besten Ergebnisse; bei Fotos bleiben die Gewinne begrenzt.</p>
+<p><strong>Welche Ausgabeformate gibt es?</strong> Sichern in Fotos, oder Export als PNG / WebP.</p>
+<p><strong>Welche Voraussetzungen gelten?</strong> iPhone und iPad, iOS 16 oder neuer, Oberfl&#228;che in 12 Sprachen.</p>
+<p><strong>Wo gibt es die App?</strong> „PixelLift“ (oder 倍晰) im App Store suchen oder &#246;ffnen: <a href="https://apps.apple.com/app/id6835278538" target="_blank" rel="noopener">https://apps.apple.com/app/id6835278538</a></p>
+<h2>Fazit</h2>
+<p>PixelLift treibt eine Sache auf die Spitze: <strong>dass eine Illustration auch vergr&#246;&#223;ert eine Illustration bleibt – und kein Farbfleck wird.</strong> On-Device-Verarbeitung, Offline-Betrieb, waifu2x, 2&#215;/4&#215; mit Mehrfachdurchl&#228;ufen – ein kleines Werkzeug mit klarem Ziel und klaren Grenzen.</p>
+<p><strong>„PixelLift“ im App Store suchen oder <a href="https://apps.apple.com/app/id6835278538" target="_blank" rel="noopener">apps.apple.com/app/id6835278538</a> besuchen.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835278538" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">Zur&#252;ck zum Index</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>倍晰（PixelLift） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

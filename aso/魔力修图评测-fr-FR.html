@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr-FR" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de 魔力修图 (Magic Retouch) : effacer les imperfections, garder le grain de peau</title>
+<meta name="description" content="Mots-cl&#233;s : 魔力修图, Magic Retouch, effacement de boutons, retouche beaut&#233;, &#233;dition de portrait, outil anti-boutons local, traitement sur l&#39;appareil">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 魔力修图 · BLOG</span>
+  <span class="lang-pill">fr-FR</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Retour &#224; l&#39;index</a>
+      <span class="locale-chip">fr-FR</span>
+      <span class="lang-name">Fran&#231;ais</span>
+    </div>
+    <h1 class="page-title">Test de 魔力修图 (Magic Retouch) : effacer les imperfections, garder le grain de peau</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Mots-cl&#233;s : 魔力修图, Magic Retouch, effacement de boutons, retouche beaut&#233;, &#233;dition de portrait, outil anti-boutons local, traitement sur l&#39;appareil</p></blockquote>
+      <p>Le probl&#232;me habituel des apps de retouche n&#39;est pas qu&#39;elles en font trop peu, mais qu&#39;elles en font trop : le bouton dispara&#238;t, les pores disparaissent, et le visage devient du plastique mat. <strong>魔力修图</strong> choisit l&#39;autre voie : retirer le d&#233;faut, garder la texture.</p>
+<h2>1. Trois modes, une t&#226;che chacun</h2>
+<p>魔力修图 d&#233;coupe la retouche du visage en trois actions claires, pas en mur de curseurs :</p>
+<ul><li><strong>Bouton ponctuel</strong> : touchez pour effacer les boutons un par un ;</li><li><strong>Beaut&#233; int&#233;grale</strong> : traiter tous les d&#233;fauts du visage d&#39;un coup ;</li><li><strong>Beaut&#233; filtre</strong> : ajouter une lumi&#232;re douce uniquement sur la zone de peau.</li></ul>
+<p>Le choix d&#233;pend de ce que vous voulez changer — et de ce que vous voulez garder.</p>
+<h2>2. Bouton ponctuel : touchez, c&#39;est parti</h2>
+<p>La logique est directe : vous touchez un bouton, l&#39;outil &#171; emprunte &#187; la texture de peau voisine pour le combler sans trace visible.</p>
+<p>Contrairement &#224; un aplat de couleur, ce transfert de texture tient aussi &#224; courte distance — puisque ce qui comble le trou, c&#39;est le grain m&#234;me de cette peau.</p>
+<h2>3. Beaut&#233; int&#233;grale : quelques secondes pour tout le visage</h2>
+<p>Quand les boutons sont nombreux — ou que vous ne voulez pas les toucher un &#224; un —, le mode int&#233;gral les d&#233;tecte automatiquement et les nettoie en quelques secondes, sans toucher aux contours du visage.</p>
+<p>Rapide, et de direction pr&#233;visible : retirer les d&#233;fauts, pas remodeler le visage.</p>
+<h2>4. Beaut&#233; filtre : la peau seulement, pas les yeux</h2>
+<p>Le mode filtre d&#233;tecte d&#39;abord le visage, puis applique son adoucissement et son &#233;clat <strong>uniquement sur la zone de peau</strong>.</p>
+<p>Les yeux, les sourcils et les m&#232;ches de cheveux ne sont donc pas flout&#233;s au passage. Plusieurs styles sont disponibles : c&#39;est vous qui d&#233;cidez de l&#39;&#171; &#233;tat de peau &#187; &#224; pr&#233;senter.</p>
+<h2>5. La texture d&#39;abord : pas de visage en plastique</h2>
+<p>La position de conception est explicite : <strong>la texture de la peau est volontairement pr&#233;serv&#233;e</strong>.</p>
+<p>Apr&#232;s une retouche, la peau reste de la peau : pores, relief, r&#233;alisme. Pour qui a besoin d&#39;un r&#233;sultat qui tient dans la vraie vie, cela compte plus qu&#39;un flou en un geste.</p>
+<h2>6. Confidentialit&#233; : les photos ne quittent pas le t&#233;l&#233;phone</h2>
+<p>Tout est trait&#233; sur l&#39;appareil et <strong>les photos ne sont jamais envoy&#233;es</strong>.</p>
+<p>Pas de compte, pas d&#39;inscription, pas de connexion. Ouvrir, retoucher, enregistrer.</p>
+<h2>7. Autorisations et donn&#233;es</h2>
+<ul><li>&#192; la premi&#232;re retouche, l&#39;app demande l&#39;acc&#232;s aux photos via la fen&#234;tre syst&#232;me standard ;</li><li>L&#39;autorisation se modifie &#224; tout moment dans R&#233;glages iOS → 魔力修图 ;</li><li>Les donn&#233;es du bac &#224; sable de l&#39;app sont supprim&#233;es &#224; la d&#233;sinstallation ; les photos d&#233;j&#224; enregistr&#233;es dans l&#39;album y restent.</li></ul>
+<h2>8. Pour qui</h2>
+<ul><li>Le camp du naturel : &#171; retouch&#233;, mais &#231;a ne se voit pas &#187; ;</li><li>Les actifs qui ont besoin de retouches rapides pour r&#233;unions, photos d&#39;identit&#233; ou r&#233;seaux ;</li><li>Ceux que l&#39;envoi de photos vers le cloud d&#233;range ;</li><li>Les utilisateurs qui veulent aussi retoucher sur Mac ou Windows — des versions de bureau existent.</li></ul>
+<h2>FAQ</h2>
+<p><strong>魔力修图 remplace-t-il les soins de la peau ?</strong> Non. C&#39;est un &#233;diteur de photos : il travaille sur les d&#233;fauts d&#39;une image, sans aucun effet de soin cutan&#233;.</p>
+<p><strong>Les photos retouch&#233;es seront-elles d&#233;form&#233;es ?</strong> Les trois modes pr&#233;servent volontairement la texture de la peau ; l&#39;objectif est le naturel. Le r&#233;sultat exact d&#233;pend de la photo et des r&#233;glages.</p>
+<p><strong>Les photos sont-elles envoy&#233;es ?</strong> Non. Le traitement se fait enti&#232;rement sur l&#39;appareil.</p>
+<p><strong>Faut-il un compte ?</strong> Non. Aucun syst&#232;me de compte : toutes les fonctions marchent sans connexion.</p>
+<p><strong>O&#249; le trouver ?</strong> Visitez le site officiel xingdongpai.com/magic, ou allez sur <a href="https://apps.apple.com/app/id6837596866" target="_blank" rel="noopener">apps.apple.com/app/id6837596866</a>.</p>
+<h2>Verdict</h2>
+<p>魔力修图 r&#233;pond &#224; une question que beaucoup posent : peut-on effacer les boutons sans me transformer en quelqu&#39;un d&#39;autre ? La r&#233;ponse est oui — les trois modes sont con&#231;us pour garder une vraie peau.</p>
+<p><strong>Site officiel : xingdongpai.com/magic | App Store : <a href="https://apps.apple.com/app/id6837596866" target="_blank" rel="noopener">apps.apple.com/app/id6837596866</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6837596866" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">Retour &#224; l&#39;index</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>魔力修图（Magic Retouch） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/magic/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar-SA" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة تطبيق &#171;لقطة مستقيمة&#187;: أمسك الآيفون كما تشاء… ويبقى الأفق مستقيمًا</title>
+<meta name="description" content="كلمات مفتاحية: لقطة مستقيمة، كاميرا بميزان، تعديل أفقي بالجيروسكوب، تطبيق كاميرا للآيفون، فيديو 4K، خطوط تكوين">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 随手拍 · BLOG</span>
+  <span class="lang-pill">ar-SA</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← العودة إلى الفهرس</a>
+      <span class="locale-chip">ar-SA</span>
+      <span class="lang-name">العربية</span>
+    </div>
+    <h1 class="page-title">مراجعة تطبيق &#171;لقطة مستقيمة&#187;: أمسك الآيفون كما تشاء… ويبقى الأفق مستقيمًا</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>كلمات مفتاحية: لقطة مستقيمة، كاميرا بميزان، تعديل أفقي بالجيروسكوب، تطبيق كاميرا للآيفون، فيديو 4K، خطوط تكوين</p></blockquote>
+      <p>تعود من السفر، تتصفح ألبوم الصور وتعدّ الصور المائلة: البحر مائل، والمباني مائلة، حتى سطح القهوة في الكوب مائل. تدوير وقص ومحاذاة صورة تلو الأخرى — فتجد أن التعديل يستهلك وقتًا أكثر من التصوير نفسه.</p>
+<p>إذا كانت الصور المائلة مشكلتك المزمنة، فإن تطبيق الكاميرا للآيفون <strong>&#171;لقطة مستقيمة&#187;</strong> (LevelShot) الذي نراجعه اليوم قد يكون &#171;ميزان المياه الرقمي&#187; الذي كنت تبحث عنه. يتفرغ لشيء واحد فقط: مهما أمسكت الهاتف، تخرج الصورة مستقيمة.</p>
+<h2>1. ما لا تستطيعه كاميرا النظام</h2>
+<p>كاميرا الآيفون تمنحك شبكة خطوط، لكن الشبكة مجرد <strong>خط مرجعي</strong>: إن مالت اليد، مالت معها.</p>
+<p>يتبع &#171;لقطة مستقيمة&#187; نهجًا آخر: يقرأ الجيروسكوب <strong>في الزمن الحقيقي</strong>، ويستشعر زاوية الهاتف، ويعدّل الصورة أفقيًا <strong>قبل أن تضغط زر التصوير</strong>. تتبع العدّادة خط الأفق، فما تراه هو ما تحصل عليه. لا إنقاذ لاحق في مرحلة التحرير.</p>
+<p>هنا الفرق الجوهري عن أدوات &#171;دوّرها لاحقًا&#187;: <strong>الاستقامة تحدث أثناء التصوير، لا بعده.</strong></p>
+<h2>2. أول تجربة: افتح وصوّر</h2>
+<p>يزيل &#171;لقطة مستقيمة&#187; كل ما هو زائد تقريبًا:</p>
+<ul><li>عند فتح التطبيق تدخل الكاميرا مباشرة: بلا تسجيل، بلا حساب، بلا مركز إشعارات؛</li><li>عند أول تشغيل يطلب أربعة أذونات فقط — الكاميرا، والميكروفون، والحركة والاتجاه، والكتابة في مكتبة الصور — كلٌّ منها مشروح بوضوح، دون نوافذ منبثقة زائدة؛</li><li>تُحفظ الصور مباشرة في مكتبة صور النظام. لا مكتبة ثانية تحتاج إلى إدارة.</li></ul>
+<p>بالنسبة لتطبيق شعاره &#171;اسحب وصوّر&#187;، هذا الضبط صائب: أنت تريد اليقين لحظة الضغط، لا محررًا آخر يحتاج نصف ساعة لتعلّمه.</p>
+<h2>3. ثلاثة أوضاع للتعديل الأفقي، لثلاثة أنماط تصوير</h2>
+<p>هذا قلب التطبيق ويستحق قسمًا خاصًا:</p>
+<div class="table-wrap"><table><thead><tr><th>الوضع</th><th>السلوك</th><th>الأنسب لـ</th></tr></thead><tbody><tr><td>تكيّفي</td><td>الأفق أفقي دائمًا، وتتكبّر الصورة تلقائيًا لملء الإطار</td><td>اللقطات السريعة حين تريد ملء الإطار</td></tr><tr><td>ثابت</td><td>الأفق أفقي دائمًا، وحجم الإطار لا يتغيّر</td><td>فيديو أثناء المشي دون &#171;تنفّس&#187; الإطار</td></tr><tr><td>مقفل</td><td>إيقاف التعديل الأفقي مع الحفاظ على الزاوية الأصلية</td><td>حامل ثلاثي، أو تكوين مائل بقصد</td></tr></tbody></table></div>
+<p>عمليًا: الوضع <strong>التكيّفي</strong> مناسب للقطات السفر السريعة — أمل كيفما شئت وسيُعدَّل. الوضع <strong>الثابت</strong> يناسب الفيديو والتتابع البصري حيث استقرار الإطار أهم من اتساعه. أما <strong>المقفل</strong> فهو الباب الخلفي لمن لديه رؤية تكوينية واضحة: إن أردت الميل، فستحصل عليه.</p>
+<p>ملاحظة صادقة: في الوضع التكيّفي، ملء الإطار بعد الدوران يعني قصًا وتكبيرًا طفيفين. هذا هو الثمن الفيزيائي للاستقامة. إن أزعجك ذلك فانتقل إلى الوضع الثابت.</p>
+<h2>4. الفيديو أيضًا يُعدَّل أفقيًا حتى 4K</h2>
+<p>كثير من تطبيقات التثبيت تهتم بالصور وحدها ثم تنهار عند الفيديو. يمرّر &#171;لقطة مستقيمة&#187; الصور والفيديو عبر <strong>نفس مسار التعديل الأفقي</strong>: يبقى الأفق مستقيًما أثناء التسجيل، امشِ وصوّر دون أن يميل الإطار. الدقة تصل إلى 4K (720p / 1080p / 4K).</p>
+<p>توضيح لنبقى صادقين في التوقعات: <strong>التعديل الأفقي ليس تثبيتًا بصريًا.</strong> إنه يضمن أن الأفق مستقيم، لا أن المشي لا يهزّ الصورة. في التصوير اليدوي أثناء المشي تبقى اهتزازات الخطوات: &#171;لقطة مستقيمة&#187; يحلّ سؤال &#171;هل الصورة مستقيمة؟&#187;، وليس بديلًا عن المثبّت الميكانيكي.</p>
+<h2>5. أدوات التكوين: التفاصيل موجودة</h2>
+<ul><li><strong>النسب</strong>: بدّل بين 1:1 و4:3 و16:9 بلمسة؛ المربع ينشر مباشرة دون إعادة قص؛</li><li><strong>شبكة الأثلاث</strong>: مع التعديل التلقائي، تكاد الصور لا تحتاج إلى تصحيح؛</li><li><strong>تعويض التعريض</strong>: ضبط يدوي من -2 إلى +2 للإضاءة الخلفية والليل؛</li><li><strong>قفل التركيز</strong>: اضغط للتركيز، واضغط مطولًا للقفل؛ ثابت في الماكرو واللقطات الثابتة؛</li><li><strong>تقريب بلمس مزدوج</strong>: مريح حتى بيد واحدة.</li></ul>
+<h2>6. اختبار ميداني: الصور التي أنقذها</h2>
+<p>بعد أسبوع من الاستخدام، بقيت هذه المشاهد في الذاكرة:</p>
+<p><strong>الساحل والطرق.</strong> أفق المشاهد المفتوحة لا يرحم: انحراف درجتين يجعل الصورة كلها &#171;مصابة بدوار البحر&#187;. مع &#171;لقطة مستقيمة&#187; — يد على الهاتف وجسد مائل مستند إلى الدرابزين — بقي خط الماء مستويًا في العدّادة، وخرجت اللقطة مستقيمة.</p>
+<p><strong>فيديو أثناء المشي.</strong> مقاطع الفلوغ الحضرية كانت تعني سابقًا عشر لقطات تُرمى منها ثمانٍ. الآن الأفق ثابت، وعلى الأقل لا يحتاج التكوين إلى إعادة.</p>
+<p><strong>بسطة طعام وكوب قهوة بيد واحدة.</strong> هذه لحظات &#171;اسحب وصوّر&#187; التي لا وقت فيها للوقوف أمام العدسة: الجسد متلوٍّ واليد مائلة، ومع ذلك تخرج حافة الطاولة أفقية. هذه بالضبط اللحظات التي وُلد من أجلها الاسم 随手拍 (&#171;التقط على عجل&#187;).</p>
+<p><strong>منشورات مربعة 1:1.</strong> بدّل إلى 1:1 مع شبكة الأثلاث، وصوّر اللافتات والأطباق المرتّبة، وانشر دون قص.</p>
+<h2>7. الخصوصية: كاميرا لا تتصل بالشبكة</h2>
+<p>يستحق التوقف عنده: &#171;لقطة مستقيمة&#187; يعالج <strong>كل شيء على الجهاز نفسه — بلا شبكة وبلا رفع</strong> — ويكتب اللقطات مباشرة في مكتبة صور النظام.</p>
+<p>لا وجود لنظام حسابات، فلا سؤال عن مزامنة سحابية أصلًا. لتطبيق يقيم عند مدخل الكاميرا، فإن هذا الانضباط — يعمل دون اتصال وبياناتك لا تغادر الهاتف — أغلى من كثير من قوائم الميزات.</p>
+<h2>8. العيوب… بصراحة</h2>
+<ul><li><strong>تصميم رأسي</strong>: التطبيق كله مبني على منطق التصوير الرأسي؛ ومن اعتاد التصوير الأفقي سيحتاج إلى تأقلم؛</li><li><strong>متطلبات النظام</strong>: يتطلب iOS 17 أو أحدث، والأجهزة القديمة خارج الحساب؛</li><li><strong>نطاق مركّز</strong>: بلا فلاتر أو تجميل أو مونتاج — إنه كاميرا &#171;تصوّر مستقيمًا&#187;، والتحرير مكانه أدوات أخرى؛</li><li><strong>للاستقامة ثمن</strong>: الوضع التكيّفي يقصّ قليلًا، وهو ليس بديلًا عن التثبيت البصري.</li></ul>
+<h2>9. لمن هذا التطبيق؟</h2>
+<ul><li><strong>المسافرون</strong> الذين يمتلئ ألبومهم بصور مائلة ويعانون من إجهاد التعديل؛</li><li><strong>مبتدئو الفلوغ</strong> الذين يصوّرون أثناء المشي ويحتاجون إطارًا مستقرًا؛</li><li><strong>مدوّنو اليوميات</strong> الذين يلتقطون بيد واحدة ولا يحبون الوقوف أمام العدسة؛</li><li><strong>المينيماليون</strong> الذين يريدون نتيجة جاهزة من الكاميرا دون سير عمل معقد.</li></ul>
+<p>إن كنت تريد حزمة شاملة بالفلاتر والتجميل، فهذا ليس تطبيقك. أما إن أردت &#171;اضغط… فتخرج مستقيمة&#187;، فقليلةٌ التطبيقات في App Store التي تفعل هذه المهمة الواحدة بهذا النقاء.</p>
+<h2>10. الأسئلة الشائعة</h2>
+<p><strong>ما الفرق عن شبكة كاميرا النظام؟</strong> الشبكة مرجع تحاذيه بيدك؛ &#171;لقطة مستقيمة&#187; يعدّل الصورة بالجيروسكوب في الزمن الحقيقي: أمسكها مائلة… تخرج مستقيمة.</p>
+<p><strong>هل يعمل أثناء تسجيل الفيديو؟</strong> نعم. الصور والفيديو يمران عبر مسار التعديل نفسه، ويبقى الأفق مستقيًما أثناء التسجيل، والدقة تصل إلى 4K.</p>
+<p><strong>هل يقصّ التعديل الإطار؟</strong> الوضع التكيّفي يكبّر ويقصّ قليلًا لملء الإطار؛ والثابت يحافظ على حجم الإطار. اختر ما يناسبك.</p>
+<p><strong>هل يحتاج إلى اتصال أو حساب؟</strong> لا. كل المعالجة على الجهاز، بلا رفع، والصور تُحفظ مباشرة في مكتبتك.</p>
+<p><strong>هل يدعم iPad؟ ومن أين أحمّله؟</strong> نعم، يدعم iPhone وiPad (تصميم رأسي بشاشة كاملة؛ التجربة الأفضل على iPhone)، ويتطلب iOS 17 أو أحدث. ابحث عن &#171;لقطة مستقيمة&#187; في App Store (الاسم الكامل &#171;لقطة مستقيمة-بطل تثبيت الفيديو&#187;) أو افتح: <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">https://apps.apple.com/app/id6837640896</a></p>
+<h2>الخلاصة</h2>
+<p>بعد أسبوع من التجربة، يترك &#171;لقطة مستقيمة&#187; إحساسًا بـ<strong>الطمأنينة</strong>: ذلك الخط المستوي في العدّادة أكّد اللقطة قبل أن تضغط الزر.</p>
+<p>لا يحاول أن يكون كاميرا شاملة. بل ينقل &#171;التصوير المستقيم&#187; عبر كامل المسار — التكوين والصور والفيديو. ولمن ظل لسنوات يحارب الصور المائلة، فهذا اليقين يستحق مكانًا على آيفونك.</p>
+<p><strong>ابحث عن &#171;لقطة مستقيمة&#187; في App Store أو زر <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">apps.apple.com/app/id6837640896</a>.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">العودة إلى الفهرس</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>随手拍（LevelShot） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/" target="_blank" rel="noopener">官网</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/privacy.html" target="_blank" rel="noopener">隐私政策</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

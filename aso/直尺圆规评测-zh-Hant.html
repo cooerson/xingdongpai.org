@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>直尺圓規評測：七張圖形明信片，把觀念畫成可以寄出的東西</title>
+<meta name="description" content="關鍵詞：直尺圓規, 圖形明信片, 明信片, 插畫卡片, 觀念藝術, 奇趣插畫, 收藏卡片">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 直尺圆规 · BLOG</span>
+  <span class="lang-pill">zh-Hant</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 返回索引</a>
+      <span class="locale-chip">zh-Hant</span>
+      <span class="lang-name">繁體中文</span>
+    </div>
+    <h1 class="page-title">直尺圓規評測：七張圖形明信片，把觀念畫成可以寄出的東西</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>關鍵詞：直尺圓規, 圖形明信片, 明信片, 插畫卡片, 觀念藝術, 奇趣插畫, 收藏卡片</p></blockquote>
+      <p>大部分明信片負責「好看」，<strong>直尺圓規</strong>這組圖形明信片多問了一句：好看的背後，能不能裝一點想法？七張卡片，三個題眼——觀念、神話、物件——用尺規作圖般的幾何線條，把一些說不清的念頭畫成了可以寄出去的圖形。</p>
+<h2>1. 七個名字，三種路數</h2>
+<p>七張卡片按主題分三組：</p>
+<ul><li><strong>觀念組</strong>：『探索』『迷惑』『吸引力』——把抽象的心理狀態畫成幾何構成；</li><li><strong>神話組</strong>：『信仰』『鳥神』——用插畫重講老故事；</li><li><strong>物件組</strong>：『大耳羊』『綠水鬼』——把具體的「東西」誇張成一個角兒。</li></ul>
+<p>每組都只有兩三張，卻各自成立——像三本微型畫冊訂在了一起。</p>
+<h2>2. 直尺與圓規：名字就是風格</h2>
+<p>這組卡片的名字同時是它的畫法：<strong>幾何、秩序、尺規作圖感</strong>。圓弧、直線、輔助線式的構圖，配上奇趣的插畫形象，理性骨架裡長出一團荒誕——這正是它耐看的原因：第一眼看到圖形，第二眼看到故事。</p>
+<h2>3. 為什麼是明信片</h2>
+<p>明信片是「輕」的媒介：一張紙、一幅圖、一行字。這組圖形的趣味恰好適合這種輕——不用在圖錄裡正襟危坐地欣賞，直接寄出去，讓收件人在日常裡撞見一個奇怪而完整的念頭。</p>
+<h2>4. 怎麼用</h2>
+<ul><li><strong>收藏</strong>：按「觀念 / 神話 / 物件」系列收齊，當作一套小型圖形作品集；</li><li><strong>寄出</strong>：寫給朋友，配一句只有你們懂的註腳；</li><li><strong>佈置</strong>：裝框或上牆，幾何構圖的卡片天然適合做桌面和牆面的留白裝飾。</li></ul>
+<h2>5. 適合誰</h2>
+<ul><li>喜歡觀念藝術和圖形設計的視覺動物；</li><li>收集奇趣插畫的卡片玩家；</li><li>想送一張「不俗氣」明信片的人；</li><li>辦公室裡需要一點荒誕感的人。</li></ul>
+<h2>FAQ</h2>
+<p><strong>直尺圓規是實體明信片嗎？</strong> 是數位圖形明信片：可以線上瀏覽，也可以列印成實體卡片。</p>
+<p><strong>一共幾張？</strong> 七張：觀念組三張、神話組兩張、物件組兩張。</p>
+<p><strong>適合寄給什麼樣的人？</strong> 喜歡圖形、插畫或冷幽默的朋友——它不太「甜」，但很「妙」。</p>
+<p><strong>在哪瀏覽？</strong> 訪問官網 <a href="https://xingdongpai.com/card2/" target="_blank" rel="noopener">https://xingdongpai.com/card2/</a> 即可查看全部卡片。</p>
+<h2>結語</h2>
+<p>直尺圓規把「觀念」這件很重的事，畫成了很輕的明信片：七張卡片，不解釋、不灌輸，只是把一個圖形擺在你面前，等你自己讀出故事。收一張是裝飾，寄一張是暗號——這大概就是圖形最體面的用法。</p>
+<p><strong>官網：<a href="https://xingdongpai.com/card2/" target="_blank" rel="noopener">https://xingdongpai.com/card2/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://xingdongpai.com/card2/" target="_blank" rel="noopener">浏览明信片</a>
+      <a class="btn btn-yellow" href="index.html">返回索引</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>直尺圆规 · 图形明信片 · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/card2/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

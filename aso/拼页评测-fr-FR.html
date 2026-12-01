@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr-FR" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de Pinye (拼页) : d&#233;posez un tas de PNG dans la fen&#234;tre, repartez avec un PDF bien rang&#233;</title>
+<meta name="description" content="Mots-cl&#233;s : Pinye, 拼页, PNG vers PDF, fusionner des images en PDF, mise en page, format A4, traitement local, macOS">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 拼页 Pinye · BLOG</span>
+  <span class="lang-pill">fr-FR</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Retour &#224; l&#39;index</a>
+      <span class="locale-chip">fr-FR</span>
+      <span class="lang-name">Fran&#231;ais</span>
+    </div>
+    <h1 class="page-title">Test de Pinye (拼页) : d&#233;posez un tas de PNG dans la fen&#234;tre, repartez avec un PDF bien rang&#233;</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Mots-cl&#233;s : Pinye, 拼页, PNG vers PDF, fusionner des images en PDF, mise en page, format A4, traitement local, macOS</p></blockquote>
+      <p>Captures d&#39;&#233;cran, scans, exports de design — les images arrivent toujours une par une, mais au moment de les confier &#224; quelqu&#39;un, on aimerait un PDF propre. <strong>Pinye (拼页)</strong> existe exactement pour cela : d&#233;posez les images, rangez l&#39;ordre, exportez un PDF aux pages homog&#232;nes.</p>
+<h2>1. Un flux en trois &#233;tapes</h2>
+<ol><li>Glissez des images PNG dans la fen&#234;tre ;</li><li>Glissez les vignettes pour r&#233;ordonner les pages, cliquez pour supprimer celles dont vous n&#39;avez pas besoin ;</li><li>Choisissez un format de page et exportez le PDF.</li></ol>
+<p>Ni calques, ni canevas, ni courbe d&#39;apprentissage : une relieuse d&#232;s l&#39;ouverture.</p>
+<h2>2. Format de page : taille d&#39;origine ou papier standard</h2>
+<p>Pinye propose deux strat&#233;gies :</p>
+<ul><li><strong>Suivre la taille d&#39;origine de l&#39;image</strong> : chaque page fait exactement la taille de l&#39;image — id&#233;al pour les exports de design et les images longues o&#249; le contenu dicte le format ;</li><li><strong>Papier standard</strong> : formats courants A4, A3, Letter ; les images s&#39;ajustent proportionnellement &#224; la page, pour documents, certificats et impressions.</li></ul>
+<p>Un seul choix par fichier. Pinye ne fait pas de mise en page complexe : il aplanit le casse-t&#234;te le plus courant — des images d&#39;origines et de tailles disparates.</p>
+<h2>3. Ordre et suppression : le visible est l&#39;ordre final</h2>
+<p>La liste des vignettes est l&#39;ordre final des pages. Glisser pour trier, supprimer pour retirer — les changements apparaissent dans l&#39;export en temps r&#233;el. Pour le fr&#233;quent &#171; mets la troisi&#232;me en premier &#187;, c&#39;est le chemin le plus court.</p>
+<h2>4. Sortie : un PDF propre</h2>
+<p>Le PDF export&#233; a des pages homog&#232;nes, un ordre correct et pas de marges parasites. Devoirs, pi&#232;ces jointes de contrat, archives scann&#233;es : le destinataire ouvre et lit, sans demander &#171; c&#39;est quelle image, d&#233;j&#224; ? &#187;.</p>
+<h2>5. Traitement local : les images ne sortent pas</h2>
+<p>Pinye compose tout <strong>sur votre Mac — les images ne sont jamais envoy&#233;es &#224; un serveur</strong>. Pour des documents sensibles comme des scans de pi&#232;ce d&#39;identit&#233; ou des captures de contrat, cela compte plus que n&#39;importe quelle fonction.</p>
+<h2>6. Installation : sans passer par un magasin d&#39;applications, ZIP direct</h2>
+<p>Pinye n&#39;est pas distribu&#233; via le Mac App Store. T&#233;l&#233;chargez l&#39;<strong>installateur ZIP</strong> directement sur le site officiel xingdongpai.com/pinye, d&#233;compressez-le et glissez l&#39;app dans le dossier Applications. Si macOS affiche un avertissement au premier lancement, autorisez-la comme d&#39;habitude dans R&#233;glages Syst&#232;me → Confidentialit&#233; et s&#233;curit&#233;.</p>
+<ul><li>Configuration requise : macOS 13 ou ult&#233;rieur ;</li><li>Universel : Apple silicon et Intel.</li></ul>
+<h2>7. Pour qui ?</h2>
+<ul><li>&#201;tudiants et salari&#233;s qui rendent souvent des &#171; PDF d&#39;images &#187; ;</li><li>Ceux qui transforment des scans en documents archiv&#233;s ;</li><li>Les designers qui veulent relier leurs exports avant livraison ;</li><li>Ceux qui pr&#233;f&#232;rent ne pas envoyer d&#39;images sensibles &#224; des outils web.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Quels formats d&#39;image Pinye prend-il en charge ?</strong> PNG est le format de travail central ; consultez la liste exacte dans l&#39;app.</p>
+<p><strong>Puis-je modifier le contenu du PDF ?</strong> Non. Pinye relie des images en PDF ; il n&#39;&#233;dite pas le contenu des PDF.</p>
+<p><strong>Est-il sur le Mac App Store ?</strong> Non. Il n&#39;est pas distribu&#233; par les magasins : t&#233;l&#233;chargez le ZIP sur le site officiel.</p>
+<p><strong>Les images sont-elles envoy&#233;es ?</strong> Jamais. Toute la composition se fait localement.</p>
+<p><strong>O&#249; l&#39;obtenir ?</strong> Sur le site officiel : <a href="https://xingdongpai.com/pinye/" target="_blank" rel="noopener">https://xingdongpai.com/pinye/</a></p>
+<h2>Verdict</h2>
+<p>Pinye ne pr&#233;tend pas remplacer un logiciel de mise en page ; il r&#233;sout un probl&#232;me pr&#233;cis : transformer des images &#233;parses en un PDF correct. Trois &#233;tapes, tailles et ordre r&#233;gl&#233;s d&#39;une traite. Pour &#171; relier des images &#187;, il est rapide et solide.</p>
+<p><strong>Site officiel : <a href="https://xingdongpai.com/pinye/" target="_blank" rel="noopener">https://xingdongpai.com/pinye/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://xingdongpai.com/pinye/" target="_blank" rel="noopener">官网 · 下载</a>
+      <a class="btn btn-yellow" href="index.html">Retour &#224; l&#39;index</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>拼页（Pinye） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/pinye/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

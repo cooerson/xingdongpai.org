@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de-DE" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ActionTaker (行动派) im Test: aus „Ich will“ werden Schritte – gedruckt auf einem Beleg</title>
+<meta name="description" content="Keywords: ActionTaker, Zielzerlegung, To-do-Liste, Aktionsbeleg, Einmalkauf">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 行动派 ActionTaker · BLOG</span>
+  <span class="lang-pill">de-DE</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Zur&#252;ck zum Index</a>
+      <span class="locale-chip">de-DE</span>
+      <span class="lang-name">Deutsch</span>
+    </div>
+    <h1 class="page-title">ActionTaker (行动派) im Test: aus „Ich will“ werden Schritte – gedruckt auf einem Beleg</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Keywords: ActionTaker, Zielzerlegung, To-do-Liste, Aktionsbeleg, Einmalkauf</p></blockquote>
+      <p>Die meisten To-do-Apps gehen davon aus, dass du schon wei&#223;t, was zu tun ist – du brauchst nur einen Ort zum Aufschreiben. Die Realit&#228;t ist meist rauer: ein Ziel, aber keine Liste; der Plan ist drei Zeilen lang, und du stehst noch immer am selben Fleck.</p>
+<p><strong>ActionTaker</strong> w&#228;hlt einen kleinen, scharfen Ansatz: Dem Ziel mit einem Satz eine Form geben und Erledigtes in einen greifbaren Beweis verwandeln – einen Beleg, den man in der Hand halten kann.</p>
+<h2>1. Die Ein-Satz-Formel: vier L&#252;cken, ein Ziel</h2>
+<p>Als Erstes bittet ActionTaker um einen Satz:</p>
+<blockquote class="keywords"><p>„Ich will ___ in ___ Tagen, und au&#223;erdem ___“</p></blockquote>
+<p>Subjekt, Handlung, Zeitraum, Nebenziel – vier L&#252;cken, und die Vorschau <em>ist</em> der Satz. Ein Tipp, und er wird ein echter Eintrag auf der Liste.</p>
+<p>Der Kniff: Die App zwingt dich, die L&#252;cke zwischen vagem Wunsch und ausf&#252;hrbarer Handlung anzusehen. „Ich will abnehmen“ ist kein Ziel. „Ich will 30 Tage lang dreimal pro Woche laufen, und au&#223;erdem fr&#252;h ins Bett“ ist ein Satz, auf dem der erste Schritt landen kann.</p>
+<h2>2. Die Hauptlinien-Liste: weniger ist st&#228;rker</h2>
+<p>ActionTaker stopft dein Leben nicht voll. Seine Liste dreht sich um die Hauptlinie: abhaken, Rauschen l&#246;schen, nur behalten, was wirklich z&#228;hlt.</p>
+<p>Der Fortschritt ist auf einen Blick sichtbar: wo du stehst, wie viel bleibt. Kein Dashboard, keine Diagramme; die Liste selbst spricht.</p>
+<h2>3. Der Aktionsbeleg: Erledigtes verdient einen Beleg</h2>
+<p>Das ist ActionTakers eigenwilligste Funktion. W&#228;hle einen erledigten Eintrag – oder lass „Zufall“ einen ziehen – und drucke sofort einen teilbaren Thermobeleg:</p>
+<ul><li><strong>F&#252;nf Papier-Skins</strong>: Thermal White, Lucky Blue, Overtime Black, Praise Pink und B&amp;W Copy (Standard);</li><li><strong>ActionTaker-Soundtrack</strong>: 7 Tracks oder ein stiller Immersiv-Modus;</li><li><strong>Spielername, tats&#228;chliche Dauer und eine editierbare Stempelzeile</strong>;</li><li><strong>Ein 60-Sekunden-Sync-Schalter und der Anfeuerungs-Z&#228;hler</strong>, direkt aufs Ticket gedruckt;</li><li><strong>Snapshot-Modus</strong> verwandelt jedes Foto in 1-Bit-Thermopixel oder l&#228;dt ein Beispielbild;</li><li><strong>Exportiere einen gestochen scharfen Beleg</strong> zum Teilen oder Sichern in Fotos.</li></ul>
+<p>Warum ein Beleg? Weil das Feedback nach einer erledigten Sache zu schnell verpufft. Ein H&#228;kchen ist eine Sekundengeste; ein Beleg mit deinem Namen, deiner Zeit und einem Stempel ist ein kleines Ritual, das man halten, posten und aufbewahren kann – „Ich hab’s geschafft“ wird vom Gef&#252;hl zum Beweis.</p>
+<h2>4. Der Zielzerleger: aus einem gro&#223;en Ziel wird der heutige Schritt</h2>
+<p>Zu gro&#223;, um zu wissen, wo man anf&#228;ngt? Schreib ein Ziel, und die <strong>KI zerlegt es in eine Folge konkreter Schritte</strong>:</p>
+<ul><li>Mindestens 3 Schritte, meist 3–6, bei komplexen Zielen bis zu 30 – alle aufgelistet, keiner weggelassen;</li><li><strong>Schritt 1 ist immer eine Aufgabe f&#252;r 5–15 Minuten, die du heute schaffst</strong>;</li><li>Ein Ratschlag zum Gesamtplan: Reihenfolge, Tempo oder die Falle, die man meiden sollte;</li><li>Gef&#228;llt die Zerlegung nicht? <strong>Neu zerlegen</strong> w&#228;hlt eine andere Route;</li><li>Noch Fragen? Eine Nachfrage stellen und direkt eine Antwort bekommen.</li></ul>
+<h2>5. „Feuer mich an“: f&#252;r Tage ohne Antrieb</h2>
+<p>Tippe auf „Feuer mich an“, und eine sanfte, fr&#246;hliche Stimme liest einen Ermutigungssatz vor; darunter erscheint eine niedliche Einblendung mit Kaomoji. Es gibt viele variierende S&#228;tze – Ermutigung, die nicht alt wird.</p>
+<p>Keine Kernfunktion – aber an Tagen, an denen du wei&#223;t, was zu tun ist, und dich trotzdem nicht bewegst, ist ein gut getimter Anschub mehr wert als ein perfekter Plan.</p>
+<h2>6. iPhone und iPad, zwei Layouts</h2>
+<p>Hoch- und Querformat auf beiden. Auf iPad und in breiter geteilter Ansicht wird das Layout zweispaltig: links schreiben, rechts Zerlegung und Liste lesen. Schmale Bildschirme bleiben einspaltig und fokussiert.</p>
+<h2>7. Einmalkauf, kein Abo</h2>
+<p>ActionTaker ist ein Einmalkauf: kein Abo, keine Werbung – &#246;ffnen und loslegen. F&#252;r ein Werkzeug, das man mehrmals t&#228;glich &#246;ffnet, geh&#246;rt „keine Verl&#228;ngerung“ zum Langzeiterlebnis.</p>
+<h2>8. Ehrliche Schw&#228;chen</h2>
+<ul><li><strong>Die Zerlegung ist KI-generiert</strong>: Komplexe Ziele werden nicht immer nach Wunsch geteilt – daf&#252;r gibt es „Neu zerlegen“ – und ein Treffer beim ersten Versuch ist nicht garantiert;</li><li><strong>Der Beleg ist eine Ritualfunktion</strong>: Pragmatiker m&#246;gen ihn f&#252;r &#252;berfl&#252;ssig halten, doch viele Nutzer lieben genau das;</li><li><strong>Die Liste folgt der Hauptlinien-Philosophie</strong>: keine Tags, Unteraufgaben oder Vier-Felder-Matrix – intensiven Projektmanagern ist sie zu leicht;</li><li><strong>iPhone/iPad-zentriert</strong>: Der Desktop ist nicht der Fokus dieser Produktlinie.</li></ul>
+<h2>9. F&#252;r wen?</h2>
+<ul><li>Abnehmen, Lesen, Fitness, Lernen, Nebenprojekte – alles, was man ernst nehmen will;</li><li>Menschen, deren Ziele beim „Wollen“ h&#228;ngen bleiben und die ein &#228;u&#223;eres Ritual brauchen;</li><li>Nutzer, die von &#252;berladenen To-do-Tools genug haben und eine Liste wollen, die beim &#214;ffnen funktioniert;</li><li>Alle, die die &#196;sthetik von Papierbelegen, Stempeln und Sammelobjekten lieben.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Worin unterscheidet sich ActionTaker von einer normalen To-do-App?</strong> Es erzeugt mit der Formel „Ich will ___ in ___ Tagen, und au&#223;erdem ___“ eine Hauptlinien-Liste und gibt Erledigtem einen druckbaren Aktionsbeleg – der Fokus liegt auf „anfangen“ und „Feedback bekommen“, nicht auf komplexer Aufgabenverwaltung.</p>
+<p><strong>Braucht der Zielzerleger eine Verbindung?</strong> Die Zerlegung ist KI-generierte Planung; die konkreten Verbindungsanforderungen stehen in den Hinweisen der App.</p>
+<p><strong>Wird der Beleg wirklich gedruckt?</strong> Die App erzeugt einen Beleg im Thermostil und exportiert ihn als hochaufl&#246;sendes Bild zum Teilen oder Sichern; ein Andenken-„Aktionsnachweis“, kein Papierdrucker-Ausdruck.</p>
+<p><strong>Welche Ger&#228;te werden unterst&#252;tzt?</strong> iPhone und iPad, Hoch- und Querformat; breite iPad-Layouts erhalten die zweispaltige Ansicht.</p>
+<p><strong>Wo gibt es die App?</strong> „ActionTaker“ (oder 行动派) im App Store suchen oder &#246;ffnen: <a href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">https://apps.apple.com/app/id6835405788</a></p>
+<h2>Fazit</h2>
+<p>ActionTakers Logik ist einfach: <strong>H&#246;r auf zu planen, fang an zu tun – und wenn du es getan hast, behalte den Beweis.</strong> Die Formel macht aus Zielen eine Liste, der Zerleger macht aus gro&#223;en Zielen den heutigen Schritt, und der Aktionsbeleg macht „Ich hab’s geschafft“ greifbar.</p>
+<p><strong>„ActionTaker“ im App Store suchen oder <a href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">apps.apple.com/app/id6835405788</a> besuchen.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">Zur&#252;ck zum Index</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>行动派（ActionTaker） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

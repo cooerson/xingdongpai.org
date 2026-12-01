@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鳥カード（Bird Cards）レビュー：9 羽の小鳥と、伝えるべき 9 つの言葉</title>
+<meta name="description" content="キーワード：鳥カード, 行動派カード, ポストカード, イラストカード, 励ましカード, 印刷ポストカード, デジタルカード">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 行动派鸟卡 · BLOG</span>
+  <span class="lang-pill">ja</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← インデックスへ</a>
+      <span class="locale-chip">ja</span>
+      <span class="lang-name">日本語</span>
+    </div>
+    <h1 class="page-title">鳥カード（Bird Cards）レビュー：9 羽の小鳥と、伝えるべき 9 つの言葉</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>キーワード：鳥カード, 行動派カード, ポストカード, イラストカード, 励ましカード, 印刷ポストカード, デジタルカード</p></blockquote>
+      <p>面と向かっては言いにくいことも、カードに書けばちょうどいい。<strong>行動派の鳥カード</strong>は小鳥が主役のデジタルポストカード集です。カード 9 枚＋裏面テンプレート 1 枚——「自分を励ます」から「好きだと言葉にする」まで、言いたいことをちょうどよく代弁してくれます。</p>
+<h2>1. 1 セットに 9 つの気持ち</h2>
+<p>9 枚のカードにはそれぞれ名前と役割があります。</p>
+<ol><li><strong>陽だまりへ</strong>——落ち込んだ自分に；</li><li><strong>身軽に飛び立つ</strong>——踏み出すか迷う人に；</li><li><strong>勇気を出して歌う</strong>——聴いてほしい瞬間に；</li><li><strong>好きを言葉にする</strong>——言えずにいた気持ちに；</li><li><strong>ちゃんと充電</strong>——休みなく走るあなたに；</li><li><strong>ゆっくりでも前進</strong>——「効率」に急かされる人に；</li><li><strong>小さな砂丘を越えて</strong>——途中で足が止まった人に；</li><li><strong>新しい動きの練習</strong>——初めての挑戦に；</li><li><strong>小さな光を見つける</strong>——日常のささやかな幸せに。</li></ol>
+<p>各カードには小鳥のイラストと短い一言。気分は軽く、姿勢はまっすぐ。</p>
+<h2>2. 10 枚目は「裏面テンプレート」</h2>
+<p>10 枚目はカードではなく<strong>ポストカードの裏面テンプレート</strong>です。宛名、住所、書き込み欄がそろっています。お気に入りのカードを印刷してこの裏面と合わせれば、そのまま郵送できる実物のポストカードに——デジタルの温もりが、紙の上に着地します。</p>
+<h2>3. デザインの方向性：軽く、明るく、しつこくない</h2>
+<p>セット全体は行動派シリーズのカートゥーン調。小鳥の丸い線と明るい配色で、見た瞬間に気分が少し上がります。説教くささも、自己啓発の脂っこさもなし——成功本というより、友人が差し出す付箋のような存在です。</p>
+<h2>4. 使い方</h2>
+<ul><li><strong>デジタル</strong>：保存して自分や友人に送り、チャットの「気分の絆創膏」に；</li><li><strong>印刷</strong>：裏面テンプレートと合わせて印刷し、手書きのひとことを添えて遠くの人へ；</li><li><strong>机の貼り紙</strong>：小さめに印刷して机の前に貼り、毎日ひと目のお守りに。</li></ul>
+<h2>5. こんな人に</h2>
+<ul><li>励ましを送りたいのに言葉が出てこない人；</li><li>イラストカードを集めるデザインファン；</li><li>お返しや記念日の小さなサプライズを探す人；</li><li>実物のポストカードという「遅いメディア」が好きな人。</li></ul>
+<h2>FAQ</h2>
+<p><strong>鳥カードは実物ですか？</strong> デジタルカードです。オンラインで閲覧でき、印刷すれば実物のポストカードになります。</p>
+<p><strong>カードは何枚？</strong> テーマカード 9 枚＋裏面テンプレート 1 枚の計 10 枚です。</p>
+<p><strong>裏面テンプレートの使い方は？</strong> どのカードとでも合わせて印刷し、宛先を書けば郵送できます。</p>
+<p><strong>どこで見られる？</strong> 公式サイト <a href="https://xingdongpai.com/card1/" target="_blank" rel="noopener">https://xingdongpai.com/card1/</a> で全カードを閲覧できます。</p>
+<h2>総評</h2>
+<p>鳥カードの価値は「デザインの複雑さ」ではなく「言葉が的を射ていること」。本来言うべき 9 つの言葉を、9 羽の小鳥が代わりに口にしてくれます。1 枚保存し、1 枚印刷し、1 枚送る——人と人とのつながりに足りないのは、時としてこんなカード 1 枚です。</p>
+<p><strong>公式サイト：<a href="https://xingdongpai.com/card1/" target="_blank" rel="noopener">https://xingdongpai.com/card1/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://xingdongpai.com/card1/" target="_blank" rel="noopener">浏览鸟卡</a>
+      <a class="btn btn-yellow" href="index.html">インデックスへ</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>行动派鸟卡 · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/card1/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

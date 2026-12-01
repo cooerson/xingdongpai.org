@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LevelShot (随手拍) Review: Hold Your Phone However You Like — the Horizon Stays Level</title>
+<meta name="description" content="Keywords: LevelShot, horizon leveling camera, gyroscope stabilization, iPhone camera app, 4K video, composition guides">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 随手拍 · BLOG</span>
+  <span class="lang-pill">en-US</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Back to index</a>
+      <span class="locale-chip">en-US</span>
+      <span class="lang-name">English</span>
+    </div>
+    <h1 class="page-title">LevelShot (随手拍) Review: Hold Your Phone However You Like — the Horizon Stays Level</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Keywords: LevelShot, horizon leveling camera, gyroscope stabilization, iPhone camera app, 4K video, composition guides</p></blockquote>
+      <p>Scroll back through your camera roll after a trip and count the crooked shots. The sea slopes, the buildings lean, even the coffee in your cup tilts. Straighten, crop, realign — editing turns out to be more work than shooting.</p>
+<p>If crooked photos are a chronic problem for you, <strong>LevelShot</strong> — a native iOS camera app — may be the digital spirit level you&#39;ve been looking for. It focuses on exactly one thing: no matter how you hold the phone, the frame comes out straight.</p>
+<h2>1. What It Does That the Stock Camera Can&#39;t</h2>
+<p>The iPhone&#39;s built-in camera gives you a grid — but a grid is just a <strong>reference</strong>. If your hand is off, the grid tilts with it.</p>
+<p>LevelShot takes a different approach: it reads the gyroscope in real time, senses the phone&#39;s angle, and levels the image <strong>before you press the shutter</strong>. The viewfinder follows the horizon, so what you see is what you get. No post-processing rescue required.</p>
+<p>That&#39;s the key difference from &quot;rotate it later&quot; utilities: <strong>leveling happens at capture time, not after the fact.</strong></p>
+<h2>2. Getting Started: Open and Shoot</h2>
+<p>LevelShot strips away almost everything:</p>
+<ul><li>Opening the app drops you straight into the camera — no sign-up, no account, no notification feed;</li><li>On first launch it asks for only four permissions — camera, microphone, motion &amp; orientation, and photo library writes — each clearly explained, with no extra pop-ups;</li><li>Photos save straight to your system photo library. There&#39;s no second library to manage.</li></ul>
+<p>For an app built around &quot;snap and go,&quot; that restraint is the right call. What you want is certainty at the moment you press the shutter — not another editing suite with a learning curve.</p>
+<h2>3. Three Leveling Modes for Three Shooting Styles</h2>
+<p>This is the heart of the app and deserves its own section:</p>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Behavior</th><th>Best for</th></tr></thead><tbody><tr><td>Adaptive</td><td>Horizon always level; the frame auto-zooms to fill the canvas</td><td>Quick candids where you want a full frame</td></tr><tr><td>Fixed</td><td>Horizon always level; framing size stays constant</td><td>Walk-and-shoot video where you don&#39;t want the frame breathing</td></tr><tr><td>Off</td><td>Disables leveling; keeps the original angle</td><td>Tripod setups, or deliberate tilted compositions</td></tr></tbody></table></div>
+<p>In practice: <strong>Adaptive</strong> is great for fast travel snapshots — tilt all you want, it gets corrected. <strong>Fixed</strong> suits video and continuous shooting, where a stable frame beats a maximized one. <strong>Off</strong> is the back door for people with a clear compositional intent — if you want the tilt, you get the tilt.</p>
+<p>One honest note: in Adaptive mode, filling the canvas after rotation means slight edge cropping and zoom. That&#39;s the physical cost of leveling. If it bothers you, switch to Fixed.</p>
+<h2>4. Video Levels Too — Up to 4K</h2>
+<p>Many stabilization apps only care about stills and fall apart the moment you switch to video. LevelShot runs photo and video through the <strong>same leveling pipeline</strong>. The horizon stays level while recording — walk and film, the frame stays straight. Resolution goes up to 4K (720p / 1080p / 4K).</p>
+<p>One clarification to keep expectations honest: <strong>leveling is not optical stabilization.</strong> It guarantees the horizon is flat, not that footsteps won&#39;t shake the frame. Handheld walking shots will still bob — it solves &quot;is the picture straight,&quot; not &quot;do I need a gimbal.&quot;</p>
+<h2>5. Composition Tools: The Details Are All There</h2>
+<ul><li><strong>Aspect ratios</strong>: switch between 1:1, 4:3, and 16:9 with one tap — shoot square for social feeds and skip the re-crop;</li><li><strong>Rule-of-thirds grid</strong>: combined with auto-leveling, straight-out-of-camera shots rarely need fixing;</li><li><strong>Exposure compensation</strong>: manual adjustment from -2 to +2 for backlit scenes and night shots;</li><li><strong>Focus lock</strong>: tap to focus, lock it in — solid for macro and still-life;</li><li><strong>Pinch zoom</strong>: easy one-handed operation.</li></ul>
+<h2>6. Field Test: The Shots It Saved</h2>
+<p>After a week of use, a few scenarios stood out:</p>
+<p><strong>Seaside and highways.</strong> Open landscapes expose every degree of tilt — a sea horizon off by 2&#176; makes the whole photo feel seasick. With LevelShot, one hand on the phone, body leaning against a railing, the waterline in the viewfinder stayed flat, and the press of a button delivered a straight shot.</p>
+<p><strong>Walking video.</strong> Street-scene vlog clips used to mean reshooting eight of ten takes. Now the horizon is stable, and at least composition no longer needs a second pass.</p>
+<p><strong>One-handed food stalls and coffee cups.</strong> These grab-and-go moments leave no time to pose — your body is twisted, your hand is angled, yet the table edge comes out level. This is exactly the kind of moment its Chinese name, 随手拍 (&quot;snap as you go&quot;), was made for.</p>
+<p><strong>1:1 square posts.</strong> Switch to 1:1 with the thirds grid on, shoot storefront signs and plated dishes, and post without cropping.</p>
+<h2>7. Privacy: A Camera That Doesn&#39;t Connect</h2>
+<p>Worth calling out on its own: LevelShot processes <strong>everything on-device — no network, no uploads</strong> — and writes captures directly to the system photo library.</p>
+<p>With no account system, there&#39;s no cloud-sync privacy question either. For an app that lives at your camera entry point, that discipline — works offline, data never leaves the phone — is worth more than most feature checklists.</p>
+<h2>8. The Downsides, Stated Plainly</h2>
+<ul><li><strong>Portrait-first design</strong>: the whole app is built around portrait shooting; landscape-first shooters will need to adjust;</li><li><strong>OS requirement</strong>: iOS 17 or later — older devices are out;</li><li><strong>Focused feature set</strong>: no filters, no beauty mode, no video editing — it&#39;s a camera that shoots straight, and editing belongs in other tools;</li><li><strong>Leveling has a cost</strong>: Adaptive mode crops slightly, and it does not replace optical stabilization.</li></ul>
+<h2>9. Who Is It For?</h2>
+<ul><li><strong>Travelers</strong> with a camera roll full of crooked shots and editing fatigue;</li><li><strong>Beginner vloggers</strong> who shoot while walking and need a stable frame;</li><li><strong>Everyday documenters</strong> who grab one-handed shots and can&#39;t be bothered to pose;</li><li><strong>Minimalists</strong> who want straight-out-of-camera results without a complex workflow.</li></ul>
+<p>If you want an all-in-one filter-and-beauty pipeline, this isn&#39;t it. But if what you want is &quot;press the button, it&#39;s straight,&quot; few apps on the App Store do this one job so cleanly.</p>
+<h2>10. FAQ</h2>
+<p><strong>Q: How is this different from the stock camera&#39;s grid?</strong> The grid is a reference you align by hand. LevelShot uses the gyroscope to level the image in real time — hold it crooked, shoot straight.</p>
+<p><strong>Q: Does it work while recording video?</strong> Yes. Photo and video share the same leveling pipeline, the horizon stays level during recording, and resolution goes up to 4K.</p>
+<p><strong>Q: Does leveling crop the frame?</strong> Adaptive mode applies slight zoom/crop to fill the canvas; Fixed mode keeps framing size constant. Pick whichever suits you.</p>
+<p><strong>Q: Does it need a network connection or an account?</strong> No. All processing is on-device, nothing is uploaded, and photos save directly to your photo library.</p>
+<p><strong>Q: Is iPad supported? Where do I download it?</strong> Yes — iPhone and iPad are both supported (portrait full-screen design; best experienced on iPhone), iOS 17+. Search &quot;LevelShot&quot; (随手拍) on the App Store, or open: <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">https://apps.apple.com/app/id6837640896</a></p>
+<h2>Verdict</h2>
+<p>After a week of testing, the feeling LevelShot leaves you with is <strong>reassurance</strong> — that level line in the viewfinder has already confirmed the shot before you press the shutter.</p>
+<p>It doesn&#39;t try to be an everything camera. It takes &quot;shoot it straight&quot; and carries it through the entire flow of framing, shooting, and recording. For anyone who has spent years fighting crooked photos, that certainty earns a spot on your iPhone.</p>
+<p><strong>Search &quot;LevelShot&quot; (随手拍) on the App Store, or visit <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">apps.apple.com/app/id6837640896</a>.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">Back to index</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>随手拍（LevelShot） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/" target="_blank" rel="noopener">官网</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/privacy.html" target="_blank" rel="noopener">隐私政策</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

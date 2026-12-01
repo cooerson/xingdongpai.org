@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行動派（ActionTaker）レビュー：「やりたい」をステップに変え、レシートに刻む</title>
+<meta name="description" content="キーワード：行動派, ActionTaker, 目標の分解, ToDoリスト, 行動レシート, ワンタイム購入">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 行动派 ActionTaker · BLOG</span>
+  <span class="lang-pill">ja</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← インデックスへ</a>
+      <span class="locale-chip">ja</span>
+      <span class="lang-name">日本語</span>
+    </div>
+    <h1 class="page-title">行動派（ActionTaker）レビュー：「やりたい」をステップに変え、レシートに刻む</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>キーワード：行動派, ActionTaker, 目標の分解, ToDoリスト, 行動レシート, ワンタイム購入</p></blockquote>
+      <p>多くのToDoアプリは「やることは決まっていて、書く場所だけが欲しい」という前提で作られています。でも現実はたいてい逆です。目標はあるのにリストにできない。計画は三行で終わり、体はその場に留まっている。</p>
+<p><strong>行動派（ActionTaker）</strong> の切り口は小さくて鋭い。一文で目標に形を与え、終わったことを「手に取れる証明」——レシート——に変える。</p>
+<h2>1. 一文の公式：四つの空欄、ひとつの目標</h2>
+<p>行動派を開くと、まず文章の穴埋めを求められます。</p>
+<blockquote class="keywords"><p>「私は___日以内に___する。ついでに___」</p></blockquote>
+<p>主語、行動、期間、副目標——四つの空欄を埋めると、プレビューがそのまま一文になり、タップ一つで本物のToDo項目になります。</p>
+<p>この設計の妙は、「漠然とした願い」と「実行できる行動」の差を正面から見せるところにあります。「痩せたい」は目標ではありません。「30日以内に週3回走る、ついでに早寝する」が、最初の一歩を着地させられる文です。</p>
+<h2>2. メインラインのリスト：少ないほど強い</h2>
+<p>行動派は生活を詰め込みません。リストの主役は「メインライン」です。終わったらチェック、雑項は削除、本当に大事な目標だけを残す。</p>
+<p>進み具合は一目瞭然。どこまで来たか、あとどれくらいか。ダッシュボードもグラフもいりません。リストそのものが語ります。</p>
+<h2>3. 行動レシート：終わったことには証明を</h2>
+<p>行動派でいちばん性格の出る機能です。リストから完了した項目を選ぶ——あるいは「ランダム」に任せる——と、その場でシェアできる感熱レシートを「印刷」できます。</p>
+<ul><li><strong>5種類の紙テーマ</strong>：コンビニ感熱白、行動派ラッキーブルー、深夜残業ブラック、称賛ピンク、モノクロコピー（デフォルト）；</li><li><strong>行動派サウンドトラック</strong>：7曲、または静音イマーシブモード；</li><li><strong>プレイヤー名、実測所要時間、編集できるスタンプ文</strong>；</li><li><strong>60秒シンクロスイッチと称賛回数</strong>もチケットに印字；</li><li><strong>スナップショットモード</strong>は写真を1-bit感熱ドットに変換、サンプル画像も適用可能；</li><li><strong>超高精細レシートを書き出し</strong>、シェアまたは写真ライブラリへ。</li></ul>
+<p>なぜレシートなのか。完了のフィードバックはすぐ消えてしまうからです。チェックは一瞬の動作。名前と所要時間、スタンプの入ったレシートは、手に取り、投稿し、保存できる小さな儀式——「やった」を感覚から証拠に変えます。</p>
+<h2>4. ストーリー推進器：大きな目標を今日の一歩に</h2>
+<p>大きすぎて手が付けられない？目標を一行書けば、<strong>AIが連続するステップに分解</strong>します。</p>
+<ul><li>最低3ステップ、通常3〜6、複雑な目標は最大30——すべて列挙、省略も統合もしない；</li><li><strong>ステップ1は必ず今日5〜15分で終わる小さなタスク</strong>；</li><li>計画全体へのアドバイスが一つ：順序、ペース、避けるべき罠；</li><li>気に入らなければ「再分解」で別ルートに；</li><li>計画に疑問があれば、その場で一度だけ追加質問ができる。</li></ul>
+<h2>5. 称賛して：今日は動きたくない日に</h2>
+<p>「称賛して」をタップすると、優しい声が応援の一文を読み上げ、かわいい字幕と顔文字がその項目の下に現れます。バリエーションが多く、何度聞いても飽きません。</p>
+<p>コア機能ではありませんが、「やるべきことは分かっているのに動けない」日には、完璧な計画表より、ちょうどいいタイミングの応援が効きます。</p>
+<h2>6. iPhoneとiPad、二つのレイアウト</h2>
+<p>縦横どちらも両デバイスで使えます。iPadの全画面やワイド分割では二列に：左に入力とヒント、右にストーリー推進器とリスト。狭い画面は一列で集中。</p>
+<h2>7. 買い切り、サブスクなし</h2>
+<p>行動派はワンタイム購入。サブスクなし、広告なし、開けばすぐ使える。1日に何度も開くツールにとって「更新料なし」は、長期体験の一部です。</p>
+<h2>8. 正直な短所</h2>
+<ul><li><strong>分解はAI生成</strong>：複雑な目標は思い通りに割れないことがあり、そのための「再分解」もあるが、一発で完璧とは限らない；</li><li><strong>レシートは儀式性の機能</strong>：実用主義には余計に見えるかもしれない——だが、まさにそれを好むユーザーが多いのも事実；</li><li><strong>リストは「メインライン」哲学</strong>：タグ、サブタスク、四象限のような複雑さはなし。重いプロジェクト管理には軽すぎる；</li><li><strong>iPhone/iPad中心</strong>：デスクトップはこの製品ラインの主役ではない。</li></ul>
+<h2>9. どんな人に</h2>
+<ul><li>ダイエット、読書、運動、勉強、副業——「本気で進めたい」すべて；</li><li>目標が「したい」で止まりがちで、外化された儀式を必要とする人；</li><li>複雑なToDoツールに疲れた、開いてすぐ使えるリストが欲しい人；</li><li>紙レシート、スタンプ、コレクション感のある演出が好きな人。</li></ul>
+<h2>FAQ</h2>
+<p><strong>普通のToDoアプリと何が違う？</strong> 「私は___日以内に___、ついでに___」の公式でメインラインのリストを作り、完了に印刷可能な行動レシートを与える——複雑なタスク管理ではなく「始める」と「フィードバック」に振った設計です。</p>
+<p><strong>ストーリー推進器はネット接続が必要？</strong> 分解はAI生成のスマート計画機能です。具体的な接続要件はアプリ内の説明をご確認ください。</p>
+<p><strong>レシートは本当に印刷される？</strong> アプリ内で感熱風レシートを生成し、高解像度画像として書き出してシェアや保存ができます。紙のプリンター出力ではなく、記念の「行動の証明」です。</p>
+<p><strong>対応デバイスは？</strong> iPhoneとiPad、縦横対応。iPadのワイド画面では二列レイアウト。</p>
+<p><strong>入手方法は？</strong> App Storeで「行動派」または「ActionTaker」を検索、または：<a href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">https://apps.apple.com/app/id6835405788</a></p>
+<h2>まとめ</h2>
+<p>行動派の理屈は素朴です：<strong>考え続けるより、始める。始めたら、証拠を残す。</strong> 一文の公式が目標をリストに変え、推進器が大きな目標を今日の一歩に変え、行動レシートが「やった」を触れられるものに変える。</p>
+<p><strong>App Storeで「行動派 ActionTaker」を検索、または <a href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">apps.apple.com/app/id6835405788</a> へ。</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">インデックスへ</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>行动派（ActionTaker） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

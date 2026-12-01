@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr-FR" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de Skill Coin (鸟币) : transformez vos comp&#233;tences en votre propre monnaie, g&#233;r&#233;e sur une page web</title>
+<meta name="description" content="Mots-cl&#233;s : Skill Coin, 鸟币, monnaie de comp&#233;tences, application web, gestion des comp&#233;tences, portefeuille, transferts, &#233;change">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 鸟币 Skill Coin · BLOG</span>
+  <span class="lang-pill">fr-FR</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Retour &#224; l&#39;index</a>
+      <span class="locale-chip">fr-FR</span>
+      <span class="lang-name">Fran&#231;ais</span>
+    </div>
+    <h1 class="page-title">Test de Skill Coin (鸟币) : transformez vos comp&#233;tences en votre propre monnaie, g&#233;r&#233;e sur une page web</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Mots-cl&#233;s : Skill Coin, 鸟币, monnaie de comp&#233;tences, application web, gestion des comp&#233;tences, portefeuille, transferts, &#233;change</p></blockquote>
+      <p>La plupart des outils de marque personnelle vous aident &#224; vous montrer. Skill Coin choisit une voie plus concr&#232;te : chaque comp&#233;tence que vous poss&#233;dez devient une &#171; pi&#232;ce d&#39;oiseau &#187; que l&#39;on peut enregistrer et faire circuler. Aucun t&#233;l&#233;chargement, aucune installation : il suffit d&#39;ouvrir un navigateur.</p>
+<h2>1. Ce que c&#39;est : un registre de comp&#233;tences sur le web</h2>
+<p>Skill Coin est une plateforme personnelle de monnaie-par-comp&#233;tences qui fonctionne dans le navigateur. Apr&#232;s inscription, vous obtenez votre liste de comp&#233;tences, votre portefeuille et votre historique de transferts. Elle ne d&#233;tient pas de fonds r&#233;els ; c&#39;est un outil d&#39;enregistrement et de circulation autour des comp&#233;tences, avec des valeurs faciales d&#233;finies par l&#39;&#233;metteur.</p>
+<h2>2. Inscription : votre code est d&#233;finitif</h2>
+<p>L&#39;inscription demande : votre <strong>code de pi&#232;ce</strong> (l&#39;identit&#233; centrale pour la connexion et l&#39;affichage, non modifiable apr&#232;s cr&#233;ation), <strong>le nom de l&#39;&#233;metteur</strong> (modifiable &#224; tout moment), un num&#233;ro de t&#233;l&#233;phone et une r&#233;gion, un mot de passe, ainsi que des informations de base comme le sexe et l&#39;&#226;ge.</p>
+<p>Le caract&#232;re immuable du code m&#233;rite r&#233;flexion : c&#39;est la coordonn&#233;e par laquelle les autres vous reconnaissent et vous envoient des pi&#232;ces.</p>
+<h2>3. Mes comp&#233;tences : une carte par comp&#233;tence</h2>
+<p>La page Mes comp&#233;tences transforme chaque comp&#233;tence en carte : nom, valeur faciale et informations de conversion d&#39;un coup d&#39;œil. Les nouvelles s&#39;ajoutent via Ajouter une comp&#233;tence et apparaissent aussit&#244;t dans la liste, ajustables &#224; volont&#233;.</p>
+<h2>4. Portefeuille et transferts</h2>
+<p>Le Portefeuille rassemble solde et historique ; Transf&#233;rer envoie des pi&#232;ces &#224; d&#39;autres utilisateurs. Tout se passe dans la page avec des bo&#238;tes de confirmation — aucun saut vers des sites tiers.</p>
+<h2>5. &#201;changer des comp&#233;tences et statut des commandes</h2>
+<p>&#201;changer une comp&#233;tence convertit les pi&#232;ces en l&#39;engagement de service correspondant. Chaque &#233;change cr&#233;e une commande avec l&#39;un des quatre &#233;tats — en attente, en cours, termin&#233;e, anomalie —, toutes visibles dans Commandes d&#39;&#233;change. Si quelque chose bloque, vous le rep&#233;rez imm&#233;diatement.</p>
+<h2>6. D&#233;tails d&#39;interface : l&#233;g&#232;re mais pas d&#233;pouill&#233;e</h2>
+<ul><li><strong>Recadrage d&#39;avatar</strong> : t&#233;l&#233;versez une image et recadrez-la directement dans la page ;</li><li><strong>Centre de messages</strong> : un badge signale les nouveaut&#233;s ;</li><li><strong>Dialogues et notifications</strong> : les actions cl&#233;s ont une confirmation et des toasts l&#233;gers, un mauvais clic n&#39;est donc pas d&#233;finitif.</li></ul>
+<p>Toute l&#39;application est en web pur — pas d&#39;installateur client — et s&#39;ouvre dans les navigateurs mobiles comme sur ordinateur.</p>
+<h2>7. Confidentialit&#233; et usage raisonnable</h2>
+<p>L&#39;inscription implique un num&#233;ro de t&#233;l&#233;phone : utilisez un num&#233;ro ma&#238;tris&#233; et un mot de passe solide. Le syst&#232;me de valeur de Skill Coin est d&#233;fini par l&#39;&#233;metteur ; utilisez l&#39;outil pour enregistrer vos comp&#233;tences et leur circulation, et gardez la t&#234;te froide face aux valeurs faciales.</p>
+<h2>8. Pour qui ?</h2>
+<ul><li>Ceux qui veulent une liste de comp&#233;tences faisant office de page personnelle ;</li><li>Ceux qui cherchent un registre l&#233;ger pour leurs comp&#233;tences et leurs flux ;</li><li>Les freelances ayant besoin d&#39;une liste de &#171; promesses &#233;changeables &#187; pour clients ou amis ;</li><li>Les amateurs d&#39;outils web qui pr&#233;f&#232;rent ne pas installer d&#39;app pour un petit utilitaire.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Skill Coin est-il de l&#39;argent r&#233;el ?</strong> Non. C&#39;est un outil d&#39;enregistrement et de circulation autour des comp&#233;tences, avec des valeurs faciales fix&#233;es par l&#39;&#233;metteur.</p>
+<p><strong>Faut-il t&#233;l&#233;charger quelque chose ?</strong> Non. C&#39;est une application web : elle s&#39;ouvre dans le navigateur.</p>
+<p><strong>Puis-je changer mon code ?</strong> Non. Le code est d&#233;finitif apr&#232;s cr&#233;ation ; r&#233;fl&#233;chissez-y avant de vous inscrire.</p>
+<p><strong>Et si j&#39;oublie mon mot de passe ?</strong> La connexion repose sur la r&#233;gion et le t&#233;l&#233;phone enregistr&#233;s ; suivez les indications de la page pour la r&#233;cup&#233;ration.</p>
+<p><strong>O&#249; l&#39;ouvrir ?</strong> Rendez-vous sur <a href="https://skill-coin.org/." target="_blank" rel="noopener">https://skill-coin.org/.</a></p>
+<h2>Verdict</h2>
+<p>Skill Coin replie trois questions — quelles comp&#233;tences j&#39;ai, combien elles valent, o&#249; elles ont circul&#233; — dans une seule page web : catalogue clair, actions directes. Pour qui veut un registre personnel de comp&#233;tences l&#233;ger, il fait bien le travail.</p>
+<p><strong>Site officiel : <a href="https://skill-coin.org/" target="_blank" rel="noopener">https://skill-coin.org/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://skill-coin.org/" target="_blank" rel="noopener">打开鸟币</a>
+      <a class="btn btn-yellow" href="index.html">Retour &#224; l&#39;index</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>鸟币（Skill Coin） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://skill-coin.org/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

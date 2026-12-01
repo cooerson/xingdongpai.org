@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拼頁評測：把一堆 PNG 拖進視窗，得到一本規整的 PDF</title>
+<meta name="description" content="關鍵詞：拼頁, Pinye, PNG 轉 PDF, 圖片合併 PDF, 頁面排版, A4 排版, 本機處理, macOS">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 拼页 Pinye · BLOG</span>
+  <span class="lang-pill">zh-Hant</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 返回索引</a>
+      <span class="locale-chip">zh-Hant</span>
+      <span class="lang-name">繁體中文</span>
+    </div>
+    <h1 class="page-title">拼頁評測：把一堆 PNG 拖進視窗，得到一本規整的 PDF</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>關鍵詞：拼頁, Pinye, PNG 轉 PDF, 圖片合併 PDF, 頁面排版, A4 排版, 本機處理, macOS</p></blockquote>
+      <p>截圖、掃描件、設計稿——手裡的圖片素材總是一張一張的，要交給別人時，卻希望它是一份整齊的 PDF。<strong>拼頁（Pinye）</strong>就是為這件事做的：把圖片拖進來，排好順序，輸出一份頁面尺寸統一的 PDF。</p>
+<h2>1. 一句話工作流</h2>
+<p>拼頁的介面把整個流程壓成三步：</p>
+<ol><li>把 PNG 圖片拖進視窗；</li><li>拖動縮略圖調整頁面順序，點掉不需要的頁；</li><li>選擇頁面尺寸，匯出 PDF。</li></ol>
+<p>沒有圖層、沒有畫布、沒有學習成本，開箱就是「裝訂」。</p>
+<h2>2. 頁面尺寸：圖片原尺寸，或標準紙張</h2>
+<p>拼頁提供兩種頁面策略：</p>
+<ul><li><strong>跟隨圖片原尺寸</strong>：每頁就是圖片本身的尺寸，適合設計稿、長圖這類「內容決定版式」的素材；</li><li><strong>標準紙張</strong>：A4、A3、Letter 等常見規格，圖片按比例放入頁面，適合文件、證件、列印件。</li></ul>
+<p>同一份檔案裡也可以只用其中一種策略——它處理的不是複雜排版，而是把「圖片來源雜、尺寸亂」這個最常見的麻煩抹平。</p>
+<h2>3. 順序與刪頁：所見即所得</h2>
+<p>縮略圖列表就是最終的頁序。拖動即排序，刪除即消失，調整的結果即時反映在匯出裡。對「要把第 3 張挪到最前面」這種高頻操作，這是最短路徑。</p>
+<h2>4. 輸出：一份乾淨的 PDF</h2>
+<p>匯出的 PDF 頁面尺寸統一、順序正確、沒有多餘留白。交作業、發合約附件、存檔掃描件，接收方打開即讀，不需要再問「這是第幾張」。</p>
+<h2>5. 本機處理：圖片不出門</h2>
+<p>拼頁在本機完成全部合成，<strong>圖片不會上傳到任何伺服器</strong>。對於身分證掃描件、合約截圖這類敏感材料，這一點比功能本身更重要。</p>
+<h2>6. 安裝方式：不經過應用商店，直接下載 ZIP</h2>
+<p>拼頁不透過 Mac App Store 分發。在官網 xingdongpai.com/pinye 直接下載 <strong>ZIP 安裝包</strong>，解壓後把 App 拖進「應用程式」資料夾即可。首次打開若遇系統提示，按 macOS 常規方式在「系統設定 → 隱私與安全性」中允許即可。</p>
+<ul><li>系統要求：macOS 13 及以上；</li><li>同時支援 Apple 晶片與 Intel 晶片（Universal）。</li></ul>
+<h2>7. 適合誰</h2>
+<ul><li>經常要交「圖片合集 PDF」的學生與上班族；</li><li>需要把掃描件整理成文件存檔的人；</li><li>設計稿交付前想快速裝訂成冊的設計師；</li><li>不希望在網頁工具裡上傳敏感圖片的人。</li></ul>
+<h2>FAQ</h2>
+<p><strong>拼頁支援哪些圖片格式？</strong> 以 PNG 為核心工作格式；具體支援的格式以應用內為準。</p>
+<p><strong>能直接編輯 PDF 內容嗎？</strong> 不能。拼頁負責的是把圖片裝訂成 PDF，不做 PDF 內容編輯。</p>
+<p><strong>在 Mac App Store 能下載嗎？</strong> 不能。拼頁不經過應用商店，請到官網下載 ZIP 安裝包。</p>
+<p><strong>圖片會上傳嗎？</strong> 不會。全部合成在本機完成。</p>
+<p><strong>在哪取得？</strong> 訪問官網 <a href="https://xingdongpai.com/pinye/" target="_blank" rel="noopener">https://xingdongpai.com/pinye/</a> 下載。</p>
+<h2>結語</h2>
+<p>拼頁不試圖替代排版軟體，它只解決一個具體問題：讓一堆散圖變成一本像樣的 PDF。工作流三步走完，尺寸與順序一次到位——對於「裝訂圖片」這件事，它做得又快又穩。</p>
+<p><strong>官網：<a href="https://xingdongpai.com/pinye/" target="_blank" rel="noopener">https://xingdongpai.com/pinye/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://xingdongpai.com/pinye/" target="_blank" rel="noopener">官网 · 下载</a>
+      <a class="btn btn-yellow" href="index.html">返回索引</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>拼页（Pinye） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/pinye/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

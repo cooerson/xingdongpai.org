@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recensione di Food Score: scegli due ingredienti, ottieni un punteggio da 0 a 100</title>
+<meta name="description" content="Parole chiave: Food Score, abbinamento ingredienti, compatibilit&#224; alimentare, quattro nature cinque sapori, tropismo dei meridiani, dati nutrizionali USDA">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> Food Score · BLOG</span>
+  <span class="lang-pill">it</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Torna all&#39;indice</a>
+      <span class="locale-chip">it</span>
+      <span class="lang-name">Italiano</span>
+    </div>
+    <h1 class="page-title">Recensione di Food Score: scegli due ingredienti, ottieni un punteggio da 0 a 100</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Parole chiave: Food Score, abbinamento ingredienti, compatibilit&#224; alimentare, quattro nature cinque sapori, tropismo dei meridiani, dati nutrizionali USDA</p></blockquote>
+      <p>Se due ingredienti stanno bene insieme &#232; una decisione che si prende ogni giorno in cucina, e pochi strumenti rispondono sul serio. <strong>Food Score</strong> trasforma quella decisione in un numero da 0 a 100: la sapienza alimentare tradizionale cinese da un lato, l&#39;etichetta nutrizionale moderna dall&#39;altro, in un&#39;unica schermata.</p>
+<h2>1. Due ingredienti, un punteggio</h2>
+<p>Apri l&#39;app, scegli due ingredienti: la prima schermata non &#232; un lungo testo, ma un chiaro <strong>indice di affinit&#224;</strong> da 0 a 100.</p>
+<p>Accanto al punteggio c&#39;&#232; una nota dal punto di vista dei cinque organi — Terra-Legno, Terra-Acqua, Metallo-Legno, Metallo-Fuoco, Fuoco-Acqua e altri — per leggere a colpo d&#39;occhio la direzione dell&#39;abbinamento.</p>
+<p>N&#233; misticismo n&#233; sentenza: il punteggio &#232; una coordinata di riferimento.</p>
+<h2>2. Ogni ingrediente ha la sua scheda</h2>
+<p>Tocca un ingrediente e ottieni etichette strutturate, non prosa:</p>
+<ul><li><strong>Quattro nature</strong>: freddo, caldo, tiepido, fresco;</li><li><strong>Cinque sapori</strong>: acido, amaro, dolce, piccante, salato;</li><li><strong>Tropismo dei meridiani</strong>: quali attraversa;</li><li><strong>Note degli organi</strong>: a quali &#232; legato.</li></ul>
+<p>Sono le categorie centrali della tradizione alimentare, rese come schede che si leggono in pochi secondi.</p>
+<h2>3. Nutrizione: solo dati pubblicati, senza indovinare</h2>
+<p>Accanto alla tradizione, Food Score mostra i <strong>nutrienti per 100 g</strong>, da dati pubblici USDA.</p>
+<p>Il dettaglio che conta: <strong>i dati mancanti restano vuoti, nessuna stima</strong>. In nutrizione &quot;sconosciuto&quot; e &quot;zero&quot; sono cose diverse, e questa app lo sa bene.</p>
+<h2>4. Quando le fonti divergono, lo dice</h2>
+<p>Invece di accettare in blocco ogni regola popolare di &quot;incompatibilit&#224;&quot; — o di respingerle tutte —, Food Score <strong>etichetta ogni avvertenza in base allo stato delle prove</strong>:</p>
+<ul><li><strong>Dibattuto</strong>: opinioni divise, nessuna conclusione;</li><li><strong>Credenza popolare</strong>: molto ripetuta, poco documentata;</li><li><strong>Chiarito</strong>: esiste una spiegazione.</li></ul>
+<p>Questa gradualit&#224; &#232; molto pi&#249; onesta di un generico &quot;solo a titolo indicativo&quot;.</p>
+<h2>5. Oltre 500 ingredienti, completamente offline</h2>
+<p>L&#39;app include oltre 500 ingredienti e le relative note di abbinamento, <strong>consultabili completamente offline</strong>. Segnale scarso al mercato? Puoi comunque controllare cosa mettere nella zuppa di stasera.</p>
+<h2>6. Come usarla bene</h2>
+<ul><li>Prima della spesa: verifica se i due ingredienti principali si abbinano, poi decidi il piatto;</li><li>Prima di cuocere una zuppa: confronta nature e sapori per orientare la combinazione;</li><li>Leggendo contenuti sul benessere: davanti a un &quot;X e Y non vanno d&#39;accordo&quot;, controlla in quale categoria rientra.</li></ul>
+<p><strong>E ricorda la nota dell&#39;app stessa: &#232; un riferimento quotidiano, non un consiglio medico.</strong> In presenza di condizioni mediche o restrizioni alimentari, rivolgiti a un medico o a un dietista.</p>
+<h2>7. Punti di forza e limiti</h2>
+<p><strong>Punti di forza</strong></p>
+<ul><li>Un punteggio da 0 a 100 pi&#249; note dei cinque organi rendono leggibile una domanda vaga;</li><li>La cornice tradizionale (quattro nature, cinque sapori, meridiani) accanto all&#39;etichetta nutrizionale moderna;</li><li>I dati USDA lasciano vuoti i buchi, senza cifre inventate;</li><li>Le credenze popolari sono classificate per stato delle prove, con trasparenza;</li><li>Oltre 500 ingredienti completamente offline, utilizzabili ovunque.</li></ul>
+<p><strong>Limiti</strong></p>
+<ul><li>La logica tradizionale di valutazione richiede un po&#39; di pazienza all&#39;inizio;</li><li>I dati USDA pendono verso ingredienti occidentali, alcuni prodotti locali restano con campi vuoti;</li><li>Solo valore di riferimento: <strong>non sostituisce il consiglio medico o dietetico professionale</strong>.</li></ul>
+<h2>8. Per chi &#232;</h2>
+<ul><li>Curiosi della sapienza alimentare tradizionale che vogliono consultarla in modo sistematico;</li><li>Cuochi di tutti i giorni che desiderano verificare le combinazioni quotidiane;</li><li>Menti razionali a cui piace vedere le credenze popolari classificate per prove;</li><li>Viaggiatori che hanno bisogno di un riferimento sugli ingredienti offline.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Un punteggio pi&#249; alto significa che &#232; pi&#249; buono?</strong> No. Il punteggio riflette l&#39;armonia dell&#39;abbinamento nella cornice tradizionale, non le preferenze di gusto.</p>
+<p><strong>I dati nutrizionali sono affidabili?</strong> Provengono da dati pubblici USDA, mostrati per 100 g; i dati mancanti restano vuoti, senza stime.</p>
+<p><strong>Bisogna credere alle affermazioni di &quot;incompatibilit&#224;&quot;?</strong> Ogni credenza popolare porta un&#39;etichetta — dibattuto, credenza popolare o chiarito. Leggila secondo lo stato delle prove, non come un divieto.</p>
+<p><strong>Sostituisce un medico o un dietista?</strong> No. L&#39;app stessa dichiara di essere un riferimento quotidiano, non un consiglio medico.</p>
+<p><strong>Serve internet?</strong> No. Ingredienti e note di abbinamento sono consultabili completamente offline.</p>
+<p><strong>Dove si scarica?</strong> Cerca &quot;Food Score&quot; sull&#39;App Store, oppure apri: <a href="https://apps.apple.com/app/id6835315998" target="_blank" rel="noopener">https://apps.apple.com/app/id6835315998</a></p>
+<h2>Verdetto</h2>
+<p>Food Score fa una cosa piccola e solida: risponde alla vecchia domanda di cucina &quot;questi due stanno insieme?&quot; con due gambe — la cornice tradizionale e i dati nutrizionali pubblicati — e resta onesta sull&#39;incerto.</p>
+<p>La prossima volta che esiti al mercato, tiralo fuori: da 0 a 100, a colpo d&#39;occhio.</p>
+<p><strong>Cerca &quot;Food Score Meal Pairing&quot; sull&#39;App Store, o visita <a href="https://apps.apple.com/app/id6835315998" target="_blank" rel="noopener">apps.apple.com/app/id6835315998</a>.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835315998" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">Torna all&#39;indice</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Food Score · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr-FR" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de Bird Cards (鸟卡) : neuf petits oiseaux, neuf choses &#224; dire</title>
+<meta name="description" content="Mots-cl&#233;s : Bird Cards, 鸟卡, cartes postales, cartes illustr&#233;es, cartes d&#39;encouragement, cartes postales imprimables, cartes num&#233;riques">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 行动派鸟卡 · BLOG</span>
+  <span class="lang-pill">fr-FR</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Retour &#224; l&#39;index</a>
+      <span class="locale-chip">fr-FR</span>
+      <span class="lang-name">Fran&#231;ais</span>
+    </div>
+    <h1 class="page-title">Test de Bird Cards (鸟卡) : neuf petits oiseaux, neuf choses &#224; dire</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Mots-cl&#233;s : Bird Cards, 鸟卡, cartes postales, cartes illustr&#233;es, cartes d&#39;encouragement, cartes postales imprimables, cartes num&#233;riques</p></blockquote>
+      <p>Certaines choses sont difficiles &#224; dire en face — et parfaites une fois &#233;crites sur une carte. <strong>Bird Cards d&#39;ActionTaker</strong> est un ensemble de cartes postales num&#233;riques mettant en sc&#232;ne de petits oiseaux : neuf cartes, neuf th&#232;mes, plus un mod&#232;le de verso — de &#171; reprendre courage &#187; &#224; &#171; dire ce qui te pla&#238;t &#187;, le tout dit pour vous, sur le ton juste.</p>
+<h2>1. Un ensemble, neuf humeurs</h2>
+<p>Chacune des neuf cartes a son nom et son r&#244;le :</p>
+<ol><li><strong>Vers la lumi&#232;re</strong> — pour vos jours sombres ;</li><li><strong>D&#233;coller l&#233;ger</strong> — pour qui h&#233;site &#224; partir ;</li><li><strong>Chanter avec courage</strong> — pour les moments qui demandent &#224; &#234;tre entendus ;</li><li><strong>Dire ce qui te pla&#238;t</strong> — pour les sentiments tus ;</li><li><strong>Recharger s&#233;rieusement</strong> — pour ceux qui ne s&#39;arr&#234;tent jamais ;</li><li><strong>Lentement compte aussi</strong> — pour ceux que &#171; l&#39;efficacit&#233; &#187; bouscule ;</li><li><strong>Traverser les petites dunes</strong> — pour qui s&#39;est arr&#234;t&#233; &#224; mi-chemin ;</li><li><strong>R&#233;p&#233;ter le nouveau geste</strong> — pour les premiers essais ;</li><li><strong>Trouver un peu de lumi&#232;re</strong> — pour les petites joies du quotidien.</li></ol>
+<p>Chaque carte associe une illustration d&#39;oiseau &#224; une phrase courte : humeur l&#233;g&#232;re, attitude droite.</p>
+<h2>2. La dixi&#232;me feuille : le mod&#232;le de verso</h2>
+<p>La dixi&#232;me n&#39;est pas une carte mais le <strong>mod&#232;le de verso postal</strong> : destinataire, adresse et zone d&#39;&#233;criture, tout y est. Imprimez votre carte pr&#233;f&#233;r&#233;e avec ce verso et vous tenez une carte postale physique pr&#234;te &#224; envoyer — la chaleur du num&#233;rique, pos&#233;e sur le papier.</p>
+<h2>3. Direction artistique : l&#233;g&#232;re, lumineuse, jamais &#233;cœurante</h2>
+<p>L&#39;ensemble poursuit le style cartoon de la s&#233;rie ActionTaker : oiseaux aux lignes rondes et couleurs vives qui remontent le moral d&#39;un demi-cran au premier regard. Aucun ton moralisateur, aucune soupe motivationnelle grasse — plut&#244;t le post-it d&#39;un ami qu&#39;un livre de d&#233;veloppement personnel.</p>
+<h2>4. Comment les utiliser</h2>
+<ul><li><strong>Num&#233;rique</strong> : enregistrez et envoyez &#224; vous-m&#234;me ou &#224; un ami comme &#171; pansement &#233;motionnel &#187; dans le chat ;</li><li><strong>Imprim&#233;</strong> : associez au mod&#232;le de verso, ajoutez quelques lignes manuscrites et postez &#224; quelqu&#39;un au loin ;</li><li><strong>&#201;pingl&#233; au bureau</strong> : imprimez en petit et fixez devant votre table comme rappel quotidien.</li></ul>
+<h2>5. Pour qui ?</h2>
+<ul><li>Ceux qui veulent envoyer un encouragement sans savoir le formuler ;</li><li>Les collectionneurs de cartes illustr&#233;es ;</li><li>Qui cherche un cadeau retour ou une petite surprise d&#39;anniversaire ;</li><li>Les amateurs du &#171; m&#233;dia lent &#187; qu&#39;est une vraie carte postale.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Les Bird Cards sont-elles physiques ?</strong> Ce sont des cartes num&#233;riques : &#224; consulter en ligne ou &#224; imprimer en cartes postales physiques.</p>
+<p><strong>Combien de cartes ?</strong> Neuf cartes th&#233;matiques plus un mod&#232;le de verso — dix feuilles au total.</p>
+<p><strong>Comment utiliser le mod&#232;le de verso ?</strong> Imprimez-le avec n&#39;importe quelle carte, remplissez les informations du destinataire et envoyez.</p>
+<p><strong>O&#249; les voir ?</strong> Sur le site officiel : <a href="https://xingdongpai.com/card1/" target="_blank" rel="noopener">https://xingdongpai.com/card1/</a></p>
+<h2>Verdict</h2>
+<p>La valeur des Bird Cards n&#39;est pas dans un design complexe, mais dans la justesse : neuf choses qui m&#233;ritaient d&#39;&#234;tre dites, dites par neuf petits oiseaux &#224; votre place. Gardez-en une, imprimez-en une, envoyez-en une — il manque parfois &#224; une connexion exactement une carte comme celle-ci.</p>
+<p><strong>Site officiel : <a href="https://xingdongpai.com/card1/" target="_blank" rel="noopener">https://xingdongpai.com/card1/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://xingdongpai.com/card1/" target="_blank" rel="noopener">浏览鸟卡</a>
+      <a class="btn btn-yellow" href="index.html">Retour &#224; l&#39;index</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>行动派鸟卡 · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/card1/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

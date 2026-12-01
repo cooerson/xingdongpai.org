@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FruitPass レビュー：マスターパスワードが「果物の並び」になるローカルパスワード金庫</title>
+<meta name="description" content="キーワード：FruitPass, パスワード管理, フルーツパスワード, ローカル保存, PBKDF2, クラウド同期なし">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> FruitPass · BLOG</span>
+  <span class="lang-pill">ja</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← インデックスへ</a>
+      <span class="locale-chip">ja</span>
+      <span class="lang-name">日本語</span>
+    </div>
+    <h1 class="page-title">FruitPass レビュー：マスターパスワードが「果物の並び」になるローカルパスワード金庫</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>キーワード：FruitPass, パスワード管理, フルーツパスワード, ローカル保存, PBKDF2, クラウド同期なし</p></blockquote>
+      <p>パスワード管理の最大の敵はハッカーではなく、「マスターパスワードを忘れた」です。大文字・小文字・数字・記号を混ぜた20桁のパスワードは、理論上は完璧でも、実際にはいちばん必要な瞬間に忘れられます。</p>
+<p><strong>FruitPass</strong> は発想を変えました。マスターパスワードを果物の並びにするのです。6〜16個の果物を順番にタップすれば、あなたの「かご」が開きます。記号もキーボードもなく、「パスワードを忘れる」という状況自体が起きにくくなります。</p>
+<h2>1. マスターパスワードは果物の列</h2>
+<p>FruitPass を開くと、入力欄ではなく果物園が現れます。16種類の果物を順番にタップして、解除シーケンスを作ります。</p>
+<ul><li>長さは6〜16個、自分で決められます；</li><li>同じ果物は一度しか使えません；</li><li>順番そのものがパスワード——リンゴ→バナナとバナナ→リンゴは全く別物です。</li></ul>
+<p>従来のパスワード管理に慣れた人ほど、最初の解除は不思議と癒やされます。どの桁にどの記号だったか思い出す必要も、大文字小文字を切り替える必要もなく、数回タップすれば入れます。</p>
+<h2>2. 16種類の果物、組み合わせは十分に多い</h2>
+<p>16種類を重複なしで並べ、6個からスタート——組み合わせ空間がどれくらい広いか、FruitPass が計算して見せてくれます。</p>
+<p>内蔵ジェネレーターは<strong>ランダムな果物パスワードを生成</strong>し、選ぶそばから<strong>可能な順列の数とエントロピー</strong>をリアルタイム表示、ワンタップでコピーできます。</p>
+<p>「安全な気がする」ではなく、強度を目の前に置く設計です。1個増えるごとに桁が跳ね上がります。</p>
+<h2>3. パスワード金庫の基本機能は揃っている</h2>
+<p>果物の列は鍵にすぎません。かごの中身は正真正銘のパスワードデータです。</p>
+<ul><li>タイトル、URL、ユーザー名、メモ、パスワードを無制限に保存；</li><li>かごを即時検索；</li><li>任意のパスワードをワンタップでクリップボードへ；</li><li>機密フィールドの表示・非表示；</li><li>保存したサイトを Safari で開く；</li><li>JSON バックアップの書き出しと、別端末での読み込み；</li><li>マスターパスワードの変更はいつでも。</li></ul>
+<h2>4. すべて iPhone の中に</h2>
+<p>FruitPass のプライバシーモデルは徹底しています。</p>
+<ul><li><strong>アカウントなし、クラウドなし、追跡なし</strong>；</li><li>かごはアプリサンドボックス内のローカル SQLite データベースに保存；</li><li>果物の列は<strong>ソルト付き120,000ラウンドの PBKDF2-SHA256</strong>でハッシュ化され、平文では保存されません；</li><li>ログインすべきサーバーも、有効にすべき同期もありません。</li></ul>
+<p>つまり、サーバーがなければサーバー侵入という事件もなく、同期がなければ同期経路の露出もありません。</p>
+<h2>5. 一行ずつ確認できるプライバシー宣言</h2>
+<ul><li>解析なし、広告なし、サードパーティ SDK なし；</li><li>ネットワークリクエストは一切なし；</li><li>データがアプリを出るのは2つの瞬間だけ：コピーをタップしたとき、バックアップを書き出したとき。</li></ul>
+<h2>6. 必ず知っておくべき注意</h2>
+<p>FruitPass 自身の警告をそのまま伝えます。<strong>果物の列が鍵です。安全な場所に保管してください——FruitPass は復元できません。</strong></p>
+<p>これはローカル優先設計の裏側です。サーバーがパスワードをリセットできないということは、サーバーが預かってもくれないということ。機種変更の際は JSON バックアップでかごを移してください。</p>
+<h2>7. 長所と短所</h2>
+<p><strong>長所</strong></p>
+<ul><li>マスターパスワードがタップ式の果物列に——忘れにくく、入力不要；</li><li>ジェネレーターが順列数とエントロピーを可視化；</li><li>ローカル SQLite ＋ ソルト付き PBKDF2-SHA256、平文保存なし；</li><li>アカウント・クラウド・追跡・通信すべてなし；</li><li>検索、コピー、表示切替、Safari 連携、JSON バックアップ。</li></ul>
+<p><strong>短所</strong></p>
+<ul><li><strong>クラウド同期なし</strong>——設計上の選択ですが、複数端末では手動移行が必要；</li><li><strong>UI は英語と簡体字中国語のみ</strong>；</li><li><strong>紛失した列は復元不可</strong>、鍵の管理は完全に自己責任；</li><li>自動入力拡張などのシステム連携はなし。</li></ul>
+<h2>8. どんな人に</h2>
+<ul><li>「忘れにくい」マスターパスワードを、クラウドに預けずに実現したい人；</li><li>項目数は多くないが、きちんと管理したい人；</li><li>ローカル優先でデータの行き先を自分で握りたい人；</li><li>タッチ操作の解除に好感を持つ人。</li></ul>
+<p>クロスデバイスのリアルタイム同期やブラウザ自動入力が必須なら、現時点の FruitPass は答えではありません。しかし「完全に自分のもの」である金庫が欲しいなら、その設計は潔く、安心できます。</p>
+<h2>FAQ</h2>
+<p><strong>果物の列は本当にパスワードより安全ですか？</strong> 安全性は長さとランダム性次第です。FruitPass は16種から重複なしで6〜16個の列を提供し、生成器が順列数とエントロピーを表示します。十分に長いランダム列なら空間は広大です。良い習慣と併用し、列は安全に保管してください。</p>
+<p><strong>パスワードはどこに保存されますか？アップロードされますか？</strong> アプリサンドボックス内のローカル SQLite データベースに、ソルト付き PBKDF2-SHA256 ハッシュとして。クラウドなし、通信なし、アップロードなしです。</p>
+<p><strong>機種変更はどうすれば？</strong> JSON バックアップを書き出し、新しい端末で読み込みます。クラウド同期がないため移行は手動です。</p>
+<p><strong>果物の列を忘れたら？</strong> 復元できません——開発者が明言しています。早めにバックアップし、列は安全な場所へ。</p>
+<p><strong>UI の対応言語は？</strong> 英語と簡体字中国語、端末言語に追従します。</p>
+<p><strong>入手方法は？</strong> App Store で「FruitPass」を検索、または：<a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">https://apps.apple.com/app/id6835279979</a></p>
+<h2>まとめ</h2>
+<p>FruitPass はパスワード管理で最も人に優しくない工程——複雑なマスターパスワードの記憶——を、最も人間的な動作に置き換えます。果物を数個タップするだけ。<strong>ローカル保存、ソルト付きハッシュ、アカウント・クラウド・追跡なし</strong>——「パスワードを忘れた」がそもそも起きにくい設計です。</p>
+<p><strong>App Store で「FruitPass Fruit Password」を検索、または <a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">apps.apple.com/app/id6835279979</a> へ。</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">インデックスへ</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>FruitPass · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

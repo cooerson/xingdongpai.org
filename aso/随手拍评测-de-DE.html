@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de-DE" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Immer Waagerecht im Test: Halte dein iPhone, wie du willst – der Horizont bleibt gerade</title>
+<meta name="description" content="Keywords: Immer Waagerecht, Kamera mit Wasserwaage, Gyro-Ausrichtung, iPhone Kamera-App, 4K-Video, Kompositionshilfen">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 随手拍 · BLOG</span>
+  <span class="lang-pill">de-DE</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Zur&#252;ck zum Index</a>
+      <span class="locale-chip">de-DE</span>
+      <span class="lang-name">Deutsch</span>
+    </div>
+    <h1 class="page-title">Immer Waagerecht im Test: Halte dein iPhone, wie du willst – der Horizont bleibt gerade</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Keywords: Immer Waagerecht, Kamera mit Wasserwaage, Gyro-Ausrichtung, iPhone Kamera-App, 4K-Video, Kompositionshilfen</p></blockquote>
+      <p>Nach dem Urlaub die Fotogalerie durchscrollen und schiefe Bilder z&#228;hlen: das Meer schr&#228;g, die H&#228;user schr&#228;g, sogar die Oberfl&#228;che im Kaffeebecher. Drehen, zuschneiden, ausrichten – am Ende kostet das Bearbeiten mehr Zeit als das Fotografieren.</p>
+<p>Wenn schiefe Fotos bei dir ein Dauerthema sind, k&#246;nnte <strong>Immer Waagerecht</strong> (LevelShot) – die iPhone-Kamera-App aus diesem Test – genau die digitale Wasserwaage sein, die du gesucht hast. Sie konzentriert sich auf eine einzige Sache: Egal wie du das Handy h&#228;ltst, das Bild kommt gerade heraus.</p>
+<h2>1. Was die Systemkamera nicht kann</h2>
+<p>Die iPhone-Kamera bietet ein Raster – aber ein Raster ist nur eine <strong>Orientierungshilfe</strong>: Kippt die Hand, kippt die Linie mit.</p>
+<p>Immer Waagerecht geht anders vor: Es liest das Gyroskop <strong>in Echtzeit</strong>, erkennt den Winkel des Telefons und richtet das Bild <strong>aus, bevor du den Ausl&#246;ser dr&#252;ckst</strong>. Der Sucher folgt dem Horizont – was du siehst, ist was du bekommst. Keine Rettungsaktion in der Nachbearbeitung.</p>
+<p>Das ist der entscheidende Unterschied zu Werkzeugen, die „hinterher drehen&quot;: <strong>Die Ausrichtung passiert beim Aufnehmen, nicht danach.</strong></p>
+<h2>2. Erster Eindruck: &#246;ffnen und ausl&#246;sen</h2>
+<p>Immer Waagerecht l&#228;sst fast alles weg:</p>
+<ul><li>Die App &#246;ffnet direkt in der Kamera: keine Registrierung, kein Konto, kein Benachrichtigungs-Feed;</li><li>Beim ersten Start fragt sie nur vier Berechtigungen ab – Kamera, Mikrofon, Bewegung &amp; Ausrichtung, Schreiben in die Fotomediathek – jede klar erkl&#228;rt, ohne &#252;berfl&#252;ssige Pop-ups;</li><li>Fotos landen direkt in der System-Fotomediathek. Keine zweite Bibliothek, die gepflegt werden muss.</li></ul>
+<p>F&#252;r eine App mit dem Anspruch „rausziehen und abdr&#252;cken&quot; ist diese Zur&#252;ckhaltung genau richtig: Du willst Gewissheit im Moment des Ausl&#246;sens, nicht noch einen Editor mit Lernkurve.</p>
+<h2>3. Drei Ausrichtungsmodi f&#252;r drei Aufnahmestile</h2>
+<p>Das ist das Herzst&#252;ck der App und verdient einen eigenen Abschnitt:</p>
+<div class="table-wrap"><table><thead><tr><th>Modus</th><th>Verhalten</th><th>Ideal f&#252;r</th></tr></thead><tbody><tr><td>Adaptiv</td><td>Horizont immer waagerecht; das Bild zoomt automatisch, um die Fl&#228;che zu f&#252;llen</td><td>Schnelle Schnappsch&#252;sse, bei denen der volle Rahmen z&#228;hlt</td></tr><tr><td>Fixiert</td><td>Horizont immer waagerecht; die Rahmengr&#246;&#223;e bleibt konstant</td><td>Video im Gehen, ohne dass der Rahmen „atmet&quot;</td></tr><tr><td>Aus</td><td>Ausrichtung deaktiviert; urspr&#252;nglicher Winkel bleibt</td><td>Stativ, oder bewusst schr&#228;ge Kompositionen</td></tr></tbody></table></div>
+<p>In der Praxis: <strong>Adaptiv</strong> eignet sich f&#252;r schnelle Reise-Schnappsch&#252;sse – kipp, wie du willst, es wird geradeger&#252;ckt. <strong>Fixiert</strong> passt zu Video und Serienaufnahmen, wo ein stabiler Rahmen mehr wert ist als ein maximaler. <strong>Aus</strong> ist die Hintert&#252;r f&#252;r alle mit klarer Bildidee: Wer die Schr&#228;ge will, bekommt die Schr&#228;ge.</p>
+<p>Ein ehrlicher Hinweis: Im Adaptiv-Modus bedeutet das F&#252;llen der Fl&#228;che nach der Drehung leichten Beschnitt und Zoom. Das ist der physische Preis der Ausrichtung. Wenn dich das st&#246;rt, nimm den Fixiert-Modus.</p>
+<h2>4. Video wird ebenfalls ausgerichtet – bis 4K</h2>
+<p>Viele Stabilisierungs-Apps k&#252;mmern sich nur um Fotos und fallen beim Video auseinander. Immer Waagerecht schickt Foto und Video durch <strong>dieselbe Ausrichtungs-Pipeline</strong>: Der Horizont bleibt w&#228;hrend der Aufnahme waagerecht, laufend filmen ist kein Problem, der Rahmen kippt nicht. Die Aufl&#246;sung reicht bis 4K (720p / 1080p / 4K).</p>
+<p>Eine Klarstellung, um Erwartungen ehrlich zu halten: <strong>Ausrichtung ist keine optische Stabilisierung.</strong> Sie garantiert, dass der Horizont gerade ist – nicht, dass beim Gehen nichts wackelt. Bei handgef&#252;hrten Gehaufnahmen bleiben vertikale Schritt-Vibrationen: Immer Waagerecht l&#246;st „ist das Bild gerade?&quot;, nicht „brauche ich ein Gimbal?&quot;.</p>
+<h2>5. Kompositionshilfen: Das Detail ist da</h2>
+<ul><li><strong>Seitenverh&#228;ltnisse</strong>: 1:1, 4:3 und 16:9 mit einem Tipp wechseln; das Quadrat geht direkt in die sozialen Netze, ohne Nachschnitt;</li><li><strong>Drittel-Raster</strong>: Zusammen mit der automatischen Ausrichtung m&#252;ssen Aufnahmen kaum noch geradeger&#252;ckt werden;</li><li><strong>Belichtungskorrektur</strong>: manuell von -2 bis +2 f&#252;r Gegenlicht und Nacht;</li><li><strong>Fokus-Sperre</strong>: Tippen zum Fokussieren, Halten zum Sperren; solide bei Makro und Stillleben;</li><li><strong>Pinch-Zoom</strong>: auch einh&#228;ndig bequem.</li></ul>
+<h2>6. Feldtest: Die geretteten Bilder</h2>
+<p>Nach einer Woche Nutzung sind mir diese Situationen am st&#228;rksten im Ged&#228;chtnis geblieben:</p>
+<p><strong>K&#252;ste und Landstra&#223;en.</strong> Der Horizont in offenen Landschaften verzeiht nichts: 2&#176; Schieflage, und das ganze Foto wirkt seekrank. Mit Immer Waagerecht – eine Hand am Telefon, der K&#246;rper schief an ein Gel&#228;nder gelehnt – blieb die Wasserlinie im Sucher flach, und der Ausl&#246;ser lieferte ein gerades Bild.</p>
+<p><strong>Video im Gehen.</strong> Stra&#223;en-Vlog-Clips hie&#223;en fr&#252;her: zehn Takes drehen, acht verwerfen. Jetzt steht der Horizont stabil, und zumindest die Komposition muss nicht wiederholt werden.</p>
+<p><strong>Imbissstand und Kaffeetasse, einh&#228;ndig.</strong> Das sind die „rausziehen und abdr&#252;cken&quot;-Momente, in denen keine Zeit f&#252;r eine Pose bleibt: Der K&#246;rper verdreht, die Hand schr&#228;g – und trotzdem kommt die Tischkante waagerecht heraus. Genau f&#252;r solche Momente wurde der Name 随手拍 („im Vorbeigehen knipsen&quot;) erfunden.</p>
+<p><strong>1:1-Quadrat-Posts.</strong> Auf 1:1 wechseln, Drittel-Raster an, Schilder und angerichtete Teller fotografieren, ohne Nachschnitt posten.</p>
+<h2>7. Datenschutz: eine Kamera, die nicht verbindet</h2>
+<p>Separat erw&#228;hnenswert: Immer Waagerecht verarbeitet <strong>alles auf dem Ger&#228;t – kein Netzwerk, keine Uploads</strong> – und schreibt Aufnahmen direkt in die System-Fotomediathek.</p>
+<p>Ohne Kontosystem gibt es auch keine Cloud-Synchronisierungsfrage. F&#252;r eine App, die am Eingang deiner Kamera lebt, ist diese Disziplin – offline nutzbar, Daten verlassen das Telefon nicht – mehr wert als so manche Feature-Liste.</p>
+<h2>8. Die Schw&#228;chen, ehrlich benannt</h2>
+<ul><li><strong>Hochformat-Design</strong>: Die ganze App ist auf vertikale Aufnahme ausgelegt; Querformat-Fotografen m&#252;ssen sich umstellen;</li><li><strong>Systemanforderung</strong>: iOS 17 oder neuer – &#228;ltere Ger&#228;te bleiben au&#223;en vor;</li><li><strong>Fokussierter Funktionsumfang</strong>: keine Filter, kein Beauty-Modus, kein Videoschnitt – es ist eine Kamera, die gerade fotografiert, Bearbeitung geh&#246;rt in andere Tools;</li><li><strong>Ausrichtung hat einen Preis</strong>: Der Adaptiv-Modus beschneidet leicht und ersetzt keine optische Stabilisierung.</li></ul>
+<h2>9. F&#252;r wen ist sie?</h2>
+<ul><li><strong>Reisende</strong> mit vorwiegend schiefen Fotos in der Galerie und Bearbeitungs-Frust;</li><li><strong>Vlog-Einsteiger</strong>, die im Gehen filmen und einen stabilen Rahmen brauchen;</li><li><strong>Alltags-Dokumentierende</strong>, die einh&#228;ndig knipsen und nicht posieren wollen;</li><li><strong>Minimalisten</strong>, die Ergebnisse direkt aus der Kamera wollen, ohne komplexen Workflow.</li></ul>
+<p>Wer ein All-in-one aus Filtern und Beauty sucht, ist hier falsch. Aber wer „dr&#252;cken, und es ist gerade&quot; will, findet im App Store wenige Apps, die genau diese eine Aufgabe so sauber l&#246;sen.</p>
+<h2>10. FAQ</h2>
+<p><strong>Worin unterscheidet sich das vom Raster der Systemkamera?</strong> Das Raster ist eine Referenz, die du per Hand ausrichtest. Immer Waagerecht richtet das Bild in Echtzeit per Gyroskop aus – schief gehalten, gerade fotografiert.</p>
+<p><strong>Funktioniert es w&#228;hrend der Videoaufnahme?</strong> Ja. Foto und Video teilen dieselbe Ausrichtungs-Pipeline, der Horizont bleibt w&#228;hrend der Aufnahme waagerecht, die Aufl&#246;sung reicht bis 4K.</p>
+<p><strong>Wird das Bild durch die Ausrichtung beschnitten?</strong> Der Adaptiv-Modus zoomt und beschneidet leicht, um die Fl&#228;che zu f&#252;llen; der Fixiert-Modus h&#228;lt die Rahmengr&#246;&#223;e konstant. W&#228;hle nach Geschmack.</p>
+<p><strong>Braucht es eine Verbindung oder ein Konto?</strong> Nein. Alles wird lokal verarbeitet, nichts hochgeladen, und Fotos gehen direkt in deine Fotomediathek.</p>
+<p><strong>Wird iPad unterst&#252;tzt? Wo l&#228;dt man die App?</strong> Ja, iPhone und iPad (Hochformat-Vollbild-Design; beste Erfahrung auf dem iPhone), iOS 17 oder neuer. Suche „Immer Waagerecht&quot; im App Store (voller Name „Immer Waagerecht - Wackelfrei&quot;) oder &#246;ffne: <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">https://apps.apple.com/app/id6837640896</a></p>
+<h2>Fazit</h2>
+<p>Nach einer Woche Test hinterl&#228;sst Immer Waagerecht ein Gef&#252;hl von <strong>Sicherheit</strong>: Diese waagerechte Linie im Sucher hat die Aufnahme schon best&#228;tigt, bevor du den Ausl&#246;ser ber&#252;hrst.</p>
+<p>Sie will keine Allesk&#246;nner-Kamera sein. Sie tr&#228;gt das „gerade fotografieren&quot; durch den gesamten Ablauf – Sucher, Foto, Video. Wer seit Jahren mit schiefen Fotos k&#228;mpft, f&#252;r den ist diese Gewissheit einen Platz auf dem iPhone wert.</p>
+<p><strong>Suche „Immer Waagerecht&quot; im App Store oder besuche <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">apps.apple.com/app/id6837640896</a>.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">Zur&#252;ck zum Index</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>随手拍（LevelShot） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/" target="_blank" rel="noopener">官网</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/privacy.html" target="_blank" rel="noopener">隐私政策</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

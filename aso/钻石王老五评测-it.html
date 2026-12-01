@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamond Bachelor (钻石王老五) sotto esame: l&#39;intera vita del Sole in un disco, sette canzoni fino alla nana bianca</title>
+<meta name="description" content="Parole chiave: Diamond Bachelor, disco digitale, evoluzione solare, WebGL, nana bianca, musica web, visualizzazione astronomica">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 钻石王老五 CD · BLOG</span>
+  <span class="lang-pill">it</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Torna all&#39;indice</a>
+      <span class="locale-chip">it</span>
+      <span class="lang-name">Italiano</span>
+    </div>
+    <h1 class="page-title">Diamond Bachelor (钻石王老五) sotto esame: l&#39;intera vita del Sole in un disco, sette canzoni fino alla nana bianca</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Parole chiave: Diamond Bachelor, disco digitale, evoluzione solare, WebGL, nana bianca, musica web, visualizzazione astronomica</p></blockquote>
+      <p>4,6 miliardi di anni fa il Sole si accese dentro una nebulosa; tra 5 miliardi di anni si raffredder&#224; fino a diventare una nana bianca — e gli astronomi dicono che allora il suo interno cristallizzer&#224;, come un diamante sospeso nello spazio. Il nome <strong>&#171;Diamond Bachelor&#187; (钻石王老五)</strong> cattura esattamente questo finale romantico. Questa pagina web trasforma l&#39;intera vita del Sole in una visualizzazione in dieci atti, la accompagna con un disco di sette canzoni e ti lascia guardare una stella che invecchia mentre ascolti.</p>
+<h2>1. Dieci atti di evoluzione solare: dalla nebulosa alla nana bianca</h2>
+<p>Aprendo la pagina, la vita del Sole si divide in <strong>dieci stadi</strong>: collasso della nebulosa, sequenza principale, gigante rossa, nebulosa planetaria, nana bianca… Tra uno scroll e l&#39;altro, una stella passa dall&#39;accensione all&#39;estinzione. &#200; molto pi&#249; paziente di uno schema da manuale: puoi vedere il tempo scorrere in unit&#224; di miliardi di anni spendendo solo pochi minuti.</p>
+<h2>2. Rendering WebGL in tempo reale: non un video, ma vivo</h2>
+<p>L&#39;intera evoluzione &#232; <strong>renderizzata dal vivo in WebGL</strong>, non &#232; un video preregistrato. La luce sulla superficie stellare si muove; espansione e raffreddamento sono colori e forme calcolati, quindi i dettagli cambiano leggermente a ogni visita. Si sente pi&#249; come uno strumento astronomico che come un poster.</p>
+<h2>3. Il dock del disco: sette canzoni appese accanto alla stella</h2>
+<p>In un angolo della pagina pende un <strong>disco digitale di sette canzoni</strong>, che gira come un vecchio lettore CD. Mentre guardi il Sole invecchiare, la musica non si ferma mai. Visione su scala astronomica, ascolto su scala di canzone: due sensi del tempo si sovrappongono in una quiete strana.</p>
+<h2>4. Una lezione di astronomia e un disco, fusi</h2>
+<p>Quasi tutte le pagine musicali hanno solo un tasto play; quasi tutte le demo astronomiche non hanno colonna sonora. Diamond Bachelor salda le due cose: dopo i dieci atti hai anche finito un disco; dopo il disco hai anche memorizzato la vita di una stella. Nessuno dei due &#232; il protagonista, e lo sono entrambi.</p>
+<h2>5. Apri e usa: niente da installare</h2>
+<p>&#200; un&#39;opera web pura: apri il browser e puoi guardare e ascoltare — senza client, senza account. Il modo migliore di usarla &#232; aprirla quando c&#39;&#232; calma e lasciarla evolvere e cantare da sola.</p>
+<h2>FAQ</h2>
+<p><strong>Diamond Bachelor &#232; un software?</strong> No, &#232; un&#39;opera web: visualizzazione astronomica pi&#249; un disco digitale.</p>
+<p><strong>Quanti stadi ha l&#39;evoluzione solare?</strong> Dieci, dalla nebulosa alla nana bianca, presentati scorrendo.</p>
+<p><strong>L&#39;evoluzione &#232; un video?</strong> No, &#232; rendering WebGL in tempo reale — leggermente diverso a ogni visita.</p>
+<p><strong>Quante canzoni ha il disco?</strong> Sette, in loop sul dock del disco nell&#39;angolo della pagina.</p>
+<p><strong>Dove si apre?</strong> Sito ufficiale: <a href="https://xingdongpai.com/cd6/" target="_blank" rel="noopener">https://xingdongpai.com/cd6/</a></p>
+<h2>Verdetto</h2>
+<p>&#171;Diamond Bachelor&#187; suona come uno scherzo, ma il finale &#232; serio: quando una stella si spegne, ci&#242; che resta &#232; un diamante cristallizzato. Trasformare quella storia su scala astronomica in una pagina che si pu&#242; guardare e ascoltare, con un disco di sette canzoni accanto, &#232; un&#39;opera rara in cui romanticismo e misura convivono.</p>
+<p><strong>Sito ufficiale: <a href="https://xingdongpai.com/cd6/" target="_blank" rel="noopener">https://xingdongpai.com/cd6/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://xingdongpai.com/cd6/" target="_blank" rel="noopener">打开唱片</a>
+      <a class="btn btn-yellow" href="index.html">Torna all&#39;indice</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>钻石王老五（数字唱片） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/cd6/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>墨稿(Mogao) 리뷰: Markdown 문서를 진짜 당신 손에 돌려주는 iPhone 에디터</title>
+<meta name="description" content="키워드: 墨稿, Mogao, Markdown 에디터, iPhone 필기 앱, 로컬 우선, 실시간 미리보기, PDF 내보내기">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 墨稿 Mogao · BLOG</span>
+  <span class="lang-pill">ko</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 목록으로</a>
+      <span class="locale-chip">ko</span>
+      <span class="lang-name">한국어</span>
+    </div>
+    <h1 class="page-title">墨稿(Mogao) 리뷰: Markdown 문서를 진짜 당신 손에 돌려주는 iPhone 에디터</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>키워드: 墨稿, Mogao, Markdown 에디터, iPhone 필기 앱, 로컬 우선, 실시간 미리보기, PDF 내보내기</p></blockquote>
+      <p>클라우드 노트로 몇 년간 글을 쓰다 보면 이상한 점이 하나씩 보입니다. 구독료는 해마다 오르고, 내보낸 형식은 해마다 읽기 어려워지고, 앱은 해마다 느려지는데 — 정작 당신의 글은, 분명 그냥 평문인데도, 가지고 나갈 수 없는 곳에 잠겨 있습니다.</p>
+<p>Markdown으로 쓴다면 답은 간단합니다. <strong>깔끔한 에디터, 실시간 미리보기, 그리고 언제든 들고 떠날 수 있는 .md 파일 더미.</strong> 오늘 리뷰하는 iPhone 앱 <strong>墨稿(Mogao)</strong> 는 바로 그 답을 그대로 구현한 앱입니다. 이름은 둔황 막고굴(莫高窟) — 세계적인 필사본 도서관이 있던 곳 — 에서 따왔습니다. 글쓰기 도구의 이름으로 이보다 잘 어울릴 수 없습니다.</p>
+<h2>1. 계정이 필요 없는 에디터</h2>
+<p>墨稿를 열면 가입 화면도, 온보딩도, 구독 팝업도 없이 곧바로 에디터가 나옵니다.</p>
+<p>모든 기능이 온디바이스로 동작합니다. 오프라인에서도 전 기능 사용 가능, 계정 체계도 클라우드 서비스도 추적도 없습니다. 문서는 앱 폴더 안의 `.md` 파일 그 자체라서, 시스템 &#39;파일&#39; 앱을 열면 다른 파일들과 나란히 보입니다. 어딘가 숨겨진 데이터베이스가 아닙니다.</p>
+<h2>2. 분할 화면 실시간 미리보기</h2>
+<p>기본 화면은 분할 뷰입니다. 왼쪽에 원고를 쓰고, 오른쪽에 렌더링 결과가 실시간으로 나타납니다.</p>
+<p>가운데 구분선은 드래그해서 1/4, 1/2, 3/4 어디든 멈출 수 있어 작업에 맞게 화면을 배분합니다. 타이핑에 집중하고 싶을 때는 실시간 미리보기를 끄고, 확인이 필요할 때는 원탭 새로고침. 미리보기를 &#39;의무&#39;가 아닌 &#39;도구&#39;로 다루는 이 설계는 실시간 렌더링을 강제하는 대부분의 에디터보다 필자에게 친절합니다.</p>
+<h2>3. 문법을 외우지 않아도 완성되는 툴바</h2>
+<p>Markdown의 장벽은 문법 자체가 아니라 &#39;기호 하나를 잊어버려 흐름을 끊는 일&#39;입니다. 墨稿는 자주 쓰는 문법을 전부 툴바에 올렸습니다:</p>
+<ul><li>굵게, 기울임, 취소선, 링크, 이미지, 인라인 코드, 코드 블록, 인용;</li><li>글머리 기호 목록, 번호 목록, 할 일 목록, 표, 각 단계 제목 — 모두 원탭;</li><li>괄호와 인용부호는 자동으로 닫히고, Tab으로 들여쓰기;</li><li>찾기 및 바꾸기는 문서 전체에 적용;</li><li>상태 바에 단어 수 / 글자 수 상시 표시.</li></ul>
+<p>장문에서 특히 유용한 디테일입니다. 할 일을 하나씩 체크하고, 표가 한 번에 만들어지고, 글자 수가 실시간으로 보이는 것 — 모두 &#39;중단을 하나씩 줄이는&#39; 설계입니다.</p>
+<h2>4. 10가지 테마, 6가지 미리보기 스타일</h2>
+<p>에디터 테마 10종: Tomorrow+, Tomorrow Blue, Fresh Air, Night, Paper, Writer, Solarized Light, Solarized Dark 등에 시스템 따르기 옵션까지.</p>
+<p>미리보기는 GitHub2, GitHub, Clearness, Solarized를 포함한 6종. 미리보기가 GitHub README처럼 보이길 원한다면 — 저처럼요 — 이 항목이 마음에 들 겁니다. 글자 크기는 따로 조절할 수 있고, 두 패널 모두 라이트/다크 모드를 따릅니다.</p>
+<h2>5. Markdown 확장, 하나씩 스위치</h2>
+<p>표, 할 일 목록, 취소선, 펜스 코드 블록, 자동 링크, front matter, 수식 — 墨稿는 이런 확장을 지원하며, <strong>각각에 개별 스위치가 있습니다.</strong></p>
+<p>칭찬할 대목입니다. Hexo/Jekyll 글을 쓸 때 front matter를 켜고, 순수 CommonMark를 쓸 때는 전부 꺼서 미리보기를 표준 문법에 엄격히 맞출 수 있습니다. 확장은 선택지이지 강요가 아닙니다.</p>
+<h2>6. 파일은 당신의 것: .md는 그냥 파일</h2>
+<p>墨稿에는 자체 &#39;라이브러리&#39; 데이터베이스가 없습니다. 문서는 앱 폴더의 `.md` 파일이고, &#39;파일&#39; 앱에서 보이고 관리됩니다:</p>
+<ul><li>&#39;파일&#39;이나 다른 앱에서 제자리에서 열어 편집;</li><li>기존 문서 가져오기, 이름 변경, 복제, 공유;</li><li>잠긴 형식도 독점 DB도 없음 — 앱을 지우기 전에 파일만 복사해 가면 됩니다.</li></ul>
+<p>필자에게 이 한 줄이 이 리뷰에서 가장 중요할지도 모릅니다: <strong>당신의 집필 자산은 어떤 서비스에도 의존하지 않습니다.</strong></p>
+<h2>7. 내보내기: HTML, PDF, 인쇄, 복사</h2>
+<p>출구도 깔끔합니다. HTML 내보내기, PDF 내보내기, 바로 인쇄, 렌더링된 HTML 복사, 시스템 공유. 블로그, 뉴스레터 초안, 이력서, 일회성 문서 — 필요에 따라 고르면 됩니다.</p>
+<h2>8. 조용함은 최고의 배려</h2>
+<p>계정 없음, 광고 없음, 분석 없음, 완전 오프라인.</p>
+<p>이 네 문장을 나란히 놓은 2026년 App Store에서는 마치 다른 시대의 제품처럼 보입니다. 돌아오라고 재촉하는 알림도, &#39;Pro 업그레이드&#39; 배너도 없이, 열면 거기에는 글쓰기만 있습니다.</p>
+<h2>9. 단점도 솔직하게</h2>
+<ul><li><strong>iPhone 중심</strong>: 스마트폰 필기를 위해 설계되어 iOS 17 이상 필요. iPad가 주 무대는 아님;</li><li><strong>UI는 두 언어만</strong>: 영어와 간체 중국어 — 스토어 문안은 11개 언어지만 UI 현지화는 아직 못 따라감;</li><li><strong>로컬 우선의 대가</strong>: 내장 클라우드 동기화가 없어 기기 변경 시 &#39;파일&#39; 앱이나 AirDrop으로 직접 옮겨야 함 — 이는 트레이드오프이지 결함이 아님;</li><li><strong>기능 집중</strong>: 쓰기&#183;미리보기&#183;내보내기 도구이며, 플러그인 생태계나 양방향 링크 지식 베이스는 기대하지 말 것.</li></ul>
+<h2>10. 누구에게 맞나</h2>
+<ul><li>블로그, 기술 노트, 뉴스레터 초안을 쓰는 <strong>Markdown 사용자</strong>;</li><li>구독형 클라우드 노트에 지쳐 <strong>프라이버시를 중시</strong>하는 필자;</li><li>&#39;파일은 내 것&#39;을 믿고 Everything-as-plain-text를 선호하는 <strong>미니멀리스트</strong>;</li><li>통근길에 &#39;열어서 두 문단 바로 쓰는&#39; 휴대폰 에디터가 필요한 사람.</li></ul>
+<p>다인 협업이나 클라우드 동기화 지식 베이스가 필요하다면 이 앱이 아닙니다. 하지만 <strong>한 편의 글, 하나의 파일, 언제든 들고 떠나기</strong>를 원한다면, 墨稿는 iPhone에서 가장 깔끔한 선택일 수 있습니다.</p>
+<h2>FAQ</h2>
+<p><strong>Q: 클라우드 노트/지식 베이스 앱과 무엇이 다른가요?</strong> 클라우드 없음, 계정 없음, 데이터베이스 없음. 문서는 로컬 .md 파일이고 기능은 쓰기와 미리보기에 집중하며, 락인을 거부합니다.</p>
+<p><strong>Q: iPad도 지원하나요?</strong> iPhone 필기 도구로 포지셔닝되어 iOS 17 이상이 필요합니다. iPad는 주요 설계 대상이 아닙니다.</p>
+<p><strong>Q: 기기를 바꾸면 파일은 어떻게 하나요?</strong> 문서는 &#39;파일&#39; 앱에서 보이므로 시스템 방식(AirDrop, 파일 전송, 수동 백업)으로 옮기면 됩니다. 내보내기 락인이 없습니다.</p>
+<p><strong>Q: UI는 어떤 언어를 지원하나요?</strong> 현재 영어와 간체 중국어입니다.</p>
+<p><strong>Q: 어디서 다운로드하나요?</strong> App Store에서 &#39;墨稿&#39; 또는 &#39;Mogao&#39;를 검색하거나 아래 링크로 바로 이동하세요: <a href="https://apps.apple.com/app/id6835432692" target="_blank" rel="noopener">https://apps.apple.com/app/id6835432692</a></p>
+<h2>총평</h2>
+<p>며칠 써 본 墨稿가 남긴 인상은 &#39;절제&#39;입니다. 지식을 관리하려 들지 않고, 글을 쓰게 하고, 정돈되게 보여주고, 들고 가게 하는 일만 합니다.</p>
+<p>무엇이든 클라우드로, 무엇이든 구독으로 향하는 시대에, 오프라인에서도 전 기능이 동작하는 에디터는 그 자체로 하나의 태도입니다. Markdown을 쓰는 사람의 iPhone에 놓일 가치가 있습니다.</p>
+<p><strong>App Store에서 &quot;墨稿 Mogao&quot;를 검색하거나 <a href="https://apps.apple.com/app/id6835432692" target="_blank" rel="noopener">apps.apple.com/app/id6835432692</a> 에서 만나 보세요.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835432692" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">목록으로</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>墨稿（Mogao） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

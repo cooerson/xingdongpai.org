@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es-ES" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An&#225;lisis de A Nivel: sujeta el m&#243;vil como quieras, el horizonte sigue recto</title>
+<meta name="description" content="Palabras clave: A Nivel, c&#225;mara con nivel, nivelaci&#243;n por giroscopio, app de c&#225;mara para iPhone, v&#237;deo 4K, gu&#237;as de composici&#243;n">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 随手拍 · BLOG</span>
+  <span class="lang-pill">es-ES</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Volver al &#237;ndice</a>
+      <span class="locale-chip">es-ES</span>
+      <span class="lang-name">Espa&#241;ol</span>
+    </div>
+    <h1 class="page-title">An&#225;lisis de A Nivel: sujeta el m&#243;vil como quieras, el horizonte sigue recto</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Palabras clave: A Nivel, c&#225;mara con nivel, nivelaci&#243;n por giroscopio, app de c&#225;mara para iPhone, v&#237;deo 4K, gu&#237;as de composici&#243;n</p></blockquote>
+      <p>Vuelves de viaje, abres la galer&#237;a y cuentas las fotos torcidas: el mar inclinado, los edificios inclinados, hasta la superficie del caf&#233; en la taza est&#225; torcida. Girar, recortar, enderezar una por una: editar acaba dando m&#225;s trabajo que fotografiar.</p>
+<p>Si las fotos torcidas son un problema cr&#243;nico para ti, la app de c&#225;mara para iPhone <strong>A Nivel</strong> (LevelShot) que analizamos hoy puede ser el nivel digital que llevabas tiempo buscando. Se concentra en una sola cosa: sostengas el m&#243;vil como lo sostengas, la imagen sale recta.</p>
+<h2>1. Lo que la c&#225;mara del sistema no hace</h2>
+<p>La c&#225;mara de iPhone te da una cuadr&#237;cula, pero la cuadr&#237;cula es solo una <strong>referencia</strong>: si la mano se inclina, la l&#237;nea se inclina con ella.</p>
+<p>A Nivel usa otro enfoque: lee el giroscopio <strong>en tiempo real</strong>, detecta el &#225;ngulo del tel&#233;fono y nivela la imagen <strong>antes de que pulses el disparador</strong>. El visor sigue al horizonte, as&#237; que lo que ves es lo que obtienes. Sin rescates en posproducci&#243;n.</p>
+<p>Ah&#237; est&#225; la diferencia clave con las utilidades de &quot;g&#237;ralo luego&quot;: <strong>la nivelaci&#243;n ocurre al capturar, no despu&#233;s.</strong></p>
+<h2>2. Primer contacto: abrir y disparar</h2>
+<p>A Nivel elimina casi todo lo prescindible:</p>
+<ul><li>Al abrir la app entras directo a la c&#225;mara: sin registro, sin cuenta, sin feed de notificaciones;</li><li>En el primer arranque solo pide cuatro permisos —c&#225;mara, micr&#243;fono, movimiento y orientaci&#243;n, y escritura en la fototeca—, cada uno explicado con claridad y sin ventanas emergentes de m&#225;s;</li><li>Las fotos se guardan directamente en la fototeca del sistema. No hay una segunda biblioteca que mantener.</li></ul>
+<p>Para una app pensada para &quot;sacar y disparar&quot;, esa contenci&#243;n es la decisi&#243;n correcta: lo que quieres es certeza en el momento del disparo, no otro editor con curva de aprendizaje.</p>
+<h2>3. Tres modos de nivelaci&#243;n para tres estilos</h2>
+<p>Es el coraz&#243;n de la app y merece su propia secci&#243;n:</p>
+<div class="table-wrap"><table><thead><tr><th>Modo</th><th>Comportamiento</th><th>Ideal para</th></tr></thead><tbody><tr><td>Adaptativo</td><td>Horizonte siempre nivelado; el encuadre se ampl&#237;a para llenar el lienzo</td><td>Fotos r&#225;pidas donde quieres aprovechar todo el encuadre</td></tr><tr><td>Fijo</td><td>Horizonte siempre nivelado; el tama&#241;o del encuadre no cambia</td><td>V&#237;deo caminando, sin que el encuadre &quot;respire&quot;</td></tr><tr><td>Desactivado</td><td>Sin nivelaci&#243;n; conserva el &#225;ngulo original</td><td>Tr&#237;pode, o composiciones inclinadas a prop&#243;sito</td></tr></tbody></table></div>
+<p>En la pr&#225;ctica: el modo <strong>Adaptativo</strong> va bien para instant&#225;neas de viaje: inclina todo lo que quieras, que ya lo corrige. El <strong>Fijo</strong> conviene para v&#237;deo y tomas continuas, donde un encuadre estable vale m&#225;s que uno maximizado. El modo <strong>Desactivado</strong> es la puerta trasera para quien tiene una intenci&#243;n compositiva clara: si quieres la inclinaci&#243;n, la tienes.</p>
+<p>Una nota honesta: en Adaptativo, llenar el lienzo tras la rotaci&#243;n implica un ligero recorte y ampliaci&#243;n. Es el coste f&#237;sico de la nivelaci&#243;n. Si te molesta, cambia a Fijo.</p>
+<h2>4. El v&#237;deo tambi&#233;n se nivela, hasta 4K</h2>
+<p>Muchas apps de estabilizaci&#243;n solo cuidan la foto y se desmoronan al pasar al v&#237;deo. A Nivel somete foto y v&#237;deo al <strong>mismo proceso de nivelaci&#243;n</strong>: el horizonte se mantiene recto mientras grabas, caminas y grabas, y el encuadre no se tuerce. La resoluci&#243;n llega a 4K (720p / 1080p / 4K).</p>
+<p>Una aclaraci&#243;n para no crear falsas expectativas: <strong>la nivelaci&#243;n no es estabilizaci&#243;n &#243;ptica.</strong> Garantiza que el horizonte est&#233; recto, no que el caminar no sacuda la imagen. En tomas a pie la trepidaci&#243;n vertical sigue existiendo: A Nivel resuelve &quot;&#191;est&#225; recta la imagen?&quot;, no sustituye a un gimbal.</p>
+<h2>5. Ayudas de composici&#243;n: el detalle est&#225;</h2>
+<ul><li><strong>Proporciones</strong>: cambia entre 1:1, 4:3 y 16:9 con un toque; el cuadrado va directo a redes sociales sin recortes;</li><li><strong>Cuadr&#237;cula de tercios</strong>: combinada con la nivelaci&#243;n autom&#225;tica, las fotos apenas necesitan correcci&#243;n;</li><li><strong>Compensaci&#243;n de exposici&#243;n</strong>: ajuste manual de -2 a +2 para contraluz y noche;</li><li><strong>Bloqueo de enfoque</strong>: toca para enfocar, mant&#233;n para bloquear; s&#243;lido en macro y bodeg&#243;n;</li><li><strong>Zoom con pinza</strong>: c&#243;modo incluso a una mano.</li></ul>
+<h2>6. Prueba de campo: las fotos que salv&#243;</h2>
+<p>Tras una semana de uso, estas situaciones fueron las que m&#225;s me marcaron:</p>
+<p><strong>Costa y carreteras.</strong> El horizonte en paisajes abiertos no admite trampa: 2&#176; de inclinaci&#243;n en el mar y toda la foto se marea. Con A Nivel, una mano en el tel&#233;fono y el cuerpo apoyado torcido en la barandilla, la l&#237;nea del agua en el visor segu&#237;a recta y el disparo sali&#243; derecho.</p>
+<p><strong>V&#237;deo caminando.</strong> Los clips de paseo urbano antes eran rodar diez y descartar ocho. Ahora el horizonte es estable y al menos la composici&#243;n no necesita repetirse.</p>
+<p><strong>Puestos de comida y tazas de caf&#233; a una mano.</strong> Son los momentos de &quot;sacar y disparar&quot; sin tiempo para posturas: el cuerpo torcido, la mano en &#225;ngulo y, aun as&#237;, el borde de la mesa sale nivelado. Este es exactamente el tipo de momento para el que naci&#243; el nombre 随手拍 (&quot;captura al vuelo&quot;).</p>
+<p><strong>Publicaciones en 1:1.</strong> Cambia a 1:1 con la cuadr&#237;cula de tercios, fotograf&#237;a r&#243;tulos y platos, y publica sin recortar.</p>
+<h2>7. Privacidad: una c&#225;mara que no se conecta</h2>
+<p>Merece menci&#243;n aparte: A Nivel procesa <strong>todo en el dispositivo —sin red, sin subidas—</strong> y escribe las capturas directamente en la fototeca del sistema.</p>
+<p>Sin sistema de cuentas, tampoco hay dudas de sincronizaci&#243;n en la nube. Para una app que vive en la puerta de entrada de tu c&#225;mara, esa disciplina —funciona sin conexi&#243;n y los datos no salen del tel&#233;fono— vale m&#225;s que muchas listas de funciones.</p>
+<h2>8. Los puntos d&#233;biles, sin adornos</h2>
+<ul><li><strong>Dise&#241;o vertical</strong>: toda la app est&#225; pensada para grabar en vertical; quien dispara en horizontal tendr&#225; que adaptarse;</li><li><strong>Requisito de sistema</strong>: iOS 17 o posterior; los dispositivos antiguos quedan fuera;</li><li><strong>Enfoque acotado</strong>: sin filtros, sin modo belleza, sin edici&#243;n de v&#237;deo; es una c&#225;mara que dispara recto y la edici&#243;n pertenece a otras herramientas;</li><li><strong>La nivelaci&#243;n tiene un coste</strong>: el modo Adaptativo recorta ligeramente y no sustituye la estabilizaci&#243;n &#243;ptica.</li></ul>
+<h2>9. &#191;Para qui&#233;n es?</h2>
+<ul><li><strong>Viajeros</strong> con la galer&#237;a llena de fotos torcidas y cansancio de edici&#243;n;</li><li><strong>Vloggers principiantes</strong> que graban caminando y necesitan un encuadre estable;</li><li><strong>Documentalistas de lo cotidiano</strong> que disparan a una mano y no quieren posar;</li><li><strong>Minimalistas</strong> que buscan resultados listos sin un flujo de trabajo complejo.</li></ul>
+<p>Si lo que quieres es un todo-en-uno de filtros y belleza, esta no es tu app. Pero si buscas &quot;pulso el bot&#243;n y est&#225; recto&quot;, pocas apps en el App Store hacen este &#250;nico trabajo con tanta limpieza.</p>
+<h2>10. Preguntas frecuentes</h2>
+<p><strong>&#191;Qu&#233; diferencia hay con la cuadr&#237;cula de la c&#225;mara del sistema?</strong> La cuadr&#237;cula es una referencia que alineas a mano. A Nivel nivela la imagen en tiempo real con el giroscopio: la sostienes torcida y dispara recto.</p>
+<p><strong>&#191;Funciona al grabar v&#237;deo?</strong> S&#237;. Foto y v&#237;deo comparten el mismo proceso de nivelaci&#243;n, el horizonte se mantiene recto durante la grabaci&#243;n y la resoluci&#243;n llega a 4K.</p>
+<p><strong>&#191;La nivelaci&#243;n recorta el encuadre?</strong> El modo Adaptativo aplica un ligero zoom y recorte para llenar el lienzo; el modo Fijo mantiene constante el tama&#241;o del encuadre. Elige el que prefieras.</p>
+<p><strong>&#191;Necesita conexi&#243;n o cuenta?</strong> No. Todo el procesamiento es local, no se sube nada y las fotos se guardan directamente en tu fototeca.</p>
+<p><strong>&#191;Es compatible con iPad? &#191;D&#243;nde se descarga?</strong> S&#237;, iPhone e iPad (dise&#241;o vertical a pantalla completa; mejor experiencia en iPhone), iOS 17 o posterior. Busca &quot;A Nivel&quot; en el App Store (nombre completo &quot;A Nivel - V&#237;deo sin temblores&quot;) o abre: <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">https://apps.apple.com/app/id6837640896</a></p>
+<h2>Veredicto</h2>
+<p>Tras una semana de pruebas, A Nivel deja una sensaci&#243;n de <strong>tranquilidad</strong>: esa l&#237;nea nivelada del visor ya ha confirmado la toma antes de que pulses el disparador.</p>
+<p>No intenta ser una c&#225;mara total. Lleva &quot;disparar recto&quot; por todo el flujo —encuadre, foto y grabaci&#243;n—. Para quien lleva a&#241;os peleando con fotos torcidas, esa certeza merece un hueco en tu iPhone.</p>
+<p><strong>Busca &quot;A Nivel&quot; en el App Store o visita <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">apps.apple.com/app/id6837640896</a>.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">Volver al &#237;ndice</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>随手拍（LevelShot） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/" target="_blank" rel="noopener">官网</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/privacy.html" target="_blank" rel="noopener">隐私政策</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

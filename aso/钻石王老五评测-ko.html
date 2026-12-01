@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>다이아몬드 총각(钻石王老五) 리뷰: 태양의 일생을 한 장의 레코드로, 일곱 곡과 함께 백색왜성까지</title>
+<meta name="description" content="키워드: 다이아몬드 총각, 디지털 레코드, 태양 진화, WebGL, 백색왜성, 웹 음악, 천문 시각화">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 钻石王老五 CD · BLOG</span>
+  <span class="lang-pill">ko</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 목록으로</a>
+      <span class="locale-chip">ko</span>
+      <span class="lang-name">한국어</span>
+    </div>
+    <h1 class="page-title">다이아몬드 총각(钻石王老五) 리뷰: 태양의 일생을 한 장의 레코드로, 일곱 곡과 함께 백색왜성까지</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>키워드: 다이아몬드 총각, 디지털 레코드, 태양 진화, WebGL, 백색왜성, 웹 음악, 천문 시각화</p></blockquote>
+      <p>46억 년 전, 태양은 성운 속에서 불을 밝혔습니다. 그리고 50억 년 뒤, 태양은 백색왜성으로 식어갑니다——천문학자들은 그때 내부가 결정화되어 우주에 떠 있는 다이아몬드처럼 된다고 말합니다. <strong>&#39;다이아몬드 총각(钻石王老五)&#39;</strong>이라는 이름이 말하는 것이 바로 이 낭만적인 결말입니다. 이 웹페이지는 태양의 일생을 열 막의 시각화로 만들고, 일곱 곡짜리 레코드를 곁들였습니다. 별이 늙어가는 것을 보면서 음악을 듣는 것입니다.</p>
+<h2>1. 열 막의 태양 진화: 성운에서 백색왜성까지</h2>
+<p>페이지를 열면 태양의 일생이 <strong>열 단계</strong>로 나뉘어 있습니다. 성운 붕괴, 주계열성, 적색거성, 행성상성운, 백색왜성…… 스크롤하는 사이 항성이 점화에서 소멸까지 달려갑니다. 교과서의 도해 한 장보다 훨씬 인내심 있는 구성——시간이 십억 년 단위로 흐르는 것을 단 몇 분 만에 지켜볼 수 있습니다.</p>
+<h2>2. WebGL 실시간 렌더링: 영상이 아니라 살아 있는 것</h2>
+<p>진화 과정 전체가 <strong>WebGL 실시간 렌더링</strong>이며 미리 녹화한 영상이 아닙니다. 항성 표면의 빛이 움직이고, 팽창과 냉각은 계산된 색과 형태——그래서 볼 때마다 세부가 조금씩 다릅니다. 포스터보다 천문 기기에 가까운 감촉입니다.</p>
+<h2>3. 레코드 도크: 별 옆에 걸린 일곱 곡</h2>
+<p>페이지 모서리에는 <strong>일곱 곡짜리 디지털 레코드</strong>가 걸려 옛 CD 플레이어처럼 돌아갑니다. 태양이 늙어가는 동안 음악은 계속됩니다. 시각은 천문학적 스케일, 청각은 노래의 스케일——두 가지 시간 감각이 겹쳐 이상한 고요함이 생깁니다.</p>
+<h2>4. 천문 수업과 레코드의 결합</h2>
+<p>대부분의 음악 페이지에는 재생 버튼만 있고, 대부분의 천문 데모에는 배경음악이 없습니다. 다이아몬드 총각은 둘을 붙여 놓았습니다. 열 막을 다 보면 레코드 한 장도 다 듣게 되고, 레코드를 다 들으면 항성 하나의 일생도 기억하게 됩니다. 어느 쪽도 주인공이 아니면서 둘 다 주인공입니다.</p>
+<h2>5. 웹에서 바로 사용: 설치할 것 없음</h2>
+<p>순수 웹 작품입니다. 브라우저에서 열면 바로 보고 들을 수 있습니다——클라이언트도 계정도 없습니다. 조용할 때 열어 두고 진화와 노래에 몸을 맡기는 것이 가장 좋은 사용법입니다.</p>
+<h2>FAQ</h2>
+<p><strong>&#39;다이아몬드 총각&#39;은 소프트웨어인가요?</strong> 소프트웨어가 아니라 웹 작품입니다. 천문 시각화와 디지털 레코드의 조합입니다.</p>
+<p><strong>태양 진화는 몇 단계인가요?</strong> 열 단계로, 성운에서 백색왜성까지 스크롤로 펼쳐집니다.</p>
+<p><strong>진화는 영상인가요?</strong> 아니요, WebGL 실시간 렌더링이라 볼 때마다 미세하게 다릅니다.</p>
+<p><strong>레코드에는 몇 곡이 들어 있나요?</strong> 일곱 곡이며, 페이지 모서리의 레코드 도크에서 반복 재생됩니다.</p>
+<p><strong>어디서 열 수 있나요?</strong> 공식 사이트: <a href="https://xingdongpai.com/cd6/" target="_blank" rel="noopener">https://xingdongpai.com/cd6/</a></p>
+<h2>결론</h2>
+<p>&#39;다이아몬드 총각&#39;이라는 이름은 조금 농담 같지만, 결말은 진지합니다. 항성이 다 타 버린 뒤 남는 것은 결정화된 다이아몬드. 그 천문학적 스케일의 이야기를 보고 들을 수 있는 한 페이지로 만들고 일곱 곡의 레코드를 곁들인——낭만과 절제가 공존하는 드문 작품입니다.</p>
+<p><strong>공식 사이트: <a href="https://xingdongpai.com/cd6/" target="_blank" rel="noopener">https://xingdongpai.com/cd6/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://xingdongpai.com/cd6/" target="_blank" rel="noopener">打开唱片</a>
+      <a class="btn btn-yellow" href="index.html">목록으로</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>钻石王老五（数字唱片） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/cd6/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

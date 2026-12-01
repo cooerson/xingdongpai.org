@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>硬核超人（Hardcore Superman）レビュー：6 枚のポストカードが「内なる超能力」を紙に刷る</title>
+<meta name="description" content="キーワード：硬核超人, 紙の上の行動, ポストカード, イラストカード, 潜在意識, 直感, インスピレーションカード, コレクションカード">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 硬核超人 · BLOG</span>
+  <span class="lang-pill">ja</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← インデックスへ</a>
+      <span class="locale-chip">ja</span>
+      <span class="lang-name">日本語</span>
+    </div>
+    <h1 class="page-title">硬核超人（Hardcore Superman）レビュー：6 枚のポストカードが「内なる超能力」を紙に刷る</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>キーワード：硬核超人, 紙の上の行動, ポストカード, イラストカード, 潜在意識, 直感, インスピレーションカード, コレクションカード</p></blockquote>
+      <p>超能力は飛ぶことだけではありません。<strong>硬核超人</strong>のポストカードは、もうひとつのヒロイズムにレンズを向けます——見えないけれど確かに働いている内なる力。潜在意識、直感、全体を見る目。6 枚のカード、6 つの「内なる超能力」を、硬派な画風で紙の上に招き入れます。</p>
+<h2>1. 6 枚のカード、6 つの内なる力</h2>
+<ul><li><strong>『潜在意識』</strong>——水面下のあなた。理性より先に判断している；</li><li><strong>『直感』</strong>——説明はできないけれど、たいてい正しいあの声；</li><li><strong>『形』</strong>——あなたの目に映る世界の輪郭。構造が見えればチャンスが見える；</li><li><strong>『核心』</strong>——最後の一枚まで剥がして残る、あの芯；</li><li><strong>『偶然・シンクロ』</strong>——二つの出来事が同時に起こり、あなたはちょうど読み解いた；</li><li><strong>『全体性』</strong>——断片を組み合わせ、「これは一つのことだ」と見抜く力。</li></ul>
+<p>6 枚の絵というより、6 つのリマインダー。この装備はずっとあなたに備わっている——ただ、あまり取り出していないだけ。</p>
+<h2>2. 画風：硬派、でも冷たくない</h2>
+<p>「硬核超人」という名前がトーンを決めます。硬い線、力強い構図、しかし配色はカートゥーンの温度を保つ。大人向けのヒーロー設定集のよう——各「キャラクター」はあなたの内側に住み、各カードはそのファイルページです。</p>
+<h2>3. なぜ集める価値があるのか</h2>
+<p>面白さは「命名」にあります。茫洋とした内面の体験に、超能力という名前を厳かに与える。潜在意識や直感という言葉は普段、概念の彼方に漂っていますが、カードになれば顔ができ、姿ができ、本に挟める重さが生まれます。</p>
+<h2>4. 使い方</h2>
+<ul><li><strong>コレクション</strong>：6 枚揃えて「内なるヒーロー档案」に；</li><li><strong>内省</strong>：最近どのカードが頭に浮かぶ？ それが今使うべき能力です；</li><li><strong>郵送</strong>：友人へ、「あなたはずっとこれを持っていた」の一言を添えて；</li><li><strong>壁貼り</strong>：机の前にピン留めして、仕事中のリマインダーの列に。</li></ul>
+<h2>5. こんな人に</h2>
+<ul><li>心理学と自己探求が好きな読者；</li><li>ニッチなイラストカードを集めるデザインファン；</li><li>「ありきたりじゃない励まし」を贈りたい人；</li><li>書斎やデスクに少しシンボル性を足したい人。</li></ul>
+<h2>FAQ</h2>
+<p><strong>硬核超人は実物カード？</strong> デジタルポストカードです。オンラインで閲覧でき、印刷すれば実物カードになります。</p>
+<p><strong>全部で何枚？</strong> 6 枚：潜在意識、直感、形、核心、偶然・シンクロ、全体性。</p>
+<p><strong>物語は付いている？</strong> 各カード自体が小さなコンセプトの物語です。図を読むことが物語を読むことになります。</p>
+<p><strong>どこで見られる？</strong> 公式サイト <a href="https://xingdongpai.com/card4/" target="_blank" rel="noopener">https://xingdongpai.com/card4/</a> で全カードを閲覧できます。</p>
+<h2>総評</h2>
+<p>硬核超人売るのは玩具でもグッズでもなく、ひとつの視点——「見えない自分」をスーパーヒーローとして扱うこと。6 枚のカードを壁に貼れば、こう語りかけてきます。超能力の到来を待つ必要はない。あなたがすでに持っているこれらで、十分だと。</p>
+<p><strong>公式サイト：<a href="https://xingdongpai.com/card4/" target="_blank" rel="noopener">https://xingdongpai.com/card4/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://xingdongpai.com/card4/" target="_blank" rel="noopener">浏览明信片</a>
+      <a class="btn btn-yellow" href="index.html">インデックスへ</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>硬核超人 · 纸上行动 · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/card4/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

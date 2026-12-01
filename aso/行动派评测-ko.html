@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>행동파(ActionTaker) 리뷰: &quot;하고 싶다&quot;를 단계로 바꾸고 영수증으로 남기기</title>
+<meta name="description" content="키워드: 행동파, ActionTaker, 목표 분해, 할 일 목록, 행동 영수증, 1회 구매">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 行动派 ActionTaker · BLOG</span>
+  <span class="lang-pill">ko</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 목록으로</a>
+      <span class="locale-chip">ko</span>
+      <span class="lang-name">한국어</span>
+    </div>
+    <h1 class="page-title">행동파(ActionTaker) 리뷰: &quot;하고 싶다&quot;를 단계로 바꾸고 영수증으로 남기기</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>키워드: 행동파, ActionTaker, 목표 분해, 할 일 목록, 행동 영수증, 1회 구매</p></blockquote>
+      <p>대부분의 할 일 앱은 &quot;무엇을 해야 할지는 이미 알고, 적을 곳만 필요하다&quot;고 가정합니다. 하지만 현실은 보통 반대입니다. 목표는 있는데 목록으로 만들지 못하고, 계획은 세 줄에서 끝나며, 몸은 제자리에 있습니다.</p>
+<p><strong>행동파(ActionTaker)</strong> 의 접근은 작고 날카롭습니다. 한 문장으로 목표에 형태를 주고, 끝낸 일을 &#39;손에 잡히는 증거&#39; — 영수증 — 으로 바꿉니다.</p>
+<h2>1. 한 문장 공식: 네 칸, 하나의 목표</h2>
+<p>행동파를 열면 먼저 문장 채우기를 요구합니다.</p>
+<blockquote class="keywords"><p>&quot;나는 ___일 안에 ___, 덤으로 ___&quot;</p></blockquote>
+<p>주어, 행동, 기간, 부수 목표 — 네 칸을 채우면 미리보기가 그대로 한 문장이 되고, 한 번의 탭으로 진짜 할 일 항목이 됩니다.</p>
+<p>이 설계의 묘미는 &#39;막연한 바람&#39;과 &#39;실행 가능한 행동&#39; 사이의 간극을 정면으로 보게 만든다는 것. &quot;살을 빼고 싶다&quot;는 목표가 아닙니다. &quot;30일 안에 주 3회 달리기, 덤으로 일찍 자기&quot;가 첫걸음을 착지시킬 수 있는 문장입니다.</p>
+<h2>2. 메인 라인 목록: 적을수록 강하다</h2>
+<p>행동파는 삶을 빽빽이 채우지 않습니다. 목록의 주인공은 &#39;메인 라인&#39;. 끝나면 체크, 잡동사니는 삭제, 정말 중요한 목표만 남깁니다.</p>
+<p>진행 상황은 한눈에 보입니다. 어디까지 왔는지, 얼마나 남았는지. 대시보드도 그래프도 필요 없습니다. 목록 자체가 말해 줍니다.</p>
+<h2>3. 행동 영수증: 끝낸 일에는 증거를</h2>
+<p>행동파에서 가장 개성 있는 기능입니다. 목록에서 완료한 항목을 고르거나 — 아니면 &#39;랜덤&#39;에게 맡기거나 — 그 자리에서 공유 가능한 감열 영수증을 &quot;출력&quot;합니다.</p>
+<ul><li><strong>다섯 가지 종이 테마</strong>: 편의점 감열 화이트, 행동파 럭키 블루, 심야 야근 블랙, 칭찬 핑크, 흑백 복사(기본);</li><li><strong>행동파 사운드트랙</strong>: 7곡, 또는 무음 몰입 모드;</li><li><strong>플레이어 이름, 실제 소요 시간, 편집 가능한 스탬프 문구</strong>;</li><li><strong>60초 싱크 스위치와 칭찬 횟수</strong>도 티켓에 인쇄;</li><li><strong>스냅샷 모드</strong>는 사진을 1-bit 감열 도트로 변환, 샘플 이미지도 적용 가능;</li><li><strong>초고해상도 영수증 내보내기</strong> — 공유하거나 사진 앨범에 저장.</li></ul>
+<p>왜 영수증일까요? 완료의 피드백은 너무 쉽게 사라지기 때문입니다. 체크는 한순간의 동작. 이름과 소요 시간, 스탬프가 찍힌 영수증은 손에 쥐고, 올리고, 보관할 수 있는 작은 의식 — &quot;해냈다&quot;를 느낌에서 증거로 바꿉니다.</p>
+<h2>4. 스토리 추진기: 큰 목표를 오늘의 한 걸음으로</h2>
+<p>너무 커서 어디서 시작할지 모르겠다고요? 목표를 한 줄 쓰면 <strong>AI가 연속 단계로 분해</strong>합니다.</p>
+<ul><li>최소 3단계, 보통 3–6단계, 복잡한 목표는 최대 30단계 — 모두 나열, 생략 없음;</li><li><strong>1단계는 반드시 오늘 5–15분 안에 끝낼 수 있는 작은 일</strong>;</li><li>계획 전체에 대한 조언 한 가지: 순서, 속도, 피해야 할 함정;</li><li>마음에 안 들면 &#39;다시 분해&#39;로 다른 경로를;</li><li>계획이 궁금하면 그 자리에서 한 번 더 질문할 수 있습니다.</li></ul>
+<h2>5. 칭찬해 줘: 오늘 움직이기 싫은 날</h2>
+<p>&#39;칭찬해 줘&#39;를 누르면 부드러운 목소리가 응원 문장을 읽어 주고, 귀여운 자막과 카오모지가 그 항목 아래에 나타납니다. 문장 변형이 많아 몇 번을 들어도 질리지 않습니다.</p>
+<p>핵심 기능은 아니지만, &quot;해야 하는 건 아는데 몸이 안 움직이는&quot; 날에는 완벽한 계획표보다 타이밍 좋은 응원 한마디가 더 효과적입니다.</p>
+<h2>6. iPhone과 iPad, 두 가지 레이아웃</h2>
+<p>두 기기 모두 세로&#183;가로를 지원합니다. iPad 전체 화면이나 와이드 분할에서는 두 열로: 왼쪽은 입력과 힌트, 오른쪽은 추진기와 목록. 좁은 화면은 한 열로 집중.</p>
+<h2>7. 1회 구매, 구독 없음</h2>
+<p>행동파는 1회 구매입니다. 구독 없음, 광고 없음, 열면 바로 사용. 하루에도 몇 번씩 여는 도구에게 &quot;갱신료 없음&quot;은 장기 경험의 일부입니다.</p>
+<h2>8. 솔직한 단점</h2>
+<ul><li><strong>분해는 AI 생성</strong>: 복잡한 목표는 원하는 대로 갈라지지 않을 수 있습니다. &#39;다시 분해&#39;가 있지만 한 번에 완벽하진 않습니다;</li><li><strong>영수증은 의식성 기능</strong>: 실용주의자에겐 과할 수 있습니다. 다만 바로 그 지점을 좋아하는 사용자가 많다는 것도 사실;</li><li><strong>목록은 &#39;메인 라인&#39; 철학</strong>: 태그, 하위 작업, 사분면 같은 복잡성은 없습니다. 무거운 프로젝트 관리에는 가볍습니다;</li><li><strong>iPhone/iPad 중심</strong>: 데스크톱은 이 제품 라인의 주역이 아닙니다.</li></ul>
+<h2>9. 누구에게</h2>
+<ul><li>다이어트, 독서, 운동, 공부, 사이드 프로젝트 — &quot;진지하게 밀어붙이고 싶은&quot; 모든 것;</li><li>목표가 &quot;하고 싶다&quot;에서 멈추기 쉬워, 외부화된 의식이 필요한 사람;</li><li>복잡한 할 일 도구에 지친, 열면 바로 쓰는 목록을 원하는 사용자;</li><li>종이 영수증, 스탬프, 수집하는 느낌의 연출을 좋아하는 사람.</li></ul>
+<h2>FAQ</h2>
+<p><strong>일반 할 일 앱과 무엇이 다른가요?</strong> &quot;나는 ___일 안에 ___, 덤으로 ___&quot; 공식으로 메인 라인 목록을 만들고, 완료에 인쇄 가능한 행동 영수증을 붙여 줍니다. 복잡한 작업 관리가 아니라 &#39;시작&#39;과 &#39;피드백&#39;에 집중한 설계입니다.</p>
+<p><strong>스토리 추진기는 인터넷이 필요한가요?</strong> 분해는 AI 생성 스마트 플래닝 기능입니다. 구체적인 연결 요건은 앱 안내를 확인하세요.</p>
+<p><strong>영수증이 실제로 인쇄되나요?</strong> 앱 안에서 감열 스타일 영수증을 생성해 고해상도 이미지로 내보내 공유하거나 앨범에 저장합니다. 종이 프린터 출력이 아닌 기념용 &#39;행동 증명&#39;입니다.</p>
+<p><strong>지원 기기는?</strong> iPhone과 iPad, 세로&#183;가로 모두. iPad 와이드 화면은 두 열 레이아웃.</p>
+<p><strong>어디서 받나요?</strong> App Store에서 &quot;행동파&quot; 또는 &quot;ActionTaker&quot; 검색, 또는: <a href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">https://apps.apple.com/app/id6835405788</a></p>
+<h2>총평</h2>
+<p>행동파의 논리는 소박합니다: <strong>계속 고민하기보다 시작하고, 시작했으면 증거를 남긴다.</strong> 한 문장 공식이 목표를 목록으로, 추진기가 큰 목표를 오늘의 한 걸음으로, 행동 영수증이 &quot;해냈다&quot;를 만질 수 있는 것으로 바꿉니다.</p>
+<p><strong>App Store에서 &quot;행동파 ActionTaker&quot; 검색, 또는 <a href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">apps.apple.com/app/id6835405788</a> 방문.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">목록으로</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>行动派（ActionTaker） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

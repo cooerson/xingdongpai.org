@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>倍晰(PixelLift) 리뷰: 일러스트를 4배로 키워도 선은 깨끗하게</title>
+<meta name="description" content="키워드: 倍晰, PixelLift, waifu2x, 일러스트 확대, 선화 고화질, 온디바이스, 오프라인">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 倍晰 PixelLift · BLOG</span>
+  <span class="lang-pill">ko</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 목록으로</a>
+      <span class="locale-chip">ko</span>
+      <span class="lang-name">한국어</span>
+    </div>
+    <h1 class="page-title">倍晰(PixelLift) 리뷰: 일러스트를 4배로 키워도 선은 깨끗하게</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>키워드: 倍晰, PixelLift, waifu2x, 일러스트 확대, 선화 고화질, 온디바이스, 오프라인</p></blockquote>
+      <p>작은 아이콘, 스티커용 잘라내기, 옛날 캐릭터 그림 — 저장한 이미지는 늘 너무 작습니다. 그냥 늘리면 윤곽이 순식간에 뭉개지고, 온라인 초해상도 도구에 맡기면 업로드, 대기, 광고에 내 그림을 남의 서버에 넘기게 됩니다.</p>
+<p>iPhone용 <strong>倍晰(PixelLift)</strong> 은 더 깔끔한 길을 택했습니다. <strong>waifu2x</strong> 알고리즘으로 일러스트와 선화를 기기 안에서 확대하고, 업로드 없이, 네트워크 없이 결과를 바로 사진 앨범에 저장합니다.</p>
+<h2>1. waifu2x란, 왜 일러스트에 맞는가</h2>
+<p>waifu2x는 <strong>선화와 애니메이션풍 일러스트</strong>를 위해 설계된 확대 알고리즘입니다. 픽셀을 늘리고 윤곽만 세우는 게 아니라 선과 색면의 구조를 읽어 사라진 디테일을 재구성합니다. 선은 또렷하게, 색 전환은 부드럽게 유지되어 계단 현상과 노이즈가 생기지 않습니다.</p>
+<p>倍晰은 이 알고리즘을 iPhone과 iPad에 그대로 옮겨, 전부 기기 안에서 실행합니다.</p>
+<h2>2. 확대는 2배와 4배</h2>
+<p>이미지를 고르고 배율을 정하면 끝입니다.</p>
+<ul><li><strong>2배</strong> — 일상 배율. 보통 이걸로 충분합니다;</li><li><strong>4배</strong> — waifu2x의 일러스트 전체 경로를 사용. 정말 더 많은 픽셀이 필요할 때.</li></ul>
+<p>2배는 작은 그림을 SNS에 올리거나 배경화면 소재로 쓸 때, 4배는 원본이 아주 작아 힘껏 밀어붙여야 할 때 알맞습니다.</p>
+<h2>3. 패스: 한 번씩 더 거칠수록 디테일이 안정</h2>
+<p>倍晰은 <strong>1&#183;2&#183;4 패스</strong> 반복 처리를 지원하며, 패스를 거듭할수록 디테일이 안정됩니다. 같은 이미지를 여러 번 보정하면 선의 연속성이 눈에 띄게 탄탄해집니다.</p>
+<p>처리 중에는 <strong>셔플 타일 미리보기</strong>가 이미지를 조각조각 밝혀, 로딩 바퀴만 바라보는 대신 진행 상황을 볼 수 있습니다.</p>
+<h2>4. 출력: 사진 앨범, PNG, WebP</h2>
+<p>확대가 끝나면:</p>
+<ul><li><strong>사진 앨범에 저장</strong>, 또는</li><li><strong>PNG / WebP로 내보내기</strong> — PNG는 무손실 보관&#183;재편집용, WebP는 가볍게 게시용.</li></ul>
+<h2>5. 온디바이스: 업로드 없음, 오프라인 동작</h2>
+<p>倍晰의 가장 안심되는 점: <strong>전부 기기 안에서 실행. 업로드 없음, 오프라인에서도 사용 가능.</strong></p>
+<p>일러스트는 원작인 경우가 많고, 온라인 도구에 원본을 올리고 싶지 않은 사람도 많습니다. 倍晰은 그 문제 자체를 없앱니다 — 이미지는 기기를 떠나지 않습니다.</p>
+<h2>6. iPhone과 iPad 유니버설, 12개 언어</h2>
+<p>倍晰은 iPhone과 iPad 모두 지원하고 UI는 12개 언어. iOS 16 이상이 필요합니다.</p>
+<h2>7. 개발자가 직접 알려주는 팁</h2>
+<ul><li><strong>일러스트와 선화가 가장 좋은 결과. 사진은 효과 제한적</strong> — 가족사진에 기적을 기대하기 전에 꼭 알아두세요;</li><li><strong>보통 2배면 충분</strong>; 여유가 더 필요할 때 4배를;</li><li><strong>4배는 waifu2x의 일러스트 전체 경로</strong>. 순수 사진이나 실사 합성에는 &quot;4배가 항상 더 좋다&quot;고 할 수 없습니다.</li></ul>
+<h2>8. 장점과 단점</h2>
+<p><strong>장점</strong></p>
+<ul><li>waifu2x는 선화와 일러스트를 제대로 다룹니다;</li><li>완전 온디바이스, 오프라인, 업로드 없음 — 프라이버시가 명확;</li><li>2&#215;/4&#215;에 1/2/4 패스 조합이 알맞음;</li><li>셔플 미리보기로 대기 시간이 진행처럼 보임;</li><li>iPhone + iPad 유니버설.</li></ul>
+<p><strong>단점</strong></p>
+<ul><li><strong>사진 효과는 제한적</strong> — 개발자도 명시. 만능 초해상도가 아닙니다;</li><li>확대 한 가지에 집중, 추가 편집이나 필터 없음;</li><li>내보내기는 PNG와 WebP 두 가지.</li></ul>
+<h2>9. 누구에게</h2>
+<ul><li>작은 그림과 옛 작품을 크게 보관하려는 일러스트레이터;</li><li>아바타, 스티커, 배경화면 소재를 정리하려는 사람;</li><li>원본을 온라인 서비스에 올리기 싫은 프라이버시 중시 사용자;</li><li>발표 자료나 인쇄용 고해상도 일러스트가 필요한 사람.</li></ul>
+<p>실사 사진 확대가 주목적이라면 기대치는 낮게. 선화와 일러스트가 대상이라면 倍晰이 정확히 그 한가운데입니다.</p>
+<h2>FAQ</h2>
+<p><strong>이미지가 업로드되나요?</strong> 아니요. 확대는 전부 기기 안에서 실행되며 오프라인에서도 됩니다.</p>
+<p><strong>사진도 확대되나요?</strong> 됩니다. 다만 개발자가 밝혔듯 일러스트&#183;선화가 가장 좋고 사진 효과는 제한적입니다.</p>
+<p><strong>출력 형식은?</strong> 사진 앨범 저장, 또는 PNG / WebP 내보내기.</p>
+<p><strong>요구 사항은?</strong> iPhone / iPad, iOS 16 이상, UI 12개 언어.</p>
+<p><strong>어디서 받나요?</strong> App Store에서 &quot;倍晰&quot; 또는 &quot;PixelLift&quot; 검색, 또는: <a href="https://apps.apple.com/app/id6835278538" target="_blank" rel="noopener">https://apps.apple.com/app/id6835278538</a></p>
+<h2>총평</h2>
+<p>倍晰은 한 가지를 끝까지 파고듭니다: <strong>확대해도 일러스트를 일러스트로 남기는 것.</strong> 온디바이스, 오프라인, waifu2x, 2&#215;/4&#215; 멀티패스 — 목표가 분명하고 경계가 명확한 작은 도구입니다.</p>
+<p><strong>App Store에서 &quot;PixelLift 倍晰&quot; 검색, 또는 <a href="https://apps.apple.com/app/id6835278538" target="_blank" rel="noopener">apps.apple.com/app/id6835278538</a> 방문.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835278538" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">목록으로</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>倍晰（PixelLift） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

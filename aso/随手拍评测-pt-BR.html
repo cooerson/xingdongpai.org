@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An&#225;lise do Sempre Reto: segure o iPhone como quiser, o horizonte fica reto</title>
+<meta name="description" content="Palavras-chave: Sempre Reto, c&#226;mera com n&#237;vel, nivelamento por girosc&#243;pio, app de c&#226;mera para iPhone, v&#237;deo 4K, guias de composi&#231;&#227;o">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 随手拍 · BLOG</span>
+  <span class="lang-pill">pt-BR</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Voltar ao &#237;ndice</a>
+      <span class="locale-chip">pt-BR</span>
+      <span class="lang-name">Portugu&#234;s (BR)</span>
+    </div>
+    <h1 class="page-title">An&#225;lise do Sempre Reto: segure o iPhone como quiser, o horizonte fica reto</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Palavras-chave: Sempre Reto, c&#226;mera com n&#237;vel, nivelamento por girosc&#243;pio, app de c&#226;mera para iPhone, v&#237;deo 4K, guias de composi&#231;&#227;o</p></blockquote>
+      <p>Volta de viagem, abre a galeria e conta as fotos tortas: o mar inclinado, os pr&#233;dios inclinados, at&#233; a superf&#237;cie do caf&#233; na x&#237;cara. Girar, cortar, alinhar uma a uma — no fim, editar d&#225; mais trabalho do que fotografar.</p>
+<p>Se fotos tortas s&#227;o um problema cr&#244;nico para voc&#234;, o app de c&#226;mera para iPhone <strong>Sempre Reto</strong> (LevelShot), que analisamos hoje, pode ser o n&#237;vel digital que voc&#234; procurava. Ele se concentra em uma &#250;nica coisa: n&#227;o importa como voc&#234; segure o celular, a imagem sai reta.</p>
+<h2>1. O que a c&#226;mera do sistema n&#227;o faz</h2>
+<p>A c&#226;mera do iPhone oferece uma grade, mas grade &#233; s&#243; <strong>refer&#234;ncia</strong>: se a m&#227;o inclina, a linha inclina junto.</p>
+<p>O Sempre Reto usa outra abordagem: l&#234; o girosc&#243;pio <strong>em tempo real</strong>, detecta o &#226;ngulo do celular e nivela a imagem <strong>antes de voc&#234; apertar o disparador</strong>. O visor acompanha o horizonte — o que voc&#234; v&#234; &#233; o que sai. Sem resgate na p&#243;s-produ&#231;&#227;o.</p>
+<p>A&#237; est&#225; a diferen&#231;a central em rela&#231;&#227;o aos utilit&#225;rios de &quot;girar depois&quot;: <strong>o nivelamento acontece na captura, n&#227;o depois.</strong></p>
+<h2>2. Primeiro contato: abrir e disparar</h2>
+<p>O Sempre Reto remove quase tudo:</p>
+<ul><li>Ao abrir, voc&#234; cai direto na c&#226;mera: sem cadastro, sem conta, sem feed de notifica&#231;&#245;es;</li><li>No primeiro uso, pede s&#243; quatro permiss&#245;es — c&#226;mera, microfone, movimento e orienta&#231;&#227;o, e escrita na fototeca —, cada uma explicada com clareza e sem pop-ups extras;</li><li>As fotos v&#227;o direto para a fototeca do sistema. N&#227;o existe uma segunda biblioteca para gerenciar.</li></ul>
+<p>Para um app pensado para &quot;sacar e disparar&quot;, essa conten&#231;&#227;o &#233; o caminho certo: o que voc&#234; quer &#233; certeza no momento do clique, n&#227;o mais um editor com curva de aprendizado.</p>
+<h2>3. Tr&#234;s modos de nivelamento para tr&#234;s estilos</h2>
+<p>&#201; o cora&#231;&#227;o do app e merece uma se&#231;&#227;o pr&#243;pria:</p>
+<div class="table-wrap"><table><thead><tr><th>Modo</th><th>Comportamento</th><th>Ideal para</th></tr></thead><tbody><tr><td>Adaptativo</td><td>Horizonte sempre nivelado; o enquadramento d&#225; zoom para preencher a &#225;rea</td><td>Fotos r&#225;pidas em que voc&#234; quer o quadro cheio</td></tr><tr><td>Fixo</td><td>Horizonte sempre nivelado; o tamanho do enquadramento n&#227;o muda</td><td>V&#237;deo caminhando, sem o quadro &quot;respirando&quot;</td></tr><tr><td>Desligado</td><td>Sem nivelamento; mant&#233;m o &#226;ngulo original</td><td>Trip&#233;, ou composi&#231;&#245;es inclinadas de prop&#243;sito</td></tr></tbody></table></div>
+<p>Na pr&#225;tica: o <strong>Adaptativo</strong> vai bem em cliques r&#225;pidos de viagem — incline o quanto quiser, ele corrige. O <strong>Fixo</strong> cai bem em v&#237;deo e tomadas cont&#237;nuas, onde um quadro est&#225;vel vale mais que um quadro maximizado. O <strong>Desligado</strong> &#233; a porta dos fundos para quem tem inten&#231;&#227;o de composi&#231;&#227;o clara: quer a inclina&#231;&#227;o? Tem.</p>
+<p>Um aviso honesto: no Adaptativo, preencher a &#225;rea ap&#243;s a rota&#231;&#227;o implica leve corte e zoom. &#201; o custo f&#237;sico do nivelamento. Se incomodar, use o Fixo.</p>
+<h2>4. O v&#237;deo tamb&#233;m se nivela, at&#233; 4K</h2>
+<p>Muitos apps de estabiliza&#231;&#227;o s&#243; cuidam da foto e desmoronam no v&#237;deo. O Sempre Reto passa foto e v&#237;deo pelo <strong>mesmo pipeline de nivelamento</strong>: o horizonte fica reto durante a grava&#231;&#227;o, caminhe e grave sem inclinar o quadro. A resolu&#231;&#227;o chega a 4K (720p / 1080p / 4K).</p>
+<p>Uma explica&#231;&#227;o para manter a expectativa honesta: <strong>nivelamento n&#227;o &#233; estabiliza&#231;&#227;o &#243;ptica.</strong> Ele garante que o horizonte est&#225; reto, n&#227;o que andar n&#227;o treme a imagem. Em grava&#231;&#245;es manuais caminhando, a trepida&#231;&#227;o vertical dos passos continua: o Sempre Reto resolve &quot;a imagem est&#225; reta?&quot;, n&#227;o substitui um gimbal.</p>
+<h2>5. Ajudas de composi&#231;&#227;o: os detalhes est&#227;o l&#225;</h2>
+<ul><li><strong>Propor&#231;&#245;es</strong>: alterne entre 1:1, 4:3 e 16:9 com um toque; o quadrado vai direto para as redes sociais, sem recorte;</li><li><strong>Grade dos ter&#231;os</strong>: combinada com o nivelamento autom&#225;tico, as fotos quase n&#227;o precisam de corre&#231;&#227;o;</li><li><strong>Compensa&#231;&#227;o de exposi&#231;&#227;o</strong>: ajuste manual de -2 a +2 para contraluz e noite;</li><li><strong>Bloqueio de foco</strong>: toque para focar, mantenha pressionado para travar; s&#243;lido em macro e still;</li><li><strong>Zoom por pin&#231;a</strong>: confort&#225;vel at&#233; com uma m&#227;o.</li></ul>
+<h2>6. Teste de campo: as fotos que salvou</h2>
+<p>Depois de uma semana de uso, estas situa&#231;&#245;es ficaram na mem&#243;ria:</p>
+<p><strong>Litoral e estradas.</strong> O horizonte em paisagens abertas n&#227;o perdoa: 2&#176; de inclina&#231;&#227;o e a foto inteira d&#225; enjoo. Com o Sempre Reto — uma m&#227;o no celular, o corpo torto apoiado na mureta — a linha d&#39;&#225;gua no visor continuava reta, e o disparo saiu alinhado.</p>
+<p><strong>V&#237;deo caminhando.</strong> Clipes de vlog de rua antes eram dez grava&#231;&#245;es para descartar oito. Agora o horizonte fica est&#225;vel, e pelo menos a composi&#231;&#227;o n&#227;o precisa ser refeita.</p>
+<p><strong>Barraca de comida e x&#237;cara de caf&#233; com uma m&#227;o.</strong> S&#227;o os momentos de &quot;saca e dispara&quot; sem tempo para pose: corpo torto, m&#227;o inclinada, e mesmo assim a borda da mesa sai nivelada. &#201; exatamente o tipo de momento para o qual o nome 随手拍 (&quot;captura no impulso&quot;) foi inventado.</p>
+<p><strong>Posts quadrados 1:1.</strong> Mude para 1:1 com a grade dos ter&#231;os, fotografe placas e pratos montados, e publique sem recortar.</p>
+<h2>7. Privacidade: uma c&#226;mera que n&#227;o conecta</h2>
+<p>Vale um destaque separado: o Sempre Reto processa <strong>tudo no pr&#243;prio aparelho — sem rede, sem uploads</strong> — e grava as capturas diretamente na fototeca do sistema.</p>
+<p>Sem sistema de contas, tamb&#233;m n&#227;o h&#225; quest&#227;o de sincroniza&#231;&#227;o na nuvem. Para um app que mora na entrada da sua c&#226;mera, essa disciplina — funciona offline, os dados n&#227;o saem do celular — vale mais que muitas listas de recursos.</p>
+<h2>8. Os pontos fracos, sem roda de conversa</h2>
+<ul><li><strong>Design vertical</strong>: o app todo foi pensado para captura em p&#233;; quem fotografa na horizontal vai precisar se adaptar;</li><li><strong>Requisito de sistema</strong>: iOS 17 ou superior — aparelhos antigos ficam de fora;</li><li><strong>Escopo enxuto</strong>: sem filtros, sem beleza, sem edi&#231;&#227;o de v&#237;deo — &#233; uma c&#226;mera que fotografa reto, e edi&#231;&#227;o pertence a outras ferramentas;</li><li><strong>Nivelamento tem custo</strong>: o modo Adaptativo corta levemente e n&#227;o substitui a estabiliza&#231;&#227;o &#243;ptica.</li></ul>
+<h2>9. Para quem &#233;?</h2>
+<ul><li><strong>Viajantes</strong> com a galeria cheia de fotos tortas e cansa&#231;o de edi&#231;&#227;o;</li><li><strong>Vlogueiros iniciantes</strong> que gravam caminhando e precisam de quadro est&#225;vel;</li><li><strong>Registradores do cotidiano</strong> que clicam com uma m&#227;o e n&#227;o querem posar;</li><li><strong>Minimalistas</strong> que querem resultado direto da c&#226;mera, sem fluxo de trabalho complexo.</li></ul>
+<p>Se voc&#234; quer um tudo-em-um de filtros e beleza, este n&#227;o &#233; o seu app. Mas se o que voc&#234; quer &#233; &quot;apertar e sair reto&quot;, poucos apps na App Store fazem esse &#250;nico trabalho com tanta limpeza.</p>
+<h2>10. Perguntas frequentes</h2>
+<p><strong>Qual a diferen&#231;a em rela&#231;&#227;o &#224; grade da c&#226;mera do sistema?</strong> A grade &#233; uma refer&#234;ncia que voc&#234; alinha na m&#227;o. O Sempre Reto nivela a imagem em tempo real com o girosc&#243;pio: segura torto, dispara reto.</p>
+<p><strong>Funciona durante a grava&#231;&#227;o de v&#237;deo?</strong> Sim. Foto e v&#237;deo compartilham o mesmo pipeline de nivelamento, o horizonte fica reto durante a grava&#231;&#227;o e a resolu&#231;&#227;o chega a 4K.</p>
+<p><strong>O nivelamento corta o quadro?</strong> O modo Adaptativo aplica leve zoom/corte para preencher a &#225;rea; o modo Fixo mant&#233;m o tamanho do quadro constante. Escolha o que preferir.</p>
+<p><strong>Precisa de conex&#227;o ou conta?</strong> N&#227;o. Todo o processamento &#233; local, nada &#233; enviado, e as fotos v&#227;o direto para sua fototeca.</p>
+<p><strong>Tem suporte a iPad? Onde baixar?</strong> Sim, iPhone e iPad (design vertical em tela cheia; melhor experi&#234;ncia no iPhone), iOS 17 ou superior. Busque &quot;Sempre Reto&quot; na App Store (nome completo &quot;Sempre Reto - V&#237;deo sem tremor&quot;) ou acesse: <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">https://apps.apple.com/app/id6837640896</a></p>
+<h2>Veredito</h2>
+<p>Depois de uma semana de testes, o Sempre Reto deixa uma sensa&#231;&#227;o de <strong>tranquilidade</strong>: aquela linha nivelada no visor j&#225; confirmou a foto antes mesmo do disparador.</p>
+<p>Ele n&#227;o tenta ser uma c&#226;mera total. Leva o &quot;fotografar reto&quot; por todo o fluxo — enquadramento, foto e grava&#231;&#227;o. Para quem passa anos brigando com fotos tortas, essa certeza merece um lugar no seu iPhone.</p>
+<p><strong>Busque &quot;Sempre Reto&quot; na App Store ou visite <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">apps.apple.com/app/id6837640896</a>.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">Voltar ao &#237;ndice</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>随手拍（LevelShot） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/" target="_blank" rel="noopener">官网</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/privacy.html" target="_blank" rel="noopener">隐私政策</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

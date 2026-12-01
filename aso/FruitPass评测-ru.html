@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Обзор FruitPass: локальное хранилище паролей, где мастер-пароль — последовательность фруктов</title>
+<meta name="description" content="Ключевые слова: FruitPass, менеджер паролей, фруктовый пароль, локальное хранение, PBKDF2, без облачной синхронизации">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> FruitPass · BLOG</span>
+  <span class="lang-pill">ru</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← К индексу</a>
+      <span class="locale-chip">ru</span>
+      <span class="lang-name">Русский</span>
+    </div>
+    <h1 class="page-title">Обзор FruitPass: локальное хранилище паролей, где мастер-пароль — последовательность фруктов</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Ключевые слова: FruitPass, менеджер паролей, фруктовый пароль, локальное хранение, PBKDF2, без облачной синхронизации</p></blockquote>
+      <p>Главный враг менеджера паролей — не хакер, а &#171;забыл мастер-пароль&#187;. Двадцать символов из заглавных и строчных букв, цифр и знаков идеальны на бумаге — и забываются в реальной жизни ровно тогда, когда нужны больше всего.</p>
+<p><strong>FruitPass</strong> меняет подход: ваш мастер-пароль становится последовательностью фруктов. Коснитесь 6–16 фруктов по порядку — и ваша корзина откроется. Без символов, без клавиатуры, и &#171;забыл пароль&#187; не случается по определению.</p>
+<h2>1. Мастер-пароль — это цепочка фруктов</h2>
+<p>FruitPass встречает не полем ввода, а фруктовым садом: 16 фруктов, которые вы касаетесь по порядку, формируя свою последовательность разблокировки.</p>
+<ul><li>Длина от 6 до 16 фруктов — на ваш выбор;</li><li>Один и тот же фрукт не может повториться;</li><li>Порядок <em>и есть</em> пароль: яблоко→банан совсем не то же самое, что банан→яблоко.</li></ul>
+<p>Тем, кто привык к классическим менеджерам, первая разблокировка покажется почти отдыхом: не нужно вспоминать, какой символ стоял на какой позиции, не нужно переключать регистр — пара касаний, и готово.</p>
+<h2>2. Шестнадцать фруктов — комбинаций с запасом</h2>
+<p>Шестнадцать фруктов без повторов, начиная с шести касаний: FruitPass на ваших глазах считает, насколько велико пространство.</p>
+<p>Встроенный генератор <strong>составляет случайный фруктовый пароль</strong> и в реальном времени показывает <strong>число возможных перестановок и энтропию</strong>, а затем копирует его одним касанием.</p>
+<p>Не &#171;кажется, что безопасно&#187;, а безопасность, выведенная на экран. Каждый добавленный фрукт повышает счёт на порядок.</p>
+<h2>3. Хранилище со всем необходимым</h2>
+<p>Последовательность фруктов — только ключ; в корзине лежат настоящие учётные данные:</p>
+<ul><li>Заголовки, URL, имена пользователей, заметки и пароли — сколько угодно записей;</li><li>Мгновенный поиск по корзине;</li><li>Копирование любого пароля в буфер обмена одним касанием;</li><li>Показ и скрытие чувствительных полей;</li><li>Открытие сохранённого сайта в Safari;</li><li>Экспорт JSON-резервной копии и импорт на другом устройстве;</li><li>Смена мастер-пароля в любой момент.</li></ul>
+<h2>4. Всё остаётся в вашем iPhone</h2>
+<p>Модель приватности FruitPass бескомпромиссна:</p>
+<ul><li><strong>Без аккаунта, без облака, без трекинга</strong>;</li><li>Корзина живёт в локальной базе SQLite в песочнице приложения;</li><li>Последовательность превращается в <strong>PBKDF2-SHA256-хеш с солью и 120 000 раундами</strong> — и никогда не хранится в открытом виде;</li><li>Нет сервера, куда входить, и синхронизации, которую включать.</li></ul>
+<p>Иными словами: нет сервера — нет и сервера, который можно взломать; нет синхронизации — нет и поверхности атаки при передаче.</p>
+<h2>5. Заявление о приватности, проверяемое построчно</h2>
+<ul><li>Без аналитики, без рекламы, без сторонних SDK;</li><li>Ни одного сетевого запроса;</li><li>Данные покидают приложение ровно в двух случаях: при нажатии &#171;Копировать&#187; и при экспорте резервной копии.</li></ul>
+<h2>6. Предупреждение, которое нужно прочитать</h2>
+<p>FruitPass честно предупреждает, и это стоит повторить дословно: <strong>ваша последовательность фруктов — это ключ. Храните её в надёжном месте — FruitPass не сможет её восстановить.</strong></p>
+<p>Это обратная сторона локального подхода: если ни один сервер не может сбросить ваш пароль, то ни один и не хранит его. При смене устройства переносите корзину через JSON-резервную копию.</p>
+<h2>7. Плюсы и минусы</h2>
+<p><strong>Плюсы</strong></p>
+<ul><li>Мастер-пароль в виде тактильной последовательности фруктов: трудно забыть и не нужно набирать;</li><li>Генератор наглядно показывает перестановки и энтропию;</li><li>Локальная SQLite и PBKDF2-SHA256 с солью, без открытого текста;</li><li>Без аккаунта, облака, трекинга и сетевых запросов;</li><li>Поиск, копирование, показ/скрытие, интеграция с Safari, JSON-копия.</li></ul>
+<p><strong>Минусы</strong></p>
+<ul><li><strong>Нет облачной синхронизации</strong> — осознанный дизайн, но при нескольких устройствах перенос вручную;</li><li><strong>Интерфейс только на английском и упрощённом китайском</strong>;</li><li><strong>Потерянную последовательность восстановить нельзя</strong>: управление ключом полностью на вас;</li><li>Нет системных интеграций вроде расширения автозаполнения.</li></ul>
+<h2>8. Кому подойдёт</h2>
+<ul><li>Тем, кто хочет незабываемый мастер-пароль без передачи ключей в облако;</li><li>Пользователям с небольшим числом записей, но с желанием держать их в порядке;</li><li>Сторонникам локального подхода, которые хотят сами распоряжаться своими данными;</li><li>Тем, кому нравится разблокировка касанием экрана.</li></ul>
+<p>Если обязательна синхронизация между устройствами в реальном времени или автозаполнение в браузере, нынешний FruitPass — не ваш ответ. Но если нужен сейф, полностью принадлежащий вам, его дизайн подкупает своей чистотой.</p>
+<h2>Частые вопросы</h2>
+<p><strong>Последовательность фруктов действительно безопаснее пароля?</strong> Безопасность зависит от длины и случайности. FruitPass предлагает последовательности из 6–16 фруктов без повторов из 16, а генератор показывает перестановки и энтропию; при достаточно длинной случайной последовательности пространство огромно. Дополняйте хорошими привычками и храните последовательность в надёжном месте.</p>
+<p><strong>Где хранятся пароли? Они куда-нибудь отправляются?</strong> В локальной базе SQLite в песочнице приложения, в виде PBKDF2-SHA256-хеша с солью. Без облака, сети и выгрузки.</p>
+<p><strong>Как перейти на новое устройство?</strong> Экспортируйте JSON-резервную копию и импортируйте её на новом устройстве. Без облачной синхронизации перенос ручной.</p>
+<p><strong>А если я забуду последовательность фруктов?</strong> Восстановить нельзя — разработчик прямо об этом предупреждает. Делайте копии заранее и храните последовательность в безопасном месте.</p>
+<p><strong>На каких языках интерфейс?</strong> Английский и упрощённый китайский, в соответствии с языком устройства.</p>
+<p><strong>Где скачать?</strong> Ищите &#171;FruitPass&#187; в App Store или откройте: <a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">https://apps.apple.com/app/id6835279979</a></p>
+<h2>Вердикт</h2>
+<p>FruitPass заменяет самый недружелюбный этап менеджера паролей — запоминание сложного мастер-пароля — самым человечным действием: коснуться нескольких фруктов. <strong>Локальное хранение, соленый хеш, без аккаунта, облака и трекинга</strong> — &#171;забыл пароль&#187; перестаёт случаться в принципе.</p>
+<p><strong>Ищите &#171;FruitPass Fruit Password&#187; в App Store или откройте <a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">apps.apple.com/app/id6835279979</a>.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">К индексу</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>FruitPass · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

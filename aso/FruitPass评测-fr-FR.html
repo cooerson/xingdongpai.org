@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr-FR" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de FruitPass : un coffre local dont le mot de passe ma&#238;tre est une suite de fruits</title>
+<meta name="description" content="Mots-cl&#233;s : FruitPass, gestionnaire de mots de passe, mot de passe en fruits, stockage local, PBKDF2, sans synchronisation cloud">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> FruitPass · BLOG</span>
+  <span class="lang-pill">fr-FR</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Retour &#224; l&#39;index</a>
+      <span class="locale-chip">fr-FR</span>
+      <span class="lang-name">Fran&#231;ais</span>
+    </div>
+    <h1 class="page-title">Test de FruitPass : un coffre local dont le mot de passe ma&#238;tre est une suite de fruits</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Mots-cl&#233;s : FruitPass, gestionnaire de mots de passe, mot de passe en fruits, stockage local, PBKDF2, sans synchronisation cloud</p></blockquote>
+      <p>Le pire ennemi d&#39;un gestionnaire de mots de passe n&#39;est pas le pirate : c&#39;est &#171; j&#39;ai oubli&#233; mon mot de passe ma&#238;tre &#187;. Vingt caract&#232;res m&#234;lant majuscules, minuscules, chiffres et symboles sont parfaits sur le papier — et oubli&#233;s au pire moment dans la vraie vie.</p>
+<p><strong>FruitPass</strong> renverse la logique : votre mot de passe ma&#238;tre devient une suite de fruits. Touchez 6 &#224; 16 fruits dans l&#39;ordre pour ouvrir votre panier. Pas de symboles, pas de clavier, et &#171; mot de passe oubli&#233; &#187; d&#232;s le d&#233;part.</p>
+<h2>1. Le mot de passe ma&#238;tre est une ribambelle de fruits</h2>
+<p>FruitPass ne s&#39;ouvre pas sur un champ de saisie mais sur un verger : 16 fruits que vous touchez dans l&#39;ordre pour former votre s&#233;quence de d&#233;verrouillage.</p>
+<ul><li>Longueur de 6 &#224; 16 fruits, &#224; votre guise ;</li><li>Aucun fruit ne peut se r&#233;p&#233;ter ;</li><li>L&#39;ordre <em>est</em> le mot de passe : pomme→banane n&#39;a rien &#224; voir avec banane→pomme.</li></ul>
+<p>Pour qui vient d&#39;un gestionnaire classique, le premier d&#233;verrouillage est presque reposant : plus besoin de se rappeler quel symbole allait o&#249; ni de jongler avec les majuscules — quelques touches et c&#39;est ouvert.</p>
+<h2>2. Seize fruits, des combinaisons plus que suffisantes</h2>
+<p>Seize fruits sans r&#233;p&#233;tition, &#224; partir de six touchers : FruitPass calcule devant vous l&#39;&#233;tendue de l&#39;espace.</p>
+<p>Le g&#233;n&#233;rateur int&#233;gr&#233; <strong>compose un mot de passe en fruits al&#233;atoire</strong> et affiche en direct le <strong>nombre d&#39;arrangements possibles et l&#39;entropie</strong>, puis le copie en un geste.</p>
+<p>Pas &#171; l&#39;impression d&#39;&#234;tre s&#251;r &#187; : la solidit&#233; est mise sous vos yeux. Chaque fruit ajout&#233; fait bondir le compte d&#39;un ordre de grandeur.</p>
+<h2>3. Un coffre avec l&#39;essentiel</h2>
+<p>La suite de fruits n&#39;est que la cl&#233; ; le panier contient de vrais identifiants :</p>
+<ul><li>Titres, URL, noms d&#39;utilisateur, notes et mots de passe, avec autant d&#39;entr&#233;es que vous voulez ;</li><li>Recherche instantan&#233;e dans le panier ;</li><li>Copie de n&#39;importe quel mot de passe dans le presse-papiers en un geste ;</li><li>Affichage ou masquage des champs sensibles ;</li><li>Ouverture d&#39;un site enregistr&#233; dans Safari ;</li><li>Export d&#39;une sauvegarde JSON et import sur un autre appareil ;</li><li>Changement du mot de passe ma&#238;tre &#224; tout moment.</li></ul>
+<h2>4. Tout reste dans votre iPhone</h2>
+<p>Le mod&#232;le de confidentialit&#233; de FruitPass est sans compromis :</p>
+<ul><li><strong>Ni compte, ni cloud, ni tra&#231;age</strong> ;</li><li>Le panier vit dans une base SQLite locale, dans le bac &#224; sable de l&#39;app ;</li><li>La suite de fruits devient un hachage <strong>PBKDF2-SHA256 sal&#233; de 120 000 tours</strong> — jamais stock&#233;e en clair ;</li><li>Aucun serveur o&#249; se connecter, aucune synchronisation &#224; activer.</li></ul>
+<p>Autrement dit : sans serveur, pas de serveur &#224; compromettre ; sans synchronisation, pas de surface expos&#233;e en transit.</p>
+<h2>5. Une d&#233;claration de confidentialit&#233; v&#233;rifiable ligne par ligne</h2>
+<ul><li>Pas d&#39;analytique, pas de publicit&#233;, pas de SDK tiers ;</li><li>Aucune requ&#234;te r&#233;seau ;</li><li>Les donn&#233;es ne quittent l&#39;app qu&#39;&#224; deux moments : quand vous touchez Copier ou quand vous exportez une sauvegarde.</li></ul>
+<h2>6. L&#39;avertissement &#224; lire absolument</h2>
+<p>FruitPass le dit et il faut le r&#233;p&#233;ter tel quel : <strong>votre suite de fruits est la cl&#233;. Conservez-la en lieu s&#251;r — FruitPass ne peut pas la r&#233;cup&#233;rer pour vous.</strong></p>
+<p>C&#39;est l&#39;envers du local-first : si aucun serveur ne peut r&#233;initialiser votre mot de passe, aucun ne peut non plus le garder. Lors d&#39;un changement de t&#233;l&#233;phone, migrez le panier via une sauvegarde JSON.</p>
+<h2>7. Points forts et limites</h2>
+<p><strong>Points forts</strong></p>
+<ul><li>Un mot de passe ma&#238;tre tactile en fruits : difficile &#224; oublier, jamais tap&#233; ;</li><li>Un g&#233;n&#233;rateur qui visualise arrangements et entropie ;</li><li>SQLite local et PBKDF2-SHA256 sal&#233;, jamais de texte en clair ;</li><li>Ni compte, ni cloud, ni tra&#231;age, ni requ&#234;te r&#233;seau ;</li><li>Recherche, copie, affichage/masquage, ouverture dans Safari, sauvegarde JSON.</li></ul>
+<p><strong>Limites</strong></p>
+<ul><li><strong>Pas de synchronisation cloud</strong> — choix assum&#233;, mais migration manuelle sur plusieurs appareils ;</li><li><strong>Interface uniquement en anglais et chinois simplifi&#233;</strong> ;</li><li><strong>Une s&#233;quence perdue est irr&#233;cup&#233;rable</strong> : la gestion de la cl&#233; vous revient enti&#232;rement ;</li><li>Pas d&#39;int&#233;grations syst&#232;me comme une extension de saisie automatique.</li></ul>
+<h2>8. Pour qui</h2>
+<ul><li>Ceux qui veulent un mot de passe ma&#238;tre inoubliable sans confier les cl&#233;s au cloud ;</li><li>Les utilisateurs avec peu d&#39;entr&#233;es mais une vraie envie de les tenir en ordre ;</li><li>Les adeptes du local-first qui veulent ma&#238;triser le destin de leurs donn&#233;es ;</li><li>Ceux qui aiment d&#233;verrouiller en touchant l&#39;&#233;cran.</li></ul>
+<p>Si la synchronisation temps r&#233;el entre appareils ou le remplissage automatique du navigateur est indispensable, FruitPass n&#39;est pas la r&#233;ponse aujourd&#39;hui. Mais pour un coffre enti&#232;rement &#224; vous, son design est d&#39;une sobri&#233;t&#233; rassurante.</p>
+<h2>FAQ</h2>
+<p><strong>Une suite de fruits est-elle vraiment plus s&#251;re qu&#39;un mot de passe ?</strong> La s&#233;curit&#233; d&#233;pend de la longueur et du hasard. FruitPass propose des s&#233;quences de 6 &#224; 16 fruits sans r&#233;p&#233;tition parmi 16, et le g&#233;n&#233;rateur affiche arrangements et entropie ; avec une s&#233;quence al&#233;atoire assez longue, l&#39;espace est vaste. &#192; combiner avec de bonnes habitudes, et gardez la s&#233;quence en s&#233;curit&#233;.</p>
+<p><strong>O&#249; sont stock&#233;s les mots de passe ? Sont-ils envoy&#233;s quelque part ?</strong> Dans une base SQLite locale au bac &#224; sable de l&#39;app, avec la s&#233;quence transform&#233;e en hachage PBKDF2-SHA256 sal&#233;. Pas de cloud, pas de r&#233;seau, pas d&#39;envoi.</p>
+<p><strong>Comment changer de t&#233;l&#233;phone ?</strong> Exportez une sauvegarde JSON et importez-la sur le nouvel appareil. Sans synchronisation cloud, la migration est manuelle.</p>
+<p><strong>Et si j&#39;oublie ma suite de fruits ?</strong> Elle est irr&#233;cup&#233;rable — le d&#233;veloppeur le pr&#233;cise explicitement. Faites des sauvegardes t&#244;t et gardez la s&#233;quence en lieu s&#251;r.</p>
+<p><strong>Quelles langues pour l&#39;interface ?</strong> Anglais et chinois simplifi&#233;, selon la langue de l&#39;appareil.</p>
+<p><strong>O&#249; le t&#233;l&#233;charger ?</strong> Cherchez &#171; FruitPass &#187; sur l&#39;App Store, ou ouvrez : <a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">https://apps.apple.com/app/id6835279979</a></p>
+<h2>Verdict</h2>
+<p>FruitPass remplace l&#39;&#233;tape la plus hostile d&#39;un gestionnaire de mots de passe — m&#233;moriser un mot de passe ma&#238;tre complexe — par le geste le plus humain : toucher quelques fruits. <strong>Stockage local, hachage sal&#233;, sans compte, sans cloud, sans tra&#231;age</strong> : &#171; mot de passe oubli&#233; &#187; cesse d&#39;arriver &#224; la racine.</p>
+<p><strong>Cherchez &#171; FruitPass Fruit Password &#187; sur l&#39;App Store, ou visitez <a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">apps.apple.com/app/id6835279979</a>.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">Retour &#224; l&#39;index</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>FruitPass · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

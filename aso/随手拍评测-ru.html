@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Обзор &#171;Ровный Кадр&#187;: держите iPhone как удобно — горизонт останется ровным</title>
+<meta name="description" content="Ключевые слова: Ровный Кадр, камера с уровнем, гироскопическое выравнивание, камера для iPhone, видео 4K, композиционная сетка">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 随手拍 · BLOG</span>
+  <span class="lang-pill">ru</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← К индексу</a>
+      <span class="locale-chip">ru</span>
+      <span class="lang-name">Русский</span>
+    </div>
+    <h1 class="page-title">Обзор &#171;Ровный Кадр&#187;: держите iPhone как удобно — горизонт останется ровным</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Ключевые слова: Ровный Кадр, камера с уровнем, гироскопическое выравнивание, камера для iPhone, видео 4K, композиционная сетка</p></blockquote>
+      <p>Возвращаетесь из поездки, листаете галерею и считаете кривые кадры: море под наклоном, дома завалены, даже поверхность кофе в чашке косая. Повернуть, обрезать, выровнять каждый — в итоге обработка отнимает больше времени, чем съёмка.</p>
+<p>Если кривые фото — ваша хроническая проблема, камера для iPhone <strong>&#171;Ровный Кадр&#187;</strong> (LevelShot), которую мы тестируем сегодня, может оказаться тем цифровым уровнем, который вы искали. Она занимается одним: как бы вы ни держали телефон, кадр получается ровным.</p>
+<h2>1. То, чего не умеет системная камера</h2>
+<p>В камере iPhone есть сетка, но сетка — лишь <strong>ориентир</strong>: наклонилась рука — наклонилась и линия.</p>
+<p>&#171;Ровный Кадр&#187; действует иначе: считывает гироскоп <strong>в реальном времени</strong>, определяет угол телефона и выравнивает изображение <strong>до того, как вы нажмёте затвор</strong>. Видоискатель следует за горизонтом — что видите, то и получите. Никаких спасательных операций на постобработке.</p>
+<p>В этом ключевое отличие от утилит &#171;повернуть потом&#187;: <strong>выравнивание происходит при съёмке, а не после.</strong></p>
+<h2>2. Первое знакомство: открыл и снимаешь</h2>
+<p>&#171;Ровный Кадр&#187; убирает почти всё лишнее:</p>
+<ul><li>Приложение открывается сразу в камере: без регистрации, аккаунта и ленты уведомлений;</li><li>При первом запуске запрашивает только четыре разрешения — камера, микрофон, движение и ориентация, запись в медиатеку — каждое объяснено понятно, без лишних всплывающих окон;</li><li>Снимки сохраняются прямо в системную медиатеку. Второй библиотеки, за которой нужно следить, нет.</li></ul>
+<p>Для приложения в духе &#171;достал и снял&#187; такая сдержанность — правильный выбор: вам нужна уверенность в момент нажатия затвора, а не ещё один редактор с кривой обучения.</p>
+<h2>3. Три режима выравнивания — три стиля съёмки</h2>
+<p>Это сердце приложения, и оно заслуживает отдельного раздела:</p>
+<div class="table-wrap"><table><thead><tr><th>Режим</th><th>Поведение</th><th>Для чего подходит</th></tr></thead><tbody><tr><td>Адаптивный</td><td>Горизонт всегда ровный; кадр автоматически масштабируется, заполняя площадь</td><td>Быстрые снимки, когда нужен полный кадр</td></tr><tr><td>Фиксированный</td><td>Горизонт всегда ровный; размер кадра не меняется</td><td>Видео на ходу без &#171;дыхания&#187; кадра</td></tr><tr><td>Выкл.</td><td>Выравнивание отключено; сохраняется исходный угол</td><td>Штатив или намеренно наклонная композиция</td></tr></tbody></table></div>
+<p>На практике: <strong>Адаптивный</strong> удобен для быстрых снимков в поездке — наклоняйте сколько угодно, всё выровняется. <strong>Фиксированный</strong> подходит для видео и серийной съёмки, где устойчивый кадр важнее максимального. <strong>Выкл.</strong> — запасной выход для тех, у кого ясный композиционный замысел: хотите наклон — получите наклон.</p>
+<p>Честное замечание: в адаптивном режиме заполнение площади после поворота означает лёгкий кроп и зум. Это физическая цена выравнивания. Если это мешает — переключитесь на фиксированный.</p>
+<h2>4. Видео тоже выравнивается — до 4K</h2>
+<p>Многие приложения стабилизации заботятся только о фото и рассыпаются на видео. &#171;Ровный Кадр&#187; пропускает фото и видео через <strong>один и тот же конвейер выравнивания</strong>: горизонт остаётся ровным во время записи, идите и снимайте — кадр не заваливается. Разрешение — до 4K (720p / 1080p / 4K).</p>
+<p>Одно уточнение для честных ожиданий: <strong>выравнивание — это не оптическая стабилизация.</strong> Оно гарантирует, что горизонт ровный, а не что при ходьбе ничего не трясётся. При съёмке с рук шаговая тряска остаётся: &#171;Ровный Кадр&#187; решает вопрос &#171;ровный ли кадр&#187;, а не заменяет гимбал.</p>
+<h2>5. Композиционные помощники: детали на месте</h2>
+<ul><li><strong>Соотношения сторон</strong>: 1:1, 4:3 и 16:9 одним касанием; квадрат уходит в соцсети без повторной обрезки;</li><li><strong>Сетка третей</strong>: вместе с авто-выравниванием снимки почти не требуют правки;</li><li><strong>Компенсация экспозиции</strong>: ручная настройка от -2 до +2 для контрового света и ночи;</li><li><strong>Блокировка фокуса</strong>: тап — фокус, удержание — замок; надёжно для макро и натюрморта;</li><li><strong>Зум щипком</strong>: удобно даже одной рукой.</li></ul>
+<h2>6. Полевой тест: какие кадры он спас</h2>
+<p>После недели использования сильнее всего запомнились эти ситуации:</p>
+<p><strong>Побережье и трассы.</strong> Горизонт на открытых пейзажах не прощает ничего: 2&#176; наклона — и вся фотография &#171;укачивает&#187;. С &#171;Ровным Кадром&#187; — одна рука на телефоне, тело криво привалилось к перилам — линия воды в видоискателе оставалась ровной, и затвор выдал ровный кадр.</p>
+<p><strong>Видео на ходу.</strong> Уличные влог-клипы раньше означали десять дублей и восемь в корзину. Теперь горизонт стабилен, и хотя бы композицию не нужно переснимать.</p>
+<p><strong>Лоток с едой и чашка кофе одной рукой.</strong> Это те самые моменты &#171;достал и снял&#187;, когда на позу нет времени: тело скручено, рука под углом — а край стола выходит горизонтальным. Ровно для таких мгновений и придумано название 随手拍 (&#171;снять на бегу&#187;).</p>
+<p><strong>Квадратные посты 1:1.</strong> Переключитесь на 1:1 с сеткой третей, снимайте вывески и поданные блюда — и публикуйте без обрезки.</p>
+<h2>7. Приватность: камера без подключения к сети</h2>
+<p>Отдельного упоминания заслуживает то, что &#171;Ровный Кадр&#187; обрабатывает <strong>всё на устройстве — без сети и загрузок</strong> — и пишет снимки прямо в системную медиатеку.</p>
+<p>Нет системы аккаунтов — нет и вопросов о синхронизации с облаком. Для приложения, живущего на входе в вашу камеру, такая дисциплина — работает офлайн, данные не покидают телефон — дороже многих списков функций.</p>
+<h2>8. Недостатки — без прикрас</h2>
+<ul><li><strong>Вертикальный дизайн</strong>: всё приложение построено вокруг вертикальной съёмки; любителям горизонтали придётся привыкать;</li><li><strong>Требование к системе</strong>: iOS 17 или новее — старые устройства вне игры;</li><li><strong>Узкий фокус</strong>: без фильтров, красоты и видеомонтажа — это камера, которая снимает ровно, а обработка живёт в других инструментах;</li><li><strong>У выравнивания есть цена</strong>: адаптивный режим слегка обрезает кадр и не заменяет оптическую стабилизацию.</li></ul>
+<h2>9. Кому подойдёт?</h2>
+<ul><li><strong>Путешественникам</strong>, у которых галерея полна кривых фото, а от редакторов уже усталость;</li><li><strong>Начинающим влогерам</strong>, снимающим на ходу и нуждающимся в стабильном кадре;</li><li><strong>Хроникёрам повседневности</strong>, которые снимают одной рукой и не любят позировать;</li><li><strong>Минималистам</strong>, которым нужен результат сразу из камеры, без сложного рабочего процесса.</li></ul>
+<p>Если вам нужен &#171;всё в одном&#187; с фильтрами и красотой — это не то приложение. Но если нужно &#171;нажал — и ровно&#187;, мало какие приложения в App Store делают эту одну работу так чисто.</p>
+<h2>10. Частые вопросы</h2>
+<p><strong>Чем это отличается от сетки в системной камере?</strong> Сетка — ориентир, который вы совмещаете вручную. &#171;Ровный Кадр&#187; выравнивает изображение гироскопом в реальном времени: держите криво — снимает ровно.</p>
+<p><strong>Работает ли при записи видео?</strong> Да. Фото и видео идут через один конвейер выравнивания, горизонт остаётся ровным во время записи, разрешение — до 4K.</p>
+<p><strong>Обрезает ли выравнивание кадр?</strong> Адаптивный режим слегка зумирует и обрезает, чтобы заполнить площадь; фиксированный сохраняет размер кадра. Выбирайте по вкусу.</p>
+<p><strong>Нужны ли сеть и аккаунт?</strong> Нет. Вся обработка на устройстве, ничего не загружается, снимки сразу попадают в медиатеку.</p>
+<p><strong>Поддерживается ли iPad? Где скачать?</strong> Да, iPhone и iPad (вертикальный полноэкранный дизайн; лучший опыт — на iPhone), iOS 17 или новее. Ищите &#171;Ровный Кадр&#187; в App Store (полное название &#171;Ровный Кадр-Стабилизация видео&#187;) или откройте: <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">https://apps.apple.com/app/id6837640896</a></p>
+<h2>Итог</h2>
+<p>После недели теста &#171;Ровный Кадр&#187; оставляет ощущение <strong>спокойствия</strong>: та самая ровная линия в видоискателе уже подтвердила кадр ещё до нажатия затвора.</p>
+<p>Он не пытается быть камерой на все случаи. Он проводит &#171;снимать ровно&#187; через весь процесс — видоискатель, фото, видео. Для тех, кто годами воюет с кривыми фотографиями, эта определённость стоит места на вашем iPhone.</p>
+<p><strong>Ищите &#171;Ровный Кадр&#187; в App Store или заходите на <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">apps.apple.com/app/id6837640896</a>.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">К индексу</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>随手拍（LevelShot） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/" target="_blank" rel="noopener">官网</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/privacy.html" target="_blank" rel="noopener">隐私政策</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

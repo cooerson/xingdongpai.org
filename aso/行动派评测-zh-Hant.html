@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行動派 ActionTaker 評測：把「想做的事」印成一張小票</title>
+<meta name="description" content="關鍵詞：行動派, ActionTaker, 目標拆解, 待辦清單, 行動小票, 打勾進度">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 行动派 ActionTaker · BLOG</span>
+  <span class="lang-pill">zh-Hant</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 返回索引</a>
+      <span class="locale-chip">zh-Hant</span>
+      <span class="lang-name">繁體中文</span>
+    </div>
+    <h1 class="page-title">行動派 ActionTaker 評測：把「想做的事」印成一張小票</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>關鍵詞：行動派, ActionTaker, 目標拆解, 待辦清單, 行動小票, 打勾進度</p></blockquote>
+      <p>大多數待辦應用都假設你已經知道該做什麼，只差一個地方記下來。但真實情況往往是：你有目標，卻排不出清單；計畫寫了三行，人還在原地。</p>
+<p><strong>行動派（ActionTaker）</strong> 換了一個很小的切入點：先用一句話把你的目標寫出形狀，再用一張小票把完成的事變成看得見的證明。</p>
+<h2>一、一句話公式：四個空格，一個目標</h2>
+<p>打開行動派，第一件事是填空：</p>
+<blockquote class="keywords"><p>「我要在 ___ 天內 ___，順便 ___」</p></blockquote>
+<p>主詞、行動、時間、次要目標——四個空格填完，預覽就是你寫下的那句話，一鍵就成為待辦清單裡的一條真實條目。</p>
+<p>這個設計的妙處在於：它強迫你面對「模糊的願望」和「可執行的行動」之間的差距。寫「我要減肥」不是目標；寫「我要在 30 天內每週跑步三次，順便早睡」才是能讓第一步落地的句子。</p>
+<h2>二、主線清單：越少越強</h2>
+<p>行動派不追求把你的生活塞滿。它的清單主打「主線」：做完就打勾，刪掉雜項，清單上只留下真正重要的目標。</p>
+<p>打勾進度一眼可見——走到哪裡、還剩多少，不需要任何統計圖表，看一眼清單就知道。</p>
+<h2>三、行動小票：完成的事值得一張憑證</h2>
+<p>這是行動派最有性格的功能。從清單裡挑一件完成的事——或者交給「隨機劇情」抽一件事——當場「列印」一張能分享的熱感小票：</p>
+<ul><li><strong>五種紙張主題</strong>：超商熱感白、行動派幸運藍、深夜加班黑、稱讚粉紅、黑白影印（預設）；</li><li><strong>行動派聽歌台</strong>：7 首曲目，或選擇靜音沉浸模式；</li><li><strong>玩家代號、實際耗時、底部印章文案</strong>都能自己改；</li><li><strong>60 秒思維同步開關、被稱讚的次數</strong>，一起印在票面上；</li><li><strong>照片自動轉成 1-bit 熱感點陣</strong>，也能一鍵套用範例圖；</li><li><strong>輸出高畫質小票</strong>，分享或存進相簿，留紀念、發動態都適合。</li></ul>
+<p>為什麼是「小票」？因為完成一件事的回饋太容易消散。打勾只是一瞬間的動作，而一張印著你名字、耗時和印章的小票，是一個可以拿在手裡、發出去、存下來的儀式——把「我做到了」從感覺變成證據。</p>
+<h2>四、劇情推進器：大目標拆成今天的一步</h2>
+<p>目標太大，不知從何下手？寫一行目標，<strong>AI 幫你拆成連續步驟</strong>：</p>
+<ul><li>至少 3 步，通常 3–6 步，複雜目標最多 30 步——全部列出，不省略、不合併；</li><li><strong>第 1 步一定是今天五分鐘到一刻鐘內能完成的小事</strong>；</li><li>附帶一句針對整個目標的整體建議：順序、節奏，或最該避開的坑；</li><li>不滿意就點「重新拆解」，換另一種走法；</li><li>對計畫還有疑問，可以當場追問一句，直接得到回答。</li></ul>
+<h2>五、稱讚我：今天不太想動的時候</h2>
+<p>點一下「稱讚我」：溫柔的女聲幫你讀一句打氣的話，可愛的字幕和顏文字就顯示在你點的那一行下方。變化句很多，聽再多次也不膩。</p>
+<p>這不是核心功能，但在「知道該做卻不想動」的時刻，一句恰當的打氣比一張完美的計畫表更有用。</p>
+<h2>六、iPhone 與 iPad，兩種佈局</h2>
+<p>兩種裝置都支援橫式與直式。iPad 全螢幕或寬分屏時自動切成兩欄：左邊填空與提示，右邊劇情推進器與清單；窄畫面則保持單欄，專心一件事。</p>
+<h2>七、一次買斷，沒有訂閱</h2>
+<p>行動派採用一次性購買：沒有訂閱、沒有廣告，打開就能用。對一款每天都要打開幾次的效率工具來說，「不用續費」本身就是長期體驗的一部分。</p>
+<h2>八、實話實說的缺點</h2>
+<ul><li><strong>拆解依賴 AI 生成</strong>：複雜目標有時會拆得不合心意，好在可以重新拆解，但它不是每次都能一次到位；</li><li><strong>小票是儀式感功能</strong>：實用主義者可能覺得多餘，但它的用戶裡顯然有不少人就好這一味；</li><li><strong>清單是「主線」哲學</strong>：不追求標籤、子任務、四象限這類複雜度，重度專案管理用戶會覺得太輕；</li><li><strong>主要面向 iPhone / iPad</strong>：桌面端不是這條產品線的重點。</li></ul>
+<h2>九、適合誰</h2>
+<ul><li>減肥、讀書、運動、學習、業餘專案——任何「想認真推進」的事；</li><li>目標常常停留在「想」，需要外化儀式感的人；</li><li>被複雜待辦工具勸退過的用戶，想要一個打開就會用的清單；</li><li>喜歡實體小票、印表機、收藏感元素的人。</li></ul>
+<h2>常見問題 FAQ</h2>
+<p><strong>行動派和普通待辦 App 有什麼不同？</strong> 它用「我要在___天內___，順便___」的一句話公式生成主線清單，並用可列印的行動小票給完成的事留下憑證——側重「開始做」和「有回饋」，而不是複雜任務管理。</p>
+<p><strong>劇情推進器需要聯網嗎？</strong> 拆解由 AI 生成，屬於智慧規劃功能；具體的聯網要求以應用內說明為準。</p>
+<p><strong>行動小票真的能列印嗎？</strong> App 內生成熱感風格小票並可匯出高畫質圖片，分享或存入相簿；它是紀念性質的「行動憑證」，不是紙質印表機輸出。</p>
+<p><strong>支援哪些裝置？</strong> iPhone 與 iPad，橫豎屏均支援；iPad 寬屏為雙欄佈局。</p>
+<p><strong>在哪裡下載？</strong> App Store 搜尋「行動派」或「ActionTaker」，或開啟：<a href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">https://apps.apple.com/app/id6835405788</a></p>
+<h2>結語</h2>
+<p>行動派的邏輯很樸素：<strong>與其繼續想，不如開始做；既然做了，就留一張憑證。</strong> 一句話公式負責把目標變成清單，劇情推進器負責把大目標拆成今天的一步，行動小票負責讓「我做到了」變得可觸摸。</p>
+<p><strong>App Store 搜尋「行動派 ActionTaker」，或造訪 <a href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">apps.apple.com/app/id6835405788</a>。</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">返回索引</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>行动派（ActionTaker） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

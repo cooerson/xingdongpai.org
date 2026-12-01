@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es-ES" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An&#225;lisis de ActionTaker (行动派): convierte &quot;quiero&quot; en pasos y lo imprime en un recibo</title>
+<meta name="description" content="Palabras clave: ActionTaker, dividir objetivos, lista de tareas, recibo de acci&#243;n, compra &#250;nica">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 行动派 ActionTaker · BLOG</span>
+  <span class="lang-pill">es-ES</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Volver al &#237;ndice</a>
+      <span class="locale-chip">es-ES</span>
+      <span class="lang-name">Espa&#241;ol</span>
+    </div>
+    <h1 class="page-title">An&#225;lisis de ActionTaker (行动派): convierte &quot;quiero&quot; en pasos y lo imprime en un recibo</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Palabras clave: ActionTaker, dividir objetivos, lista de tareas, recibo de acci&#243;n, compra &#250;nica</p></blockquote>
+      <p>La mayor&#237;a de las apps de tareas asumen que ya sabes qu&#233; hacer: solo te falta un sitio donde apuntarlo. La realidad suele ser m&#225;s inc&#243;moda: tienes un objetivo, pero no logras convertirlo en lista; el plan ocupa tres l&#237;neas y t&#250; sigues en el mismo sitio.</p>
+<p><strong>ActionTaker</strong> elige un &#225;ngulo peque&#241;o y afilado: dar forma al objetivo con una sola frase y convertir lo terminado en una prueba tangible — un recibo que puedes sostener.</p>
+<h2>1. La f&#243;rmula de una frase: cuatro huecos, un objetivo</h2>
+<p>Lo primero que pide ActionTaker es completar una frase:</p>
+<blockquote class="keywords"><p>&quot;Quiero ___ en ___ d&#237;as, y adem&#225;s ___&quot;</p></blockquote>
+<p>Sujeto, acci&#243;n, plazo y objetivo secundario: cuatro huecos y la vista previa <em>es</em> la frase. Un toque la convierte en una tarea real de la lista.</p>
+<p>La gracia: te obliga a mirar de frente la distancia entre un deseo difuso y una acci&#243;n ejecutable. &quot;Quiero adelgazar&quot; no es un objetivo. &quot;Quiero correr tres veces por semana durante 30 d&#237;as, y adem&#225;s acostarme pronto&quot; es una frase sobre la que el primer paso puede aterrizar.</p>
+<h2>2. La lista de l&#237;nea principal: menos es m&#225;s fuerte</h2>
+<p>ActionTaker no intenta llenarte la vida. Su lista va de la l&#237;nea principal: marcar lo hecho, borrar el ruido y quedarse solo con lo que de verdad importa.</p>
+<p>El progreso se ve de un vistazo: d&#243;nde est&#225;s, cu&#225;nto queda. Sin paneles ni gr&#225;ficos; la lista habla por s&#237; sola.</p>
+<h2>3. Recibo de acci&#243;n: lo hecho merece un comprobante</h2>
+<p>Es la funci&#243;n con m&#225;s car&#225;cter de ActionTaker. Elige un elemento terminado — o deja que &quot;Aleatorio&quot; elija por ti — e imprime al momento un recibo t&#233;rmico para compartir:</p>
+<ul><li><strong>Cinco pieles de papel</strong>: Thermal White, Lucky Blue, Overtime Black, Praise Pink y B&amp;W Copy (predeterminada);</li><li><strong>Banda sonora de ActionTaker</strong>: 7 pistas o un modo inmersivo en silencio;</li><li><strong>Nombre de jugador, tiempo real empleado y l&#237;nea de sello editable</strong>;</li><li><strong>Interruptor de sincronizaci&#243;n de 60 segundos y contador de &#225;nimos</strong>, impresos en el ticket;</li><li><strong>Modo snapshot</strong> convierte una foto en p&#237;xeles t&#233;rmicos de 1 bit, o carga una imagen de muestra;</li><li><strong>Exporta un recibo ultra n&#237;tido</strong> para compartir o guardar en Fotos.</li></ul>
+<p>&#191;Por qu&#233; un recibo? Porque la retroalimentaci&#243;n de terminar algo se evapora demasiado r&#225;pido. Una marca es un gesto de un segundo; un recibo con tu nombre, tu tiempo y un sello es una peque&#241;a ceremonia que puedes sostener, publicar y guardar: convierte &quot;lo hice&quot; de sensaci&#243;n en evidencia.</p>
+<h2>4. Divisor de objetivos: un gran objetivo se vuelve el paso de hoy</h2>
+<p>&#191;Demasiado grande para saber por d&#243;nde empezar? Escribe un objetivo y <strong>la IA lo divide en una secuencia de pasos concretos</strong>:</p>
+<ul><li>M&#237;nimo 3 pasos, normalmente 3–6, hasta 30 en objetivos complejos — todos listados, ninguno omitido;</li><li><strong>El paso 1 siempre es una tarea de 5–15 minutos que puedes terminar hoy</strong>;</li><li>Un consejo general sobre el plan: orden, ritmo o la trampa que evitar;</li><li>&#191;No te convence? Toca <strong>Re-dividir</strong> para otra ruta;</li><li>&#191;A&#250;n con dudas? Haz una pregunta de seguimiento y recibe una respuesta directa.</li></ul>
+<h2>5. An&#237;mame: para los d&#237;as sin ganas</h2>
+<p>Toca &quot;An&#237;mame&quot; y una voz suave y alegre te lee una frase de aliento, con un subt&#237;tulo mono y un kaomoji bajo ese elemento. Hay muchas frases distintas: un &#225;nimo que no envejece.</p>
+<p>No es la funci&#243;n central, pero en los d&#237;as en que sabes qu&#233; hacer y aun as&#237; no te mueves, un &#225;nimo a tiempo vale m&#225;s que un plan perfecto.</p>
+<h2>6. iPhone e iPad, dos disposiciones</h2>
+<p>Vertical y horizontal en ambos. En iPad y en vista dividida ancha, la disposici&#243;n pasa a dos columnas: escribes a la izquierda, lees la divisi&#243;n y la lista a la derecha. En pantallas estrechas, una sola columna centrada.</p>
+<h2>7. Compra &#250;nica, sin suscripci&#243;n</h2>
+<p>ActionTaker es de pago &#250;nico: sin suscripci&#243;n, sin anuncios; abrir y usar. Para una herramienta que abres varias veces al d&#237;a, &quot;sin renovaci&#243;n&quot; forma parte de la experiencia a largo plazo.</p>
+<h2>8. Contras, con honestidad</h2>
+<ul><li><strong>El divisor es generaci&#243;n por IA</strong>: los objetivos complejos no siempre se dividen como querr&#237;as — para eso est&#225; Re-dividir — y no garantiza acertar a la primera;</li><li><strong>El recibo es una funci&#243;n ritual</strong>: al pragm&#225;tico puede parecerle prescindible, aunque muchos usuarios adoran justo eso;</li><li><strong>La lista es filosof&#237;a de l&#237;nea principal</strong>: sin etiquetas, subtareas ni cuatro cuadrantes; a los gestores de proyectos intensivos les sabr&#225; a poco;</li><li><strong>Centrada en iPhone/iPad</strong>: el escritorio no es el foco de esta l&#237;nea de producto.</li></ul>
+<h2>9. Para qui&#233;n es</h2>
+<ul><li>Adelgazar, leer, entrenar, estudiar, proyectos paralelos: cualquier cosa que quieras tomarte en serio;</li><li>Quien se queda en el &quot;quiero&quot; y necesita un ritual externo;</li><li>Quien huy&#243; de herramientas de tareas recargadas y quiere una lista que funcione al abrirla;</li><li>Quien ama la est&#233;tica de recibos f&#237;sicos, sellos y objetos coleccionables.</li></ul>
+<h2>FAQ</h2>
+<p><strong>&#191;En qu&#233; se diferencia de una app de tareas normal?</strong> Usa la f&#243;rmula &quot;Quiero ___ en ___ d&#237;as, y adem&#225;s ___&quot; para generar una lista de l&#237;nea principal y da a lo completado un recibo de acci&#243;n imprimible: se apoya en &quot;empezar&quot; y &quot;recibir retroalimentaci&#243;n&quot;, no en gesti&#243;n compleja de tareas.</p>
+<p><strong>&#191;El divisor de objetivos necesita conexi&#243;n?</strong> La divisi&#243;n es planificaci&#243;n generada por IA; consulta las notas de la app para requisitos concretos de conectividad.</p>
+<p><strong>&#191;El recibo se imprime de verdad?</strong> La app genera un recibo de estilo t&#233;rmico y lo exporta como imagen en alta resoluci&#243;n para compartir o guardar; es un &quot;comprobante de acci&#243;n&quot; de recuerdo, no una salida por impresora de papel.</p>
+<p><strong>&#191;Qu&#233; dispositivos soporta?</strong> iPhone e iPad, vertical y horizontal; en iPad ancho, disposici&#243;n a dos columnas.</p>
+<p><strong>&#191;D&#243;nde se descarga?</strong> Busca &quot;ActionTaker&quot; (o 行动派) en la App Store, o abre: <a href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">https://apps.apple.com/app/id6835405788</a></p>
+<h2>Veredicto</h2>
+<p>La l&#243;gica de ActionTaker es sencilla: <strong>deja de planear, empieza a hacer — y cuando lo hayas hecho, conserva la prueba.</strong> La f&#243;rmula convierte objetivos en lista, el divisor convierte grandes metas en el paso de hoy y el recibo convierte &quot;lo hice&quot; en algo que puedes tocar.</p>
+<p><strong>Busca &quot;ActionTaker&quot; en la App Store, o visita <a href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">apps.apple.com/app/id6835405788</a>.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835405788" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">Volver al &#237;ndice</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>行动派（ActionTaker） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

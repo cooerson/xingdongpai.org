@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Обзор Food Score: выберите два ингредиента — оценка сочетания от 0 до 100</title>
+<meta name="description" content="Ключевые слова: Food Score, сочетание продуктов, совместимость продуктов, четыре свойства пять вкусов, тропизм меридианов, данные о питании USDA">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> Food Score · BLOG</span>
+  <span class="lang-pill">ru</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← К индексу</a>
+      <span class="locale-chip">ru</span>
+      <span class="lang-name">Русский</span>
+    </div>
+    <h1 class="page-title">Обзор Food Score: выберите два ингредиента — оценка сочетания от 0 до 100</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Ключевые слова: Food Score, сочетание продуктов, совместимость продуктов, четыре свойства пять вкусов, тропизм меридианов, данные о питании USDA</p></blockquote>
+      <p>Сочетаются ли два ингредиента — решение, которое принимается на кухне каждый день, но серьезно на этот вопрос отвечают немногие инструменты. <strong>Food Score</strong> превращает это решение в число от 0 до 100: традиционные китайские представления о питании с одной стороны, современная пищевая этикетка с другой — на одном экране.</p>
+<h2>1. Два ингредиента, одна оценка</h2>
+<p>Откройте приложение, выберите два ингредиента — и первый экран показывает не длинный текст, а четкий <strong>индекс совместимости</strong> от 0 до 100.</p>
+<p>Рядом с оценкой — комментарий с точки зрения пяти органов: Земля-Дерево, Земля-Вода, Металл-Дерево, Металл-Огонь, Огонь-Вода и другие, — чтобы с одного взгляда понять направление сочетания.</p>
+<p>Это не мистика и не приговор: оценка — справочная координата.</p>
+<h2>2. У каждого ингредиента есть карточка</h2>
+<p>Нажмите на ингредиент — и увидите структурированные метки, а не прозу:</p>
+<ul><li><strong>Четыре свойства</strong>: холодное, горячее, теплое, прохладное;</li><li><strong>Пять вкусов</strong>: кислый, горький, сладкий, острый, соленый;</li><li><strong>Тропизм меридианов</strong>: по каким проходит;</li><li><strong>Заметки об органах</strong>: с какими связан.</li></ul>
+<p>Это ключевые категории традиции, оформленные как карточки, которые читаются за секунды.</p>
+<h2>3. Питание: только опубликованные данные, без догадок</h2>
+<p>Помимо традиции Food Score показывает <strong>нутриенты на 100 г</strong> из открытых данных USDA.</p>
+<p>Важная деталь: <strong>отсутствующие записи остаются пустыми — оценочных значений не ставится</strong>. В мире нутриентов &#171;неизвестно&#187; и &#171;ноль&#187; — разные вещи, и приложение это четко соблюдает.</p>
+<h2>4. Если мнения расходятся, так и сказано</h2>
+<p>Вместо того чтобы целиком принимать каждое народное правило &#171;несовместимости&#187; — или отвергать все сразу — Food Score <strong>помечает каждое предостережение по статусу доказательств</strong>:</p>
+<ul><li><strong>Обсуждается</strong>: мнения расходятся, вывода нет;</li><li><strong>Народное поверье</strong>: широко повторяется, слабо документировано;</li><li><strong>Прояснено</strong>: есть доступное объяснение.</li></ul>
+<p>Такая градация куда честнее, чем общая фраза &#171;только для справки&#187;.</p>
+<h2>5. Более 500 ингредиентов, полностью офлайн</h2>
+<p>В приложении более 500 ингредиентов с примечаниями о сочетаниях, <strong>полностью доступных офлайн</strong>. Плохой сигнал на рынке? Все равно можно проверить, что положить в сегодняшний суп.</p>
+<h2>6. Как пользоваться правильно</h2>
+<ul><li>Перед покупками: проверить, сочетаются ли два основных ингредиента, и затем выбрать блюдо;</li><li>Перед варкой супа: сравнить свойства и вкусы, чтобы задать направление;</li><li>Читая материалы о здоровье: встретив &#171;X и Y несовместимы&#187;, посмотреть, к какой категории относится утверждение.</li></ul>
+<p><strong>И помните официальную оговорку: приложение — повседневная справка, а не медицинский совет.</strong> При проблемах со здоровьем или диетических ограничениях обратитесь к врачу или диетологу.</p>
+<h2>7. Плюсы и минусы</h2>
+<p><strong>Плюсы</strong></p>
+<ul><li>Оценка 0–100 плюс заметки пяти органов делают расплывчатый вопрос читаемым;</li><li>Традиционная рамка (четыре свойства, пять вкусов, меридианы) рядом с современной пищевой этикеткой;</li><li>Данные USDA оставляют пропуски пустыми, без выдуманных цифр;</li><li>Народные утверждения размечены по статусу доказательств, прозрачно;</li><li>Более 500 ингредиентов полностью офлайн, работают везде.</li></ul>
+<p><strong>Минусы</strong></p>
+<ul><li>Традиционная логика оценки требует немного терпения на старте;</li><li>Данные USDA тяготеют к западным ингредиентам, у части локальных продуктов поля остаются пустыми;</li><li>Только справочная ценность — <strong>не заменяет профессиональную медицинскую или диетологическую консультацию</strong>.</li></ul>
+<h2>8. Кому подойдет</h2>
+<ul><li>Тем, кто интересуется традиционными представлениями о питании и хочет проверять их системно;</li><li>Домашним поварам, желающим быстро сверять повседневные сочетания;</li><li>Рациональным людям, которым нравится видеть народные утверждения, разложенные по уровням доказательств;</li><li>Путешественникам, которым нужен офлайн-справочник ингредиентов.</li></ul>
+<h2>Частые вопросы</h2>
+<p><strong>Чем выше оценка, тем вкуснее?</strong> Нет. Оценка отражает гармонию сочетания в традиционной рамке, а не вкусовые предпочтения.</p>
+<p><strong>Данным о питании можно доверять?</strong> Они взяты из открытых данных USDA и показаны на 100 г; отсутствующие записи остаются пустыми, без оценок.</p>
+<p><strong>Стоит ли верить утверждениям о &#171;несовместимости&#187;?</strong> Каждое народное утверждение помечено — обсуждается, народное поверье или прояснено. Читайте по статусу доказательств, а не как запрет.</p>
+<p><strong>Заменяет ли приложение врача или диетолога?</strong> Нет. Официально указано: повседневная справка, не медицинский совет.</p>
+<p><strong>Нужен ли интернет?</strong> Нет. Ингредиенты и примечания о сочетаниях доступны полностью офлайн.</p>
+<p><strong>Где скачать?</strong> Ищите &#171;Food Score&#187; в App Store или откройте: <a href="https://apps.apple.com/app/id6835315998" target="_blank" rel="noopener">https://apps.apple.com/app/id6835315998</a></p>
+<h2>Вердикт</h2>
+<p>Food Score делает маленькое и основательное дело: отвечает на старый кухонный вопрос &#171;эти двое сочетаются?&#187; двумя опорами — традиционной рамкой и опубликованными данными о питании — и честно обозначает неопределенное.</p>
+<p>В следующий раз, когда засомневаетесь на рынке, достаньте его: от 0 до 100, с одного взгляда.</p>
+<p><strong>Ищите &#171;Food Score Meal Pairing&#187; в App Store или откройте <a href="https://apps.apple.com/app/id6835315998" target="_blank" rel="noopener">apps.apple.com/app/id6835315998</a>.</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6835315998" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">К индексу</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Food Score · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

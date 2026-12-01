@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An&#225;lise do Yaozhan (钥栈): local &#224; esquerda, servidor &#224; direita — gest&#227;o de arquivos SFTP que roda no seu Mac</title>
+<meta name="description" content="Palavras-chave: Yaozhan, 钥栈, cliente SFTP, gerenciador de arquivos de dois pain&#233;is, envio e download em servidores, macOS, processamento local, Chaves">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 钥栈 Yaozhan · BLOG</span>
+  <span class="lang-pill">pt-BR</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Voltar ao &#237;ndice</a>
+      <span class="locale-chip">pt-BR</span>
+      <span class="lang-name">Portugu&#234;s (BR)</span>
+    </div>
+    <h1 class="page-title">An&#225;lise do Yaozhan (钥栈): local &#224; esquerda, servidor &#224; direita — gest&#227;o de arquivos SFTP que roda no seu Mac</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Palavras-chave: Yaozhan, 钥栈, cliente SFTP, gerenciador de arquivos de dois pain&#233;is, envio e download em servidores, macOS, processamento local, Chaves</p></blockquote>
+      <p>Atualizar um site, enviar recursos, fazer backup de arquivos — quem mexe com servidor n&#227;o escapa do SFTP. A maioria dos clientes ou pesa como uma IDE ou &#233; t&#227;o leve que nem mostra barra de progresso. O <strong>Yaozhan (钥栈)</strong> escolhe o meio do caminho: um app nativo de macOS com o seu Mac &#224; esquerda e o servidor &#224; direita — dois pain&#233;is lado a lado, arraste para transferir.</p>
+<h2>1. Layout de dois pain&#233;is: como a gest&#227;o de arquivos deve ser</h2>
+<p>A janela principal do Yaozhan segue a estrutura cl&#225;ssica de dois pain&#233;is: suas pastas locais &#224; esquerda, os diret&#243;rios do servidor remoto &#224; direita. Os dois lados navegam livremente; transferir &#233; arrastar de um painel para o outro.</p>
+<p>Sem caixas de &#171;enviar/baixar&#187; escondidas em menus: onde o arquivo est&#225; e para onde vai permanecem vis&#237;veis o tempo todo.</p>
+<h2>2. Sites salvos: configure uma vez, conecte sempre</h2>
+<p>Servidores frequentes podem ser salvos como sites: host, porta, usu&#225;rio e senha preenchidos uma vez, depois &#233; s&#243; um clique na lista para conectar. As informa&#231;&#245;es ficam no seu Mac e as senhas s&#227;o gerenciadas pelo <strong>Chaves (Keychain)</strong> do macOS — nada de texto puro em arquivo de configura&#231;&#227;o.</p>
+<h2>3. Envios e downloads: com barra de progresso</h2>
+<p>As transfer&#234;ncias mostram barra de progresso — velocidade e quantidade restante vis&#237;veis. Com arquivos grandes, n&#227;o existe a ansiedade do &#171;ser&#225; que aconteceu algo?&#187;: voc&#234; sabe que est&#225; andando e onde est&#225;.</p>
+<h2>4. Conex&#227;o direta: sem retransmiss&#227;o de terceiros</h2>
+<p>O Yaozhan conecta direto ao seu servidor via SFTP: <strong>os arquivos n&#227;o passam por nenhum servidor intermedi&#225;rio</strong>. Para artefatos de deploy e recursos privados, quanto mais curta a cadeia, mais tranquilo.</p>
+<h2>5. Instala&#231;&#227;o: sem loja de aplicativos, ZIP direto</h2>
+<p>O Yaozhan n&#227;o &#233; distribu&#237;do pela Mac App Store. Baixe o <strong>instalador ZIP</strong> diretamente do site oficial xingdongpai.com/yaozhan, descompacte e arraste o app para Aplicativos. Se o macOS mostrar um aviso no primeiro in&#237;cio, permita da forma habitual em Ajustes do Sistema → Privacidade e Seguran&#231;a.</p>
+<ul><li>Requisito: macOS 13 ou posterior;</li><li>Universal: roda nativamente em Apple silicon e Intel.</li></ul>
+<h2>6. Para quem &#233;</h2>
+<ul><li>Desenvolvedores e donos de site que transferem arquivos manualmente;</li><li>Designers e operadores que &#224;s vezes sobem recursos ou puxam logs;</li><li>Quem quer uma ferramenta SFTP &#171;mais leve, mas sem nada escondido&#187;;</li><li>Usu&#225;rios de Mac que precisam de SFTP sem viver no terminal.</li></ul>
+<h2>FAQ</h2>
+<p><strong>Quais protocolos o Yaozhan suporta?</strong> SFTP como n&#250;cleo: acesso seguro via SSH a arquivos de servidores remotos.</p>
+<p><strong>Onde as senhas s&#227;o guardadas?</strong> No Chaves do macOS, criptografadas e gerenciadas pelo sistema.</p>
+<p><strong>Est&#225; na Mac App Store?</strong> N&#227;o. N&#227;o &#233; distribu&#237;do por lojas: baixe o ZIP no site oficial.</p>
+<p><strong>Com quais servidores funciona?</strong> Qualquer servidor com acesso SSH/SFTP aberto; os detalhes dependem da configura&#231;&#227;o da sua hospedagem.</p>
+<p><strong>Onde conseguir?</strong> No site oficial: <a href="https://xingdongpai.com/yaozhan/" target="_blank" rel="noopener">https://xingdongpai.com/yaozhan/</a></p>
+<h2>Veredito</h2>
+<p>O Yaozhan n&#227;o tenta ser um terminal total; conclui um &#250;nico trabalho — levar arquivos de ida e volta ao servidor: dois pain&#233;is, sites salvos, progresso vis&#237;vel, senhas no Chaves. Para quem conversa com um servidor v&#225;rias vezes por dia a partir de um Mac, &#233; o suficiente.</p>
+<p><strong>Site oficial: <a href="https://xingdongpai.com/yaozhan/" target="_blank" rel="noopener">https://xingdongpai.com/yaozhan/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://xingdongpai.com/yaozhan/" target="_blank" rel="noopener">官网 · 下载</a>
+      <a class="btn btn-yellow" href="index.html">Voltar ao &#237;ndice</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>钥栈（Yaozhan） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/yaozhan/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

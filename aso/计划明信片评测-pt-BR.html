@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An&#225;lise do Planned Postcards (计划明信片): sete can&#231;&#245;es e sete capas-postal imprim&#237;veis</title>
+<meta name="description" content="Palavras-chave: Planned Postcards, 计划明信片, disco digital, player web, capas postal, letras, &#225;lbum, p&#225;gina musical">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 计划明信片 · BLOG</span>
+  <span class="lang-pill">pt-BR</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← Voltar ao &#237;ndice</a>
+      <span class="locale-chip">pt-BR</span>
+      <span class="lang-name">Portugu&#234;s (BR)</span>
+    </div>
+    <h1 class="page-title">An&#225;lise do Planned Postcards (计划明信片): sete can&#231;&#245;es e sete capas-postal imprim&#237;veis</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>Palavras-chave: Planned Postcards, 计划明信片, disco digital, player web, capas postal, letras, &#225;lbum, p&#225;gina musical</p></blockquote>
+      <p>O que um &#225;lbum pode deixar al&#233;m das can&#231;&#245;es? O <strong>Planned Postcards (计划明信片)</strong> responde: cada can&#231;&#227;o ganha uma capa em estilo postal — sete can&#231;&#245;es, sete imagens, ouvidas no navegador e imprim&#237;veis como postais para enviar. M&#250;sica e postais, dois meios de &#171;enviar para longe&#187;, embalados num mesmo disco.</p>
+<h2>1. Um disco chamado &#171;Plano&#187;</h2>
+<p>Abra o Planned Postcards e a interface parece um livreto de disco aberto: a lista de faixas de um lado, a faixa atual girando devagar. O &#225;lbum traz sete can&#231;&#245;es cujos nomes combinam com o ar de &#171;planos&#187; e &#171;postais&#187; — um conjunto de bilhetes cuidadosamente arranjados que, ouvidos em sequ&#234;ncia, formam uma viagem completa.</p>
+<h2>2. Cada can&#231;&#227;o tem seu postal</h2>
+<p>O design mais peculiar: <strong>as faixas se emparelham uma a uma com capas-postal</strong>. Sete can&#231;&#245;es, cada uma com uma imagem de capa (PNG) diagramada pelas regras do postal: composi&#231;&#227;o, espa&#231;o em branco, posi&#231;&#227;o dos tipos.</p>
+<p>A capa que voc&#234; v&#234; enquanto ouve &#233; uma obra us&#225;vel sozinha; salve, imprima e &#233; um postal de verdade para enviar.</p>
+<h2>3. Audi&#231;&#227;o: um toca-discos completo numa p&#225;gina web</h2>
+<p>Como disco web, tem tudo o que deve: troca de faixa, controles de reprodu&#231;&#227;o, letras surgindo com a can&#231;&#227;o, presen&#231;a da capa. Sem download de cliente, sem sistema de contas — abra a p&#225;gina e o disco come&#231;a a trabalhar.</p>
+<h2>4. Dois modos de usar: ouvir ou enviar</h2>
+<ul><li><strong>Ouvir</strong>: percorrer as sete can&#231;&#245;es em ordem, como abrir sete cap&#237;tulos planejados;</li><li><strong>Enviar</strong>: salve e imprima qualquer capa, acrescente uma linha &#224; m&#227;o e deixe o disco passar de &#171;playlist&#187; a &#171;correspond&#234;ncia&#187;;</li><li><strong>Colecionar</strong>: as sete capas formam um set postal completo.</li></ul>
+<h2>5. Para quem &#233;</h2>
+<ul><li>Ouvintes f&#227;s de &#225;lbuns conceituais e narrativas completas;</li><li>Colecionadores de extras musicais e postais;</li><li>Quem quer presentear &#171;um disco&#187; como objeto;</li><li>Buscadores de ritual entre ferramentas web.</li></ul>
+<h2>FAQ</h2>
+<p><strong>&#201; um app?</strong> N&#227;o. &#201; um disco digital web: abre em qualquer navegador.</p>
+<p><strong>Quantas can&#231;&#245;es?</strong> Sete, cada uma com capa em estilo postal.</p>
+<p><strong>Posso salvar as capas separadamente?</strong> Sim. S&#227;o imagens PNG para salvar e imprimir.</p>
+<p><strong>H&#225; letras?</strong> Sim — aparecem com cada faixa durante a reprodu&#231;&#227;o.</p>
+<p><strong>Onde abrir?</strong> No site oficial: <a href="https://xingdongpai.com/cd2/" target="_blank" rel="noopener">https://xingdongpai.com/cd2/</a></p>
+<h2>Veredito</h2>
+<p>A esperteza do Planned Postcards &#233; tran&#231;ar &#171;ouvir&#187; e &#171;enviar cart&#245;es&#187; — dois atos aparentemente desconexos — num &#250;nico plano: terminado o disco, voc&#234; tem tamb&#233;m sete postais envi&#225;veis. A m&#250;sica cuida do presente, os postais da dist&#226;ncia: este disco cuida das duas pontas.</p>
+<p><strong>Site oficial: <a href="https://xingdongpai.com/cd2/" target="_blank" rel="noopener">https://xingdongpai.com/cd2/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://xingdongpai.com/cd2/" target="_blank" rel="noopener">打开唱片</a>
+      <a class="btn btn-yellow" href="index.html">Voltar ao &#237;ndice</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>计划明信片（数字唱片） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/cd2/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

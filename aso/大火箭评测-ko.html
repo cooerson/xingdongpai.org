@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwiftWing(대화살) 리뷰: 구독 하나, 버튼 하나로 데스크톱에서 바로 이륙</title>
+<meta name="description" content="키워드: SwiftWing, 대화살, 프록시 클라이언트, 구독 관리, sing-box, TUN 모드, 데스크톱 앱">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 大火箭 SwiftWing · BLOG</span>
+  <span class="lang-pill">ko</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 목록으로</a>
+      <span class="locale-chip">ko</span>
+      <span class="lang-name">한국어</span>
+    </div>
+    <h1 class="page-title">SwiftWing(대화살) 리뷰: 구독 하나, 버튼 하나로 데스크톱에서 바로 이륙</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>키워드: SwiftWing, 대화살, 프록시 클라이언트, 구독 관리, sing-box, TUN 모드, 데스크톱 앱</p></blockquote>
+      <p>브라우저 확장 프로그램으로는 모든 프로그램을 감당할 수 없고, 명령줄 도구는 대부분의 사람에게 너무 멀리 있습니다. SwiftWing은 구독 관리를 데스크톱 앱 하나에 담았습니다. 구독을 붙여 넣고 커다란 연결 버튼을 누르면, 연결 상태&#183;현재 노드&#183;실시간 트래픽이 한 창에 펼쳐집니다.</p>
+<h2>1. 버튼 하나로 될 일을 파라미터로 채우지 않는다</h2>
+<p>SwiftWing을 열면 가장 먼저 눈에 들어오는 것은 연결 버튼입니다. 상태, 현재 노드, 실시간 업/다운 속도가 바로 옆에 있으며 하위 메뉴에 숨지 않습니다. 하루에도 십여 번 누르는 물건이니만큼 가장 보기 좋은 자리에 둘 가치가 있습니다.</p>
+<h2>2. 세 가지 모드: 규칙&#183;전역&#183;직접</h2>
+<ul><li><strong>규칙 모드</strong>: 구독 내 규칙에 따라 분기 — 직결할 것은 직결, 프록시할 것은 프록시;</li><li><strong>전역 모드</strong>: 모든 트래픽이 프록시를 경유;</li><li><strong>직접 모드</strong>: 앱은 떠 있지만 어떤 트래픽도 가로채지 않음.</li></ul>
+<p>전환은 즉시 적용되며 재시작이 필요 없습니다.</p>
+<h2>3. 구독: 흔한 형식을 모두 받아들인다</h2>
+<p>파싱 계층은 일반적인 형태를 지원합니다. Base64 범용 구독, 단일 trojan:// 와 vless:// 링크, Clash YAML, sing-box JSON. 붙여 넣으면 정기적으로 자동 업데이트되어 다시 가져올 일이 없습니다.</p>
+<h2>4. 지연 테스트와 트래픽이 한눈에</h2>
+<p>노드 목록은 일괄 지연 테스트를 지원하며, 결과 순으로 정렬해 고르면 됩니다. 메인 화면에는 업로드&#183;다운로드&#183;세션 누적 트래픽이 실시간으로 표시되고 플랜 사용량도 함께 보여서, 월말에 어림짐작할 필요가 없습니다.</p>
+<h2>5. 두 가지 방식: 시스템 프록시와 TUN</h2>
+<p>기본값은 시스템 프록시로, 관리자 권한을 요구하지 않아 일상 사용에 충분합니다. 시스템 프록시를 무시하는 프로그램까지 감당하려면 TUN 모드로 전환하세요. 가상 어댑터 설치에 관리자 권한이 한 번 필요하고, 이후에는 토글 하나로 켜고 끕니다.</p>
+<h2>6. 자격 증명은 로컬에만</h2>
+<p>로그인 자격 증명과 노드 정보는 로컬 상태 파일에만 기록되며, 로그에 노드 자격 증명이 출력되지 않고 어떤 제3자와도 동기화하지 않습니다. Windows에서 제거 후에도 %AppData%\SwiftWingWindows 데이터 폴더가 남으므로, 깔끔하게 지우고 싶다면 직접 삭제하면 됩니다.</p>
+<h2>7. 설치: Windows와 macOS 두 경로</h2>
+<ul><li><strong>Windows 10/11 x64</strong>: MSI는 사용자 단위 설치로 관리자 권한이 필요 없고, 포터블 ZIP도 제공됩니다. UI는 WebView2에 의존하며 Windows 11에는 기본 포함되어 있습니다;</li><li><strong>macOS 13+</strong>: 유니버설 바이너리로 Apple Silicon과 Intel 모두 지원. 첫 연결 전에 네트워크 구성 요소를 한 번 설치하며 이후 제거할 수 있습니다.</li></ul>
+<p>첫 실행이 SmartScreen에 막히면 &quot;추가 정보 → 실행&quot;을 선택하고, macOS에서는 아이콘을 우클릭해 &quot;열기&quot;를 고르세요. 공식 사이트에서 SHA-256 체크섬도 제공됩니다.</p>
+<h2>8. 이런 사람에게</h2>
+<ul><li>이미 구독이 있고 깔끔한 클라이언트만 원하는 사람;</li><li>설정 파일에 지쳐 버튼 하나로 끝내고 싶은 사람;</li><li>자격 증명이 기기 밖으로 나가지 않길 바라는 사람;</li><li>Windows와 Mac을 함께 쓰며 같은 경험을 원하는 사용자.</li></ul>
+<h2>FAQ</h2>
+<p><strong>SwiftWing에 회선이 포함되어 있나요?</strong> 아니요. 클라이언트이며, 직접 가진 구독을 사용합니다.</p>
+<p><strong>유료인가요?</strong> 무료로 사용할 수 있습니다.</p>
+<p><strong>관리자 권한이 필요한가요?</strong> 기본 시스템 프록시 모드에서는 필요 없습니다. TUN 모드는 가상 어댑터 설치를 위해 관리자 권한이 필요합니다.</p>
+<p><strong>어떤 구독 형식을 지원하나요?</strong> Base64 범용 구독, trojan://, vless://, Clash YAML, sing-box JSON입니다.</p>
+<p><strong>제거 후 무엇이 남나요?</strong> Windows에서는 %AppData%\SwiftWingWindows 데이터 폴더가 남아 직접 삭제할 수 있고, macOS의 네트워크 구성 요소는 시스템 설정에서 제거할 수 있습니다.</p>
+<h2>총평</h2>
+<p>SwiftWing의 선택은 분명합니다. 복잡함은 파싱 계층에 남기고, UI는 연결&#183;전환&#183;측정&#183;확인의 네 동작으로 줄였습니다. 이미 구독을 가진 사람에게는 더 이상 헤매지 않아도 되는 데스크톱 입구입니다.</p>
+<p><strong>공식 사이트: <a href="https://xingdongpai.com/dahuojian/" target="_blank" rel="noopener">https://xingdongpai.com/dahuojian/</a></strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://xingdongpai.com/dahuojian/" target="_blank" rel="noopener">官网 · 下载</a>
+      <a class="btn btn-yellow" href="index.html">목록으로</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>大火箭（SwiftWing） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/dahuojian/" target="_blank" rel="noopener">官网</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

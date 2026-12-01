@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>随手拍 App 评测：手机怎么拿，地平线都水平</title>
+<meta name="description" content="关键词：随手拍、水平仪相机、陀螺仪找平、iPhone 相机 App、4K 视频、构图辅助">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 随手拍 · BLOG</span>
+  <span class="lang-pill">zh-Hans</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← 返回索引</a>
+      <span class="locale-chip">zh-Hans</span>
+      <span class="lang-name">简体中文</span>
+    </div>
+    <h1 class="page-title">随手拍 App 评测：手机怎么拿，地平线都水平</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>关键词：随手拍、水平仪相机、陀螺仪找平、iPhone 相机 App、4K 视频、构图辅助</p></blockquote>
+      <p>旅行回来翻相册，十张里有八张地平线是斜的——海是斜的，楼是斜的，连咖啡杯里的液面都是斜的。一张张旋转、裁切、对齐，修图比拍照还累。</p>
+<p>如果你也被&quot;歪片&quot;折磨过，那今天评测的这款 iPhone 相机 App <strong>随手拍</strong>，可能就是你一直在找的那块&quot;电子水平仪&quot;。它只专注一件事：不管你手怎么拿，拍出来的画面永远是正的。</p>
+<h2>一、它做了什么系统相机做不到的事</h2>
+<p>iPhone 系统相机给了你网格线，但网格线只是<strong>参考线</strong>——手不稳，线照样歪。</p>
+<p>随手拍用的是另一套思路：调用陀螺仪<strong>实时感知手机角度</strong>，在按下快门前就把画面校正在水平状态，取景框跟着地平线走。也就是说，你在取景时看到的，就是最终拍到的——所见即所得，不需要拍完了再补救。</p>
+<p>这是它和&quot;后期旋转修正&quot;类工具最大的区别：<strong>找平发生在拍摄时，而不是拍完之后。</strong></p>
+<h2>二、上手体验：打开就拍</h2>
+<p>随手拍几乎做了所有减法：</p>
+<ul><li>打开 App 直接进相机，没有注册登录，没有消息中心；</li><li>首次启动只申请四类权限：相机、麦克风、运动与方向、相册写入，解释清楚，没有多余弹窗；</li><li>拍完直接存入系统相册，不搞第二套相册库。</li></ul>
+<p>对一款&quot;随手拍&quot;定位的工具来说，这种克制是对的——你需要的是按快门那一刻的确定性，而不是又一个要学习半小时的修图软件。</p>
+<h2>三、三种水平模式，对应三种手感</h2>
+<p>这是随手拍最核心的设计，值得单独说清楚：</p>
+<div class="table-wrap"><table><thead><tr><th>模式</th><th>行为</th><th>适合的场景</th></tr></thead><tbody><tr><td>自适应</td><td>地平线始终水平，画面自动缩放填满画幅</td><td>随手抓拍，构图优先保满</td></tr><tr><td>固定</td><td>地平线始终水平，取景大小保持不变</td><td>边走边拍，画面不忽大忽小</td></tr><tr><td>锁定</td><td>关闭水平校正，保留原始角度</td><td>固定机位，或刻意要斜构图</td></tr></tbody></table></div>
+<p>实际用下来，<strong>自适应</strong>适合旅行中的快速抓拍，怎么歪都能救回来；<strong>固定</strong>更适合录像和连续构图，画面比例稳定，不会因为手倾角度变化而&quot;呼吸&quot;；<strong>锁定</strong>则是给有明确构图意图的人留的后门——斜就斜，我要的就是这个斜。</p>
+<p>一个小提醒：自适应模式下，为了让旋转后的画面填满画幅，边缘会有轻微的缩放裁切，这是找平补偿的物理代价，介意的话用固定模式。</p>
+<h2>四、视频也实时找平，最高 4K</h2>
+<p>很多防抖 App 只顾拍照，一切到录像就原形毕露。随手拍的拍照和录像走<strong>同一套找平管线</strong>，录制过程中地平线同样保持水平，边走边录，画面不歪。清晰度支持 720p / 1080p，最高 4K。</p>
+<p>这里要说一句实话，避免误解：<strong>找平不等于光学防抖。</strong> 它保证的是&quot;地平线是平的&quot;，而不是&quot;走路不晃&quot;。手持边走边录，脚步的上下颠簸依然存在——随手拍解决的是画面正不正，不是替代云台。理解这一点，你的预期就不会跑偏。</p>
+<h2>五、构图辅助：细节都在</h2>
+<ul><li><strong>画幅切换</strong>：1:1、4:3、16:9 一键切，方图直接发小红书，不用二次裁切；</li><li><strong>三分构图线</strong>：横平竖直有参照，配合自动找平，出片几乎不需要再扶正；</li><li><strong>曝光补偿</strong>：-2 到 +2 手动调节，逆光、夜景都有余量；</li><li><strong>对焦锁定</strong>：点按对焦，长按锁定，拍微距、拍静物都稳；</li><li><strong>双指变焦</strong>：单手操作也顺手。</li></ul>
+<h2>六、实测场景：它替我救了哪些照片</h2>
+<p>连续用了一周，这几个场景让我印象最深：</p>
+<p><strong>海边与公路。</strong> 开阔场景里的地平线最藏不住歪——海平面偏 2&#176;，整张照片都会&quot;晕船&quot;。用随手拍，单手举着、身体靠着栏杆歪歪扭扭，取景框里的海面始终是平的，按下去就是正片。</p>
+<p><strong>边走边录。</strong> 街拍 vlog 片段，以前录十段要废八段，现在地平线稳了，至少构图这一项不用返工。</p>
+<p><strong>单手举拍小吃摊、咖啡杯。</strong> 这类&quot;顺手一掏&quot;的瞬间根本没时间摆姿势，身体是歪的、手是斜的，但随手拍拍出来桌沿是水平的——这种场景才是&quot;随手拍&quot;三个字的本意。</p>
+<p><strong>1:1 方图打卡。</strong> 画幅切到 1:1，配合三分线，拍店铺招牌、食物摆盘，发笔记不用裁。</p>
+<h2>七、隐私：不联网的相机</h2>
+<p>值得单独表扬的一点：随手拍<strong>所有处理都在设备本地完成，不联网、不上传</strong>，拍摄内容直接写入系统相册。</p>
+<p>没有账号体系，自然也没有云端同步的隐私顾虑。对一款常驻&quot;拍照入口&quot;的 App 来说，这种&quot;断网也能用、数据不出手机&quot;的克制，比很多花哨功能更让人放心。</p>
+<h2>八、缺点，也照实说</h2>
+<ul><li><strong>为竖屏设计</strong>：整个 App 是按竖屏拍摄逻辑做的，习惯横屏取景的人需要适应；</li><li><strong>系统门槛</strong>：需要 iOS 17 及以上，老设备无缘；</li><li><strong>功能聚焦</strong>：没有滤镜、美颜、剪辑——它就是一台&quot;拍得正&quot;的相机，修图请移步别的工具；</li><li><strong>找平有代价</strong>：如前所述，自适应模式会轻微缩放画面，且不替代光学防抖。</li></ul>
+<h2>九、适合谁？</h2>
+<ul><li>相册里攒了一堆歪片、修图修到心累的<strong>旅行党</strong>；</li><li>边走边拍、需要画面稳定的 <strong>vlog 新手</strong>；</li><li>习惯单手抓拍、懒得摆姿势的<strong>日常记录者</strong>；</li><li>喜欢&quot;原图直出&quot;、讨厌复杂编辑的<strong>极简派</strong>。</li></ul>
+<p>如果你的需求是滤镜美颜一条龙，它不是你的菜；但如果你要的是&quot;按下去，就是正的&quot;，目前 App Store 里能把这件事做得这么干净的应用，并不多。</p>
+<h2>十、常见问题 FAQ</h2>
+<p><strong>Q：和系统相机的网格线有什么区别？</strong> 网格线只是参考，靠你手动对齐；随手拍是陀螺仪实时把画面校正在水平状态，歪着拿也拍得正。</p>
+<p><strong>Q：视频录制时也有效吗？</strong> 有效。拍照和录像共用同一套找平管线，录制过程中地平线保持水平，最高支持 4K。</p>
+<p><strong>Q：找平会把画面裁小吗？</strong> 自适应模式会有轻微缩放来填满画幅；固定模式取景大小恒定，可按喜好选择。</p>
+<p><strong>Q：需要联网或注册吗？</strong> 不需要。全程本地处理，不联网、不上传，拍完直接存系统相册。</p>
+<p><strong>Q：支持 iPad 吗？在哪下载？</strong> iPhone 与 iPad 均支持（为竖屏全屏设计，iPhone 体验更佳），需要 iOS 17 及以上。App Store 搜索「随手拍」即可下载（商店全名「随手拍-防抖视频王」），也可以直接打开：<a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">https://apps.apple.com/app/id6837640896</a></p>
+<h2>结语</h2>
+<p>评测一周，随手拍给我的最大感受是&quot;安心&quot;——按下快门之前，取景框里那条水平的地平线，已经替你确认过了。</p>
+<p>它不追求做一个全能相机，只把&quot;拍正&quot;这一件事做到了取景、拍照、录像的全流程里。对常年和歪片搏斗的人来说，这份确定性，值得在 iPhone 里给它留一个位置。</p>
+<p><strong>App Store 搜索「随手拍」，或访问 <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">apps.apple.com/app/id6837640896</a> 下载体验。</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">返回索引</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>随手拍（LevelShot） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/" target="_blank" rel="noopener">官网</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/privacy.html" target="_blank" rel="noopener">隐私政策</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

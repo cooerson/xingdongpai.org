@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LevelShot（水平ショット）レビュー：どんな持ち方でも地平線はまっすぐ</title>
+<meta name="description" content="キーワード：水平ショット、水平器カメラ、ジャイロ水平補正、iPhone カメラアプリ、4K動画、構図ガイド">
+<style>
+  :root {
+    --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
+    --navy: #062a52; --ink: #0a1f33; --body: #12293f;
+    --red: #e63a2e; --yellow: #ffcf4d; --yellow-deep: #ffb300;
+    --white: #ffffff; --max: 860px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='white' stroke-opacity='0.09' stroke-width='2'%3E%3Crect x='34' y='46' width='72' height='52' rx='12'/%3E%3Ccircle cx='70' cy='72' r='17'/%3E%3Crect x='54' y='34' width='28' height='14' rx='5'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #6db6ff 0%, var(--blue) 34%, var(--blue-deep) 100%);
+    background-color: var(--blue);
+    min-height: 100vh; line-height: 1.6;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .topbar {
+    background: #000; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px var(--gutter); font-size: 12.5px; letter-spacing: 0.06em;
+  }
+  .topbar .brand { font-weight: 700; }
+  .topbar .brand span { color: var(--blue-pale); }
+  .lang-pill {
+    background: var(--blue); color: var(--white); font-weight: 700;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  header.hero { padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 30px); }
+  .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .back {
+    display: inline-block; background: #000; color: #fff;
+    border: 2.5px solid #fff; border-radius: 12px;
+    padding: 7px 16px; font-weight: 900; font-size: 13px; text-decoration: none;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.35);
+  }
+  .back:hover { background: var(--red); }
+  .locale-chip {
+    background: var(--blue); color: var(--white);
+    border: 2px solid var(--ink); border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+    padding: 3px 14px; box-shadow: 2px 2px 0 rgba(10,31,51,0.45);
+  }
+  .lang-name { color: #fff; font-size: 12.5px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  h1.page-title {
+    color: #fff; font-weight: 900;
+    font-size: clamp(23px, 3.8vw, 38px); line-height: 1.3;
+    -webkit-text-stroke: 1.6px #000; paint-order: stroke fill;
+    text-shadow: 0 3px 0 #000, 0 8px 18px rgba(2,24,46,0.4);
+  }
+  main { padding-bottom: clamp(30px, 5vw, 56px); }
+  article.paper {
+    background: #fff; color: var(--body);
+    border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(2,24,46,0.55);
+    padding: clamp(20px, 4vw, 44px);
+  }
+  article h2 {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: clamp(16px, 2.4vw, 19px); font-weight: 900; line-height: 1.4;
+    padding: 7px 16px; border-radius: 10px;
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 rgba(10,31,51,0.25);
+    transform: rotate(-0.5deg);
+    margin: 34px 0 14px;
+  }
+  article h2:first-of-type { margin-top: 8px; }
+  article h3 { color: var(--navy); font-size: 17px; font-weight: 900; margin: 22px 0 8px; }
+  article p { margin: 12px 0; font-size: 16px; line-height: 1.95; }
+  article strong { color: var(--blue-deep); font-weight: 900; }
+  article a { color: var(--blue-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(26,140,247,0.35); word-break: break-all; }
+  article a:hover { color: var(--red); border-bottom-color: var(--red); }
+  article ul, article ol { margin: 12px 0; list-style: none; }
+  article ul li { position: relative; padding-left: 22px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; }
+  article ul li::before {
+    content: ""; position: absolute; left: 2px; top: 0.66em;
+    width: 9px; height: 9px; background: var(--blue);
+    border: 2px solid var(--ink); border-radius: 3px; transform: rotate(8deg);
+  }
+  article ol { counter-reset: item; }
+  article ol li { position: relative; padding-left: 26px; margin: 8px 0; font-size: 15.5px; line-height: 1.85; counter-increment: item; }
+  article ol li::before {
+    content: counter(item); position: absolute; left: 0; top: 0.32em;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px;
+    font-size: 11px; font-weight: 900; color: var(--ink);
+  }
+  blockquote.keywords {
+    background: linear-gradient(180deg, var(--yellow), var(--yellow-deep));
+    border: 3px solid #000; border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+    padding: 12px 18px; margin: 6px 0 20px;
+    transform: rotate(-0.4deg);
+  }
+  blockquote.keywords p { margin: 0; font-size: 14px; line-height: 1.7; font-weight: 700; color: #1f1500; }
+  .table-wrap {
+    overflow-x: auto; margin: 16px 0;
+    border: 3px solid var(--ink); border-radius: 12px;
+    box-shadow: 5px 5px 0 rgba(10,31,51,0.3);
+    background: #fff;
+  }
+  .table-wrap table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  .table-wrap th { background: var(--navy); color: #fff; text-align: start; padding: 10px 14px; font-weight: 800; white-space: nowrap; }
+  .table-wrap td { padding: 10px 14px; border-top: 2px solid rgba(10,31,51,0.12); vertical-align: top; line-height: 1.7; }
+  .table-wrap tbody tr:nth-child(odd) td { background: #f2f8ff; }
+  .article-cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 900; font-size: 15px;
+    padding: 13px 28px; border-radius: 14px;
+    text-decoration: none; border: 3px solid #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-black { background: #111; color: #fff; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-black:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); border-color: #000; box-shadow: 6px 6px 0 rgba(0,0,0,0.4); }
+  .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(0,0,0,0.45); }
+  footer { background: #000; padding: 24px 0 30px; margin-top: clamp(30px, 5vw, 56px); }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.75);
+  }
+  footer a { color: var(--blue-pale); text-decoration: none; font-weight: 700; }
+  footer a:hover { color: var(--yellow); }
+  [dir="rtl"] article ul li { padding-left: 0; padding-right: 22px; }
+  [dir="rtl"] article ul li::before { left: auto; right: 2px; }
+  [dir="rtl"] article ol li { padding-left: 0; padding-right: 26px; }
+  [dir="rtl"] article ol li::before { left: auto; right: 0; }
+  @media (max-width: 560px) {
+    article.paper { border-radius: 16px; }
+    h1.page-title { -webkit-text-stroke-width: 1.2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">行动派 <span>×</span> 随手拍 · BLOG</span>
+  <span class="lang-pill">ja</span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <a class="back" href="index.html">← インデックスへ</a>
+      <span class="locale-chip">ja</span>
+      <span class="lang-name">日本語</span>
+    </div>
+    <h1 class="page-title">LevelShot（水平ショット）レビュー：どんな持ち方でも地平線はまっすぐ</h1>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="paper">
+      <blockquote class="keywords"><p>キーワード：水平ショット、水平器カメラ、ジャイロ水平補正、iPhone カメラアプリ、4K動画、構図ガイド</p></blockquote>
+      <p>旅行から帰って写真を見返すと、十枚のうち八枚は地平線が傾いている——海も、ビルも、コーヒーカップの液面まで斜めだ。一枚ずつ回転させ、トリミングし、まっすぐに直す。編集のほうが撮影より疲れる。</p>
+<p>そんな「傾き写真」に悩まされてきたなら、今回レビューする iPhone カメラアプリ <strong>LevelShot（水平ショット）</strong> は、まさに探していた「デジタル水準器」かもしれない。やることはひとつ：どんな持ち方をしても、写る画面はいつもまっすぐ、というだけ。</p>
+<h2>1. 純正カメラにできないこと</h2>
+<p>iPhone の純正カメラにはグリッド線がある。しかしグリッドはあくまで<strong>参考線</strong>——手が傾けば、線ごと傾く。</p>
+<p>LevelShot は別のアプローチを取る：ジャイロスコープで<strong>リアルタイムに本体の角度を感知</strong>し、シャッターを押す前に画面を水平へ補正する。ファインダーは地平線に追従するので、見えているものがそのまま撮れる。撮ってから直す必要はない。</p>
+<p>これが「後から回転して修正」する系のツールとの最大の違いだ：<strong>水平合わせは撮影時に起きるのであって、撮影後ではない。</strong></p>
+<h2>2. 使い勝手：開いてすぐ撮れる</h2>
+<p>LevelShot はほとんどすべてを削ぎ落としている：</p>
+<ul><li>アプリを開くとそのままカメラ。会員登録もアカウントも通知センターもない；</li><li>初回起動時に求める権限は4つだけ——カメラ、マイク、モーションと画面の向き、写真ライブラリへの書き込み。説明は明快で、余計なポップアップもない；</li><li>撮った写真はそのままシステムの写真ライブラリへ。専用ライブラリの二重管理はなし。</li></ul>
+<p>「スナップ撮影」のためのアプリとしては、この引き算は正しい。欲しいのはシャッターを押す瞬间の確信であって、また一つ学ぶのに30分かかる編集アプリではない。</p>
+<h2>3. 3つの水平モード、3つの撮り方に</h2>
+<p>LevelShot の核心ともいえる設計なので、ここは丁寧に：</p>
+<div class="table-wrap"><table><thead><tr><th>モード</th><th>動作</th><th>向いている場面</th></tr></thead><tbody><tr><td>アダプティブ</td><td>地平線は常に水平、画面が自動でズームして枠を埋める</td><td>パッと撮るスナップ、とにかく画角を確保したいとき</td></tr><tr><td>固定</td><td>地平線は常に水平、ファインダーの大きさは一定</td><td>歩き撮り動画、画面が伸び縮みしてほしくないとき</td></tr><tr><td>オフ</td><td>水平補正を切り、元の角度を保つ</td><td>三脚固定の構図、または意図的に傾けたいとき</td></tr></tbody></table></div>
+<p>実際に使うと、<strong>アダプティブ</strong>は旅先の素早いスナップ向き。どれだけ傾いても立て直してくれる。<strong>固定</strong>は動画や連続構図向きで、枠のサイズが安定し、手の傾きで画面が「呼吸」しない。<strong>オフ</strong>は明確な構図意図がある人のための裏口——傾けたいなら、傾ければいい。</p>
+<p>ひとつ正直な注意：アダプティブでは、回転後に枠を埋めるため端がわずかにズーム・クロップされる。これは水平補正の物理的なコスト。気になるなら固定モードを選ぼう。</p>
+<h2>4. 動画もリアルタイム水平補正、最大4K</h2>
+<p>手ぶれ補正アプリの多くは静止画だけを気にして、動画に切り替えた途端に崩れる。LevelShot は写真と動画が<strong>同じ水平補正パイプライン</strong>を通る。録画中も地平線は水平のまま。歩きながら撮っても画面は傾かない。解像度は720p / 1080p、最大4K。</p>
+<p>ここで誤解のないように正直に言っておく：<strong>水平合わせは光学式手ぶれ補正ではない。</strong> 保証するのは「地平線が水平であること」であり、「歩いても揺れないこと」ではない。手持ちの歩き撮りでは上下の揺れは残る——LevelShot が解決するのは「画面がまっすぐかどうか」であり、ジンバルの代わりではない。</p>
+<h2>5. 構図サポート：細部まで</h2>
+<ul><li><strong>アスペクト比</strong>：1:1・4:3・16:9をワンタップ切り替え。スクエアはSNSにそのまま投稿でき、再トリミング不要；</li><li><strong>三分割グリッド</strong>：自動水平補正と合わせれば、撮って出しでほとんど直す必要がない；</li><li><strong>露出補正</strong>：-2〜+2の手動調整。逆光も夜景も余裕がある；</li><li><strong>フォーカスロック</strong>：タップでフォーカス、長押しでロック。マクロや静物も安定；</li><li><strong>ピンチズーム</strong>：片手操作も快適。</li></ul>
+<h2>6. 実写テスト：救われた写真たち</h2>
+<p>一週間使い続けて、特に印象に残った場面：</p>
+<p><strong>海辺とハイウェイ。</strong> 開けた景色の地平線は誤魔化しが効かない——水平線が2&#176;傾くだけで写真全体が船酔いしたようになる。LevelShot なら、片手で構え、手すりにもたれて体が傾いていても、ファインダーの海面は常にフラット。押せばまっすぐな一枚になる。</p>
+<p><strong>歩き撮り動画。</strong> 街歩きのvlogクリップは、以前なら10本撮って8本ボツ。今は地平線が安定しているので、少なくとも構図のやり直しは不要になった。</p>
+<p><strong>屋台やコーヒーカップの片手スナップ。</strong> こういう「さっと出す」瞬間にポーズを取る余裕はない。体はひねり、手は斜め——それでもテーブルの縁は水平に写る。これこそ「随手拍（スナップ）」という名前の本意だ。</p>
+<p><strong>1:1のスクエア投稿。</strong> 1:1に切り替えて三分割線と合わせ、店の看板や料理の盛り付けを撮れば、投稿時のトリミングは不要。</p>
+<h2>7. プライバシー：ネットにつながらないカメラ</h2>
+<p>特筆したいのは、LevelShot が<strong>すべての処理を端末内で完結し、ネットワークに接続せず、アップロードもしない</strong>こと。撮影データは直接システムの写真ライブラリへ書き込まれる。</p>
+<p>アカウント体系がないので、クラウド同期のプライバシー懸念もない。カメラの入口に常駐するアプリとして、「オフラインでも使え、データが端末から出ない」というこの節制は、派手な機能よりも安心できる。</p>
+<h2>8. 正直な欠点</h2>
+<ul><li><strong>縦持ち設計</strong>：アプリ全体が縦撮影のロジックで作られており、横持ち派は慣れが必要；</li><li><strong>OS要件</strong>：iOS 17以降が必要で、古い端末では使えない；</li><li><strong>機能の絞り込み</strong>：フィルター、美肌、動画編集はなし。「まっすぐ撮る」カメラであり、編集は他のツールへ；</li><li><strong>水平補正のコスト</strong>：前述のとおりアダプティブはわずかにクロップし、光学式手ぶれ補正の代わりにはならない。</li></ul>
+<h2>9. どんな人に？</h2>
+<ul><li>アルバムに傾いた写真ばかりで、編集に疲れた<strong>旅行好き</strong>；</li><li>歩きながら撮る、画面の安定が欲しい <strong>vlog初心者</strong>；</li><li>片手スナップが癖で、ポーズを取るのが面倒な<strong>日常記録派</strong>；</li><li>「撮って出し」が好きで、複雑な編集が嫌いな<strong>ミニマリスト</strong>。</li></ul>
+<p>フィルターも美肌も全部入りのアプリが欲しいなら、これは違う。だが「押せばまっすぐ」が欲しいなら、この仕事をこれほど潔くやるアプリは App Store でも多くない。</p>
+<h2>10. FAQ</h2>
+<p><strong>Q：純正カメラのグリッドと何が違う？</strong> グリッドは手で合わせる参考線。LevelShot はジャイロでリアルタイムに水平へ補正するので、傾けて持ってもまっすぐ撮れる。</p>
+<p><strong>Q：動画撮影中も効く？</strong> 効く。写真と動画は同じ水平補正パイプラインを共有し、録画中も地平線は水平。最大4Kまで対応。</p>
+<p><strong>Q：水平補正で画面は小さくなる？</strong> アダプティブは枠を埋めるためわずかにズーム・クロップする。固定はファインダーサイズが一定。好みで選べばいい。</p>
+<p><strong>Q：ネット接続や登録は必要？</strong> 不要。すべて端末内で処理し、アップロードなし。撮ったものは直接写真ライブラリへ。</p>
+<p><strong>Q：iPad対応は？どこでダウンロード？</strong> iPhone・iPadともに対応（縦持ちフルスクリーン設計、iPhoneでの体験が最適）、iOS 17以降が必要。App Store で「水平ショット」を検索（ストア表示名「水平ショット-動画手ぶれ補正の王者」）、または直接：<a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">https://apps.apple.com/app/id6837640896</a></p>
+<h2>まとめ</h2>
+<p>一週間のレビューで LevelShot が残したのは「安心感」だった——シャッターを押す前から、ファインダーの中の水平な一枚の線が、すでに確認してくれている。</p>
+<p>万能カメラを目指さず、「まっすぐ撮る」という一点を、構図・写真・動画の全工程でやり切る。傾いた写真と長年格闘してきた人なら、この確実性に iPhone の一枠を割く価値がある。</p>
+<p><strong>App Store で「水平ショット」を検索、または <a href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">apps.apple.com/app/id6837640896</a> へ。</strong></p>
+    </article>
+    <div class="article-cta">
+      <a class="btn btn-black" href="https://apps.apple.com/app/id6837640896" target="_blank" rel="noopener">App Store</a>
+      <a class="btn btn-yellow" href="index.html">インデックスへ</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>随手拍（LevelShot） · 评测合集 · Markdown rendered to HTML</span>
+    <span>
+      <a href="index.html">Index</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/" target="_blank" rel="noopener">官网</a> &nbsp;·&nbsp; <a href="https://xingdongpai.com/suishoupai/privacy.html" target="_blank" rel="noopener">隐私政策</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
