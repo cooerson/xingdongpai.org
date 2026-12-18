@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FruitPass 评测：用一串水果代替主密码的本地密码库</title>
-<meta name="description" content="关键词：FruitPass, 密码管理器, 水果密码, 本地存储, PBKDF2, 无云同步">
+<title>FruitPass（水果密码）评测：用一串水果代替主密码的本地密码库</title>
+<meta name="description" content="关键词：FruitPass, 水果密码, 密码管理器, 本地存储, PBKDF2, 无云同步, 11 种语言">
 <style>
   :root {
     --blue: #1a8cf7; --blue-pale: #8fc9ff; --blue-deep: #0b5bb8;
@@ -143,7 +143,7 @@
 <body>
 
 <div class="topbar">
-  <span class="brand">行动派 <span>×</span> FruitPass · BLOG</span>
+  <span class="brand">行动派 <span>×</span> FruitPass 水果密码 · BLOG</span>
   <span class="lang-pill">zh-Hans</span>
 </div>
 
@@ -154,16 +154,17 @@
       <span class="locale-chip">zh-Hans</span>
       <span class="lang-name">简体中文</span>
     </div>
-    <h1 class="page-title">FruitPass 评测：用一串水果代替主密码的本地密码库</h1>
+    <h1 class="page-title">FruitPass（水果密码）评测：用一串水果代替主密码的本地密码库</h1>
   </div>
 </header>
 
 <main>
   <div class="wrap">
     <article class="paper">
-      <blockquote class="keywords"><p>关键词：FruitPass, 密码管理器, 水果密码, 本地存储, PBKDF2, 无云同步</p></blockquote>
+      <blockquote class="keywords"><p>关键词：FruitPass, 水果密码, 密码管理器, 本地存储, PBKDF2, 无云同步, 11 种语言</p></blockquote>
       <p>密码管理器最大的敌人从来不是黑客，而是&quot;忘了主密码&quot;。一个由大小写字母、数字、符号组成的 20 位主密码，安全性理论满分，实际使用中却经常在人最需要它的时候被忘掉。</p>
 <p><strong>FruitPass（水果密码）</strong> 换了一个思路：把你的主密码变成一串水果——按顺序点 6 到 16 个水果，就能打开你的&quot;果篮&quot;。没有符号，没有键盘，也就不存在&quot;忘记密码&quot;。</p>
+<p>1.3 版本把界面扩展到了 11 种语言：简体中文、繁体中文、英语、日语、意大利语、德语、法语、西班牙语、韩语、葡萄牙语（巴西）和俄语；界面跟随设备语言，应用名称与启动画面也同步本地化，同时移除了音效，界面更安静。</p>
 <h2>一、主密码是一串水果</h2>
 <p>打开 FruitPass，迎接你的不是输入框，而是一片果园：16 种水果，点按按顺序组成你的解锁序列。</p>
 <ul><li>序列长度 6 到 16 个水果，自己决定；</li><li>同一种水果不能重复出现；</li><li>顺序本身就是密码——先苹果后香蕉，和先香蕉后苹果，完全不同。</li></ul>
@@ -186,9 +187,9 @@
 <p>这是本地优先设计的另一面：没有服务器能重置你的密码，也就没有服务器能替你保管它。换手机时，记得用 JSON 备份迁移果篮。</p>
 <h2>七、优缺点</h2>
 <p><strong>优点</strong></p>
-<ul><li>主密码变成可点按的水果序列，不容易忘、也不用输入；</li><li>生成器可视化显示排列数与熵值；</li><li>本地 SQLite + 加盐 PBKDF2-SHA256，无明文存储；</li><li>无账号、无云、无追踪、无网络请求；</li><li>支持搜索、复制、显示隐藏、Safari 打开、JSON 备份导入导出。</li></ul>
+<ul><li>主密码变成可点按的水果序列，不容易忘、也不用输入；</li><li>生成器可视化显示排列数与熵值；</li><li>本地 SQLite + 加盐 PBKDF2-SHA256，无明文存储；</li><li>无账号、无云、无追踪、无网络请求；</li><li>支持搜索、复制、显示隐藏、Safari 打开、JSON 备份导入导出；</li><li>界面支持 11 种语言（简中、繁中、英、日、意、德、法、西、韩、葡（巴）、俄），应用名与启动画面同步本地化。</li></ul>
 <p><strong>缺点</strong></p>
-<ul><li><strong>不支持云同步</strong>——这是设计选择，但多设备用户需要手动迁移；</li><li><strong>界面仅英文与简体中文</strong>；</li><li><strong>序列丢失无法找回</strong>，钥匙管理责任完全在用户；</li><li>没有自动填充扩展之类的系统集成功能。</li></ul>
+<ul><li><strong>不支持云同步</strong>——这是设计选择，但多设备用户需要手动迁移；</li><li><strong>条目本身没有额外加密层</strong>，建议开启设备锁屏密码；</li><li><strong>序列丢失无法找回</strong>，钥匙管理责任完全在用户；</li><li>没有自动填充扩展之类的系统集成功能。</li></ul>
 <h2>八、适合谁</h2>
 <ul><li>想要&quot;不容易忘&quot;的主密码方案、又不想把密码交给云端的人；</li><li>密码条目不多、但希望统一管理的用户；</li><li>喜欢本地优先、可以自己掌控数据去向的极客；</li><li>对触屏点按式解锁有好感的人。</li></ul>
 <p>如果你需要跨设备实时同步、或依赖浏览器自动填充，FruitPass 目前不是答案；但如果你想要一个&quot;自己完全拥有&quot;的密码库，它的设计干净得让人放心。</p>
@@ -197,11 +198,11 @@
 <p><strong>密码存在哪里？会上传吗？</strong> 存在应用沙盒内的本地 SQLite 数据库，序列经加盐 PBKDF2-SHA256 哈希；没有云端，不联网，不上传。</p>
 <p><strong>换手机怎么办？</strong> 使用 JSON 备份导出，再在新设备导入。没有云同步，迁移需要手动完成。</p>
 <p><strong>忘记水果序列怎么办？</strong> 无法找回——官方明确说明。请提前备份，并把序列保存在安全的地方。</p>
-<p><strong>界面支持哪些语言？</strong> 英文与简体中文，跟随设备语言。</p>
-<p><strong>在哪里下载？</strong> App Store 搜索「FruitPass」，或打开：<a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">https://apps.apple.com/app/id6835279979</a></p>
+<p><strong>界面支持哪些语言？</strong> 界面支持 11 种语言：简体中文、繁体中文、英语、日语、意大利语、德语、法语、西班牙语、韩语、葡萄牙语（巴西）和俄语，跟随设备语言切换；应用名称与启动画面也会同步本地化。</p>
+<p><strong>在哪里下载？</strong> App Store 搜索「水果密码 - 纯本地密码本」，或打开：<a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">https://apps.apple.com/app/id6835279979</a></p>
 <h2>结语</h2>
-<p>FruitPass 把密码管理器里最反人性的环节——记一个复杂主密码——换成了最人性化的动作：点几颗水果。<strong>本地存储、加盐哈希、无账号无云无追踪</strong>，让&quot;忘记密码&quot;这件事从根源上少发生一次。</p>
-<p><strong>App Store 搜索「FruitPass Fruit Password」，或访问 <a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">apps.apple.com/app/id6835279979</a>。</strong></p>
+<p>FruitPass 把密码管理器里最反人性的环节——记一个复杂主密码——换成了最人性化的动作：点几颗水果。<strong>本地存储、加盐哈希、无账号无云无追踪、支持 11 种语言</strong>，让&quot;忘记密码&quot;这件事从根源上少发生一次。</p>
+<p><strong>App Store 搜索「水果密码 - 纯本地密码本」，或访问 <a href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">apps.apple.com/app/id6835279979</a>。</strong></p>
     </article>
     <div class="article-cta">
       <a class="btn btn-black" href="https://apps.apple.com/app/id6835279979" target="_blank" rel="noopener">App Store</a>
@@ -212,7 +213,7 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <span>FruitPass · 评测合集 · Markdown rendered to HTML</span>
+    <span>FruitPass（水果密码） · 评测合集 · Markdown rendered to HTML</span>
     <span>
       <a href="index.html">Index</a>
     </span>
